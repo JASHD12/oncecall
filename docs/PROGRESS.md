@@ -4,6 +4,14 @@
 
 ## Done log
 
+- 2026-12-18 T202. Release 44c4fc0 passed CI, deployed to Pages and the Space,
+  and passed the Pages browser run. The Space returned the host page title after
+  repeated navigations in the full suite. Isolated title and menu checks passed.
+  The layout suite now requests each route once, verifies application content,
+  and resizes for all seven widths. Results with this change include 35 online
+  and 15 offline checks locally, plus all 12 layout checks against the Space.
+  The same public destinations and owner items apply. No paid model calls.
+
 - 2026-12-18 M20 (T201). The homepage compares two recorded retries before installation.
   The trace inspector preserves the agent, proxy and service views, with links to individual
   events and JSON downloads. The explorer now reaches all scored episodes. The results

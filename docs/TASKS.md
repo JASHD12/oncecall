@@ -967,3 +967,5 @@ dependency, the e2e test ids stay.
 - [x] T201: Mobile payment comparison, recorded trace inspector, complete episode explorer,
   case studies and engineering walkthrough. Verify all routes at both site roots and check
   the public export against the release inputs.
+- [x] T202: Check each layout at seven sizes without loading the same route seven times.
+  Require the real product notice on every route, including the hosted Space.

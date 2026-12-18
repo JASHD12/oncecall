@@ -18,14 +18,25 @@ const base = () => {
   return b.endsWith("/") ? b : `${b}/`;
 };
 
-for (const size of SIZES) {
-  test(`no page scrolls sideways on a ${size.name}`, async ({ page }) => {
-    await page.setViewportSize({ width: size.width, height: size.height });
-    for (const path of PAGES) {
-      await page.goto(path);
-      await page.waitForTimeout(500);
-      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(extra, `${path || "home"} is ${extra}px wider than the screen`).toBeLessThanOrEqual(0);
+// A Space may return a host interstitial during a burst of navigations.
+// Load each route once, verify it really is oncecall, then reflow it at every width.
+for (const path of PAGES) {
+  test(`${path || "home"} fits every screen size`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    const response = await page.goto(path);
+    expect(response?.ok(), `HTTP ${response?.status()} for ${path}`).toBe(true);
+    await expect(page.getByTestId("notice")).toContainText("Research project");
+    await expect(page.locator("main h1")).toBeVisible();
+    if (path === "trace/") await expect(page.getByTestId("trace")).toBeVisible();
+    if (path === "playground/") await expect(page.getByTestId("comparison")).toBeVisible({ timeout: 15000 });
+    for (const { name, width, height } of SIZES) {
+      await page.setViewportSize({ width, height });
+      const extra = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      });
+      expect(extra, `${path || "home"} overflows on ${name} at ${width}px`).toBeLessThanOrEqual(0);
     }
   });
 }
