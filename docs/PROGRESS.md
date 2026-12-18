@@ -4,6 +4,9 @@
 
 ## Done log
 
+- 2026-12-18 T112, T116, T074 done: public push 0d22d84 ran CI, deployed the Space by
+  itself and then `space-e2e` (Space 8 passed, Pages 8 passed). T090 waits for a month
+  of probes.
 - 2026-12-18 H17 done by the owner; the Space `Jash700/oncecall` runs (deploy by hand,
   run 50286005884) and the site on Pages switched to live runs. T116:
   `space-e2e.yml`, journeys made relative to the site address; 8 passed against the

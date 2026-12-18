@@ -222,9 +222,9 @@ A task is ticked only when its "Done when" checks were run and passed.
   live run, runbook, restore). Done when: each step was run once locally.
   Result: `oncecall ops probe|backup|restore`; `uptime.yml` (skipped until
   `ONCECALL_API_URL` is set after H7); probe, backup and restore run locally.
-- [!] T074: Deploy (static site and API) and `deploy.yml`. Done when: the deployed
+- [x] T074: Deploy (static site and API) and `deploy.yml`. Done when: the deployed
   journeys pass. Since 2026-12-16 done through M12 (a Hugging Face Space); closed by
-  T116. BLOCKED(needs H17)
+  T116 on 2026-12-18 (run 50288655927).
 
 ## M8. Release
 
@@ -259,7 +259,9 @@ A task is ticked only when its "Done when" checks were run and passed.
 ## M9. Operation
 
 - [!] T090: Monthly uptime and cost report from the scheduled workflow. Done when: the
-  first month is reported. BLOCKED(needs H7)
+  first month is reported. The probes run since 2026-12-18 (`uptime.yml`, every six
+  hours, now that `ONCECALL_API_URL` is set). BLOCKED(needs a month of probes, from
+  2027-01-18)
 
 ## M10. Extras the owner asked for (2026-12-16)
 
@@ -351,15 +353,14 @@ A task is ticked only when its "Done when" checks were run and passed.
   settings; `E2E_SINGLE=1 make web-e2e` runs the five journeys against one process
   (passed locally); CI job `space-image` builds the image and runs them against the
   container.
-- [!] T112: `scripts/space_bundle.py` and `deploy-space.yml` (public repository): build,
+- [x] T112: `scripts/space_bundle.py` and `deploy-space.yml` (public repository): build,
   scan and upload the bundle. Done when: a push to public `main` updates the Space.
   Result: `scripts/space_bundle.py` (Space front matter, notice, only the files the
   image copies; refuses on any publication-check finding;
   `tests/test_space_bundle.py`) and `.github/workflows/deploy-space.yml` (after CI on
   main, or by hand; skipped until `ONCECALL_SPACE_ID` is set). 2026-12-18: run by hand
   (50286005884) uploaded the bundle; the Space answered `/api/health` 200 a minute
-  later. The automatic run after a push to public `main` is checked with the T116
-  sync. BLOCKED(needs the first automatic deploy)
+  later. Public push 0d22d84: CI, then `deploy-space` by itself (50288603685), success.
 - [x] T113: Guided demo: landing page, three-step presets, side-by-side view, expiry
   note on the trace page. Done when: a Playwright journey sees two effects, then one.
   Result: `/tour/` (three preset runs side by side: 2 payments, 1, held), a "Run the
@@ -377,13 +378,14 @@ A task is ticked only when its "Done when" checks were run and passed.
   tested); `uptime.yml` stores it with each probe; docs/OPERATIONS.md "Hugging Face
   Space"; restart exercise run locally and written up
   (docs/exercises/2026-12-16-restart.md), to repeat on the Space after H17.
-- [!] T116: `space-e2e.yml`: the journeys against the Space. Done when they pass;
+- [x] T116: `space-e2e.yml`: the journeys against the Space. Done when they pass;
   closes T074 and unblocks T090.
   Result (2026-12-18): `.github/workflows/space-e2e.yml` (after each deploy and by hand;
   matrix: the Space alone, and Pages calling the Space). Journey paths made relative to
   `E2E_SITE_URL`. Run from this session against the live deployment: 8 passed, 1
-  skipped (live model off) on each target; locally `make web-e2e` 8 passed. Waits for
-  its first run in the public repository.
+  skipped (live model off) on each target; locally `make web-e2e` 8 passed. First run
+  in the public repository after the deploy of 0d22d84 (50288655927): Space 8 passed,
+  Pages 8 passed.
 
 ## M13. Adoption tools
 
