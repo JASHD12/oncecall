@@ -4,6 +4,11 @@
 
 ## Done log
 
+- 2026-12-18 H17 done by the owner; the Space `Jash700/oncecall` runs (deploy by hand,
+  run 50286005884) and the site on Pages switched to live runs. T116:
+  `space-e2e.yml`, journeys made relative to the site address; 8 passed against the
+  Space alone and against Pages with the Space. T131: `publish-dataset.yml` (by hand,
+  H32).
 - 2026-12-18 H27 done by the owner; the site is live at https://jashd12.github.io/oncecall/
   (pages run 50281016644). Checked in Chromium: home, tour, playground, method and
   results load; the tour plays recorded runs while the Space (`Jash700/oncecall`,

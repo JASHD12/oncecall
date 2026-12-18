@@ -1,0 +1,52 @@
+name: space-e2e
+# The browser journeys against the deployed demo (T116): once on the Space alone (it serves
+# the site and the API on one address) and once on GitHub Pages calling the Space, as a
+# visitor sees them. Runs only in the public repository, once ONCECALL_API_URL is set
+# (H17, H27): after each deploy to the Space, and by hand. Nothing is written anywhere.
+on:
+  workflow_run:
+    workflows: [deploy-space]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: space-e2e
+  cancel-in-progress: true
+jobs:
+  journeys:
+    if: >-
+      github.event.repository.private == false && vars.ONCECALL_API_URL != '' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [space, pages]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - name: Wait for the Space (it rebuilds after a deploy and sleeps when unused)
+        env:
+          API: ${{ vars.ONCECALL_API_URL }}
+        run: |
+          if [ "${{ github.event_name }}" = workflow_run ]; then sleep 120; fi
+          for _ in $(seq 90); do curl -sf "$API/api/health" && exit 0; sleep 10; done
+          echo "The Space did not answer within 15 minutes." && exit 1
+      - name: Journeys against ${{ matrix.site }}
+        env:
+          API: ${{ vars.ONCECALL_API_URL }}
+          SITE: ${{ matrix.site }}
+        run: |
+          if [ "$SITE" = space ]; then url="$API/"; else
+            url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"; fi
+          E2E_NO_SERVERS=1 E2E_SITE_URL="$url" E2E_API_URL="$API" bash scripts/web_e2e.sh

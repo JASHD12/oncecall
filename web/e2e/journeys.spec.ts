@@ -5,16 +5,18 @@ import site from "../data/site.json";
 import cube from "../data/cube.json";
 
 const API = process.env.E2E_API_URL ?? "http://localhost:8000";
+// Paths are relative to E2E_SITE_URL, so the same journeys run at the root of a local
+// server, on the Space, and under /oncecall/ on GitHub Pages (space-e2e.yml, T116).
 
 test("every page says it is a research project with simulated services", async ({ page }) => {
-  for (const path of ["/", "/tour/", "/results/", "/explore/", "/playground/", "/trace/", "/method/", "/review/", "/guide/"]) {
+  for (const path of ["", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"]) {
     await page.goto(path);
     await expect(page.getByTestId("notice")).toContainText("Research project");
   }
 });
 
 test("journey 3: a team reads the audit and the guarantee table", async ({ page }) => {
-  await page.goto("/results/");
+  await page.goto("results/");
   const s = site.audit.summary;
   await expect(page.getByTestId("audit-summary")).toContainText(`${s.targets} servers, ${s.cases} write-tool cases`);
   for (const r of site.audit.repeated) {
@@ -31,7 +33,7 @@ test("journey 3: a team reads the audit and the guarantee table", async ({ page 
 });
 
 test("journey 4: a visitor sees two payments, switches oncecall on, sees one", async ({ page }) => {
-  await page.goto("/playground/");
+  await page.goto("playground/");
   await page.locator("select[name=scenario]").selectOption("pay_invoice");
   await page.locator("select[name=fault]").selectOption("lost_response");
   await page.locator("select[name=offers]").selectOption("keys");
@@ -47,7 +49,7 @@ test("journey 4: a visitor sees two payments, switches oncecall on, sees one", a
 });
 
 test("journey 5: a researcher downloads results and a trace with the licence", async ({ page, request }) => {
-  await page.goto("/results/");
+  await page.goto("results/");
   await expect(page.getByTestId("licence")).toContainText("CC BY 4.0");
   const link = page.getByRole("link", { name: "audit (JSON)" });
   const audit = await (await request.get((await link.getAttribute("href"))!)).json();
@@ -65,7 +67,7 @@ const LIVE = process.env.E2E_LIVE === "1";
 
 test("the live model is off unless a deployment turns it on", async ({ page, request }) => {
   test.skip(LIVE, "this run has the stub model on");
-  await page.goto("/playground/");
+  await page.goto("playground/");
   await expect(page.getByRole("button", { name: "Run" }).first()).toBeVisible();
   await expect(page.getByTestId("live-switch")).toHaveCount(0);
   const r = await request.post(`${API}/api/playground`, { data: { live: true } });
@@ -73,7 +75,7 @@ test("the live model is off unless a deployment turns it on", async ({ page, req
 });
 
 test("the 60-second demo: two payments, then one, then held", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("");
   await page.getByTestId("start-tour").click();
   await page.getByRole("button", { name: "Run all three" }).click();
   await expect(page.getByTestId("step-1").getByTestId("effects")).toHaveText("Payments made: 2");
@@ -83,7 +85,7 @@ test("the 60-second demo: two payments, then one, then held", async ({ page }) =
 });
 
 test("a practice sandbox gives one command that reaches a simulated MCP server", async ({ page, request }) => {
-  await page.goto("/playground/");
+  await page.goto("playground/");
   await page.getByTestId("practice-new").click();
   const command = page.getByTestId("practice-command");
   await expect(command).toContainText("--preset payments");
@@ -102,7 +104,7 @@ test("a practice sandbox gives one command that reaches a simulated MCP server",
 });
 
 test("the explorer looks up a cell: all episodes, then one framework and no protection", async ({ page }) => {
-  await page.goto("/explore/");
+  await page.goto("explore/");
   await expect(page.getByTestId("cell-n")).toHaveText(String(site.replication.scored));
   await expect(page.getByTestId("cell-repeated")).toContainText(`${site.replication.repeated} (`);
   await page.getByTestId("dim-2").selectOption("langgraph");
@@ -113,14 +115,14 @@ test("the explorer looks up a cell: all episodes, then one framework and no prot
 
 test("live mode with the stub model: the switch, a run, and the tour's fourth step", async ({ page }) => {
   test.skip(!LIVE, "needs E2E_LIVE=1 (the scripted stub model)");
-  await page.goto("/playground/");
+  await page.goto("playground/");
   await expect(page.getByTestId("live-switch")).toContainText("runs left today");
   await page.getByTestId("live-switch").locator("input").check();
   await page.locator("select[name=fault]").selectOption("lost_response");
   await page.getByRole("button", { name: "Run", exact: true }).click();
   await expect(page.getByTestId("verdict")).toContainText("2 times");
   await expect(page.getByTestId("trace")).toContainText("Live model");
-  await page.goto("/tour/");
+  await page.goto("tour/");
   await page.getByTestId("step-4").getByRole("button", { name: "Run" }).click();
   await expect(page.getByTestId("step-4").getByTestId("effects")).toHaveText("Payments made: 2");
 });

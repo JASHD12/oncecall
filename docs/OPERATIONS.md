@@ -77,7 +77,18 @@ The demo runs as one container on a Hugging Face Docker Space (free "CPU basic"
 hardware): `docker/space.Dockerfile` builds the site and serves it from the API process
 on port 7860, as user 1000. `scripts/space_bundle.py` builds what is uploaded, and
 `.github/workflows/deploy-space.yml` uploads it after CI passes on the public `main`
-(variables and secret from H17).
+(variables and secret from H17). Live since 2026-12-18: Space `Jash700/oncecall`,
+address `https://jash700-oncecall.hf.space`.
+
+After each deploy, `.github/workflows/space-e2e.yml` waits for the Space to answer and
+runs the browser journeys twice: on the Space alone (site and API on one address) and on
+GitHub Pages calling the Space (T116). The journeys' paths are relative to
+`E2E_SITE_URL`, so the same file runs locally, on the Space and under `/oncecall/`.
+
+The dataset (T131): `.github/workflows/publish-dataset.yml`, started by hand, builds it
+with `oncecall dataset build`, uploads it to `ONCECALL_DATASET_ID` with `HF_TOKEN`
+(files no longer built are removed) and then runs `scripts/dataset_check.py` against the
+uploaded files (T133). Start it again whenever the committed results change.
 
 | Setting (environment) | Value in the image |
 |---|---|

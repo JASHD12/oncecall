@@ -356,8 +356,10 @@ A task is ticked only when its "Done when" checks were run and passed.
   Result: `scripts/space_bundle.py` (Space front matter, notice, only the files the
   image copies; refuses on any publication-check finding;
   `tests/test_space_bundle.py`) and `.github/workflows/deploy-space.yml` (after CI on
-  main, or by hand; skipped until `ONCECALL_SPACE_ID` is set). Not run against a Space
-  yet. BLOCKED(needs H17)
+  main, or by hand; skipped until `ONCECALL_SPACE_ID` is set). 2026-12-18: run by hand
+  (50286005884) uploaded the bundle; the Space answered `/api/health` 200 a minute
+  later. The automatic run after a push to public `main` is checked with the T116
+  sync. BLOCKED(needs the first automatic deploy)
 - [x] T113: Guided demo: landing page, three-step presets, side-by-side view, expiry
   note on the trace page. Done when: a Playwright journey sees two effects, then one.
   Result: `/tour/` (three preset runs side by side: 2 payments, 1, held), a "Run the
@@ -376,7 +378,12 @@ A task is ticked only when its "Done when" checks were run and passed.
   Space"; restart exercise run locally and written up
   (docs/exercises/2026-12-16-restart.md), to repeat on the Space after H17.
 - [!] T116: `space-e2e.yml`: the journeys against the Space. Done when they pass;
-  closes T074 and unblocks T090. BLOCKED(needs H17)
+  closes T074 and unblocks T090.
+  Result (2026-12-18): `.github/workflows/space-e2e.yml` (after each deploy and by hand;
+  matrix: the Space alone, and Pages calling the Space). Journey paths made relative to
+  `E2E_SITE_URL`. Run from this session against the live deployment: 8 passed, 1
+  skipped (live model off) on each target; locally `make web-e2e` 8 passed. Waits for
+  its first run in the public repository.
 
 ## M13. Adoption tools
 
@@ -408,7 +415,11 @@ A task is ticked only when its "Done when" checks were run and passed.
   with the Hub `configs:` YAML. `tests/test_dataset.py`: counts equal `site-data`; a
   planted blocked name stops the build.
 - [!] T131: Upload to the dataset repository. Done when: the Hub viewer shows every
-  config and the README and site link to it. BLOCKED(needs H17)
+  config and the README and site link to it.
+  Result (2026-12-18): `.github/workflows/publish-dataset.yml` (by hand: build, upload
+  to `ONCECALL_DATASET_ID`, then `scripts/dataset_check.py` on the Hub). Local build:
+  five configs, 856 KB, `dataset-check: SAME`, no blocked name. The links are added
+  after the first upload. BLOCKED(needs H32)
 - [x] T132: Explorer page `/explore` from a precomputed `web/data/cube.json`. Done
   when: cube totals equal the report tables and a Playwright journey passes.
   Result: 2026-12-17: `/explore` reads `web/data/cube.json` (2,160 precomputed cells

@@ -1,0 +1,33 @@
+name: publish-dataset
+# Uploads the results as the Hub dataset ONCECALL_DATASET_ID (T131), then recomputes the
+# README numbers from the uploaded files (T133, scripts/dataset_check.py). By hand only:
+# the owner starts it after the results change. Runs only in the public repository, with
+# the secret HF_TOKEN that can write only to the Space and this dataset (H17). The build
+# refuses on any blocked name (oncecall.dataset); library names stay hidden.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-dataset
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.event.repository.private == false && vars.ONCECALL_DATASET_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv "huggingface_hub==2.7.0"
+      - run: uv sync --locked
+      - run: uv run oncecall dataset build --out dataset
+      - name: Upload (files no longer in the build are removed)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DATASET: ${{ vars.ONCECALL_DATASET_ID }}
+        run: hf upload "$DATASET" dataset . --repo-type=dataset --delete="*" --commit-message "Results ${GITHUB_SHA::7}"
+      - name: The README numbers again, from the uploaded files
+        run: uv run python scripts/dataset_check.py --dataset "${{ vars.ONCECALL_DATASET_ID }}"
