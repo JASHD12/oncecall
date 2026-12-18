@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -234,7 +235,11 @@ def neighbours() -> dict[str, Any]:
 
 def project() -> dict[str, Any]:
     """Facts about the repository for the reviewer page: the repository address (from
-    CITATION.cff) and the CI jobs (from ci.yml)."""
+    CITATION.cff), the CI jobs (from ci.yml), and the demo and dataset addresses (from
+    ``[project.urls]`` in pyproject.toml, empty while not published)."""
+    urls = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"].get(
+        "urls", {}
+    )
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     repo = re.search(r'^repository-code:\s*"?([^"\n]+)"?', cff, re.M)
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
@@ -243,6 +248,8 @@ def project() -> dict[str, Any]:
     return {
         "repository": repo.group(1).strip() if repo else "",
         "ci_jobs": jobs,
+        "demo": urls.get("Demo", ""),
+        "dataset": urls.get("Dataset", ""),
     }
 
 

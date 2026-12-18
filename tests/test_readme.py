@@ -145,7 +145,12 @@ def test_what_the_try_it_section_names_exists() -> None:
         assert (site.ROOT / rel).exists(), rel
     makefile = (site.ROOT / "Makefile").read_text(encoding="utf-8")
     assert "make dataset" in section and "\ndataset:" in makefile
-    assert "not deployed yet" in section and "not uploaded yet" in section
+    # Deployed and uploaded on 2026-12-18 (T116, T131): the section links both addresses.
+    urls = tomllib.loads((site.ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+        "urls"
+    ]
+    assert urls["Demo"] in section and urls["Dataset"] in section
+    assert "not deployed yet" not in text and "not uploaded yet" not in text
 
 
 def test_badges_state_what_the_project_declares() -> None:
@@ -174,3 +179,19 @@ def test_the_recording_is_made_from_a_real_run() -> None:
     spec.loader.exec_module(rt)
     assert rt.main(["--check"]) == 0, "run `uv run python scripts/record_terminal.py`"
     assert "docs/media/terminal.svg" in site.README.read_text(encoding="utf-8")
+
+
+def test_demo_and_dataset_links_come_from_one_place() -> None:
+    """T131: the README and the site link the demo and the dataset named in
+    ``[project.urls]``; the site data carries the same addresses."""
+    urls = tomllib.loads((site.ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+        "urls"
+    ]
+    readme = site.README.read_text(encoding="utf-8")
+    for key in ("Demo", "Dataset"):
+        assert urls[key] in readme, key
+    facts = site.project()
+    assert facts["demo"] == urls["Demo"]
+    assert facts["dataset"] == urls["Dataset"]
+    stored = json.loads((site.ROOT / "web" / "data" / "site.json").read_text(encoding="utf-8"))
+    assert stored["project"]["dataset"] == urls["Dataset"]

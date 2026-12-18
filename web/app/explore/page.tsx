@@ -4,6 +4,7 @@
 // `oncecall site-data` computes from the stored results; the page does no arithmetic.
 import { useState } from "react";
 import cube from "@/data/cube.json";
+import { data } from "@/lib/data";
 
 type Cell = { n: number; repeated: number; rate: number; low: number; high: number; success: number };
 const cells = cube.cells as Record<string, Cell>;
@@ -61,7 +62,9 @@ export default function Explore() {
       <details>
         <summary className="cursor-pointer text-sm">Episodes ({shown.length})</summary>
         <p className="text-xs text-slate-600">
-          The tool calls of each episode are in the dataset&apos;s <code>replication_calls</code> configuration.
+          The tool calls of each episode are in the{" "}
+          <a className="underline" data-testid="dataset-link" href={data.project.dataset}>dataset</a>&apos;s{" "}
+          <code>replication_calls</code> configuration.
         </p>
         <ul className="font-mono text-xs">
           {shown.slice(0, 200).map((e) => (

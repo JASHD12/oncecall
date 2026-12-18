@@ -4,6 +4,10 @@
 
 ## Done log
 
+- 2026-12-18 T131, T133 done: the owner ran `publish-dataset` (H32); the Hub viewer
+  shows all five configs with the built row counts; `dataset-check` SAME against the
+  Hub. README, `/results` and `/explore` link the dataset and the demo from
+  `[project.urls]`.
 - 2026-12-18 T112, T116, T074 done: public push 0d22d84 ran CI, deployed the Space by
   itself and then `space-e2e` (Space 8 passed, Pages 8 passed). T090 waits for a month
   of probes.
@@ -240,8 +244,8 @@
 
 - Live addresses: public repository https://github.com/JASHD12/oncecall (commits
   d8e5da1, e03e743, ae4751d); site https://jashd12.github.io/oncecall/ (H27, recorded
-  runs only). The Space `Jash700/oncecall` exists but is empty (H17 steps 2 to 4);
-  PyPI waits for H7. No post, report or message was sent.
+  runs while the Space sleeps); Space https://jash700-oncecall.hf.space (H17); dataset
+  https://huggingface.co/datasets/Jash700/oncecall-runs (H32). PyPI waits for H7. No post, report or message was sent.
 - Private `JASHD12/oncecall-dev`: pull requests 1, 2, 3 merged in order (910b4bd,
   5270097, 019d635); 4 (H14), 5 (H15, H16: 15919a9) and 6 (CI export job only in the
   private repository) merged, each with CI green; `scripts/check_remote.py` OK before

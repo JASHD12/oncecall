@@ -416,12 +416,15 @@ A task is ticked only when its "Done when" checks were run and passed.
   the stored episodes hold tool calls, so the per-turn config is per call) and a card
   with the Hub `configs:` YAML. `tests/test_dataset.py`: counts equal `site-data`; a
   planted blocked name stops the build.
-- [!] T131: Upload to the dataset repository. Done when: the Hub viewer shows every
+- [x] T131: Upload to the dataset repository. Done when: the Hub viewer shows every
   config and the README and site link to it.
   Result (2026-12-18): `.github/workflows/publish-dataset.yml` (by hand: build, upload
   to `ONCECALL_DATASET_ID`, then `scripts/dataset_check.py` on the Hub). Local build:
-  five configs, 856 KB, `dataset-check: SAME`, no blocked name. The links are added
-  after the first upload. BLOCKED(needs H32)
+  five configs, 856 KB, `dataset-check: SAME`, no blocked name. First upload by the
+  owner (run 50290159225, Hub commit daa6721): the Hub viewer lists all five configs,
+  none failed, rows 50, 57, 65, 1,866 and 768 as built. Links: `[project.urls]` in
+  `pyproject.toml` (one place), the README, `/results` and `/explore` (from
+  `site.json`), checked by `tests/test_readme.py` and journey 5.
 - [x] T132: Explorer page `/explore` from a precomputed `web/data/cube.json`. Done
   when: cube totals equal the report tables and a Playwright journey passes.
   Result: 2026-12-17: `/explore` reads `web/data/cube.json` (2,160 precomputed cells
@@ -430,12 +433,12 @@ A task is ticked only when its "Done when" checks were run and passed.
   cube; a Playwright journey looks up two cells. Narrowed: the episode list links to
   the dataset's `replication_calls` instead of a trace viewer (the replication
   transcripts are not served as static files).
-- [!] T133: `make dataset-check` recomputes the README numbers from the published
+- [x] T133: `make dataset-check` recomputes the README numbers from the published
   files. Done when: it passes once against the Hub (after T131).
   Result: 2026-12-17: `make dataset-check DATASET_ID=owner/name`
   (`scripts/dataset_check.py`) recomputes the README numbers from the published files;
-  tested against a local build. The run against the Hub waits for the upload.
-  BLOCKED(needs H17)
+  tested against a local build. Against the Hub 2026-12-18: `dataset-check: SAME as
+  the repository`, in the upload workflow and again from this session.
 
 ## M15. Live open-model mode and an open-model round
 

@@ -54,7 +54,7 @@ of guessing. Run `check` only against test instances: it really calls the write 
 More: the [audit of open-source MCP servers](docs/AUDIT.md), a field guide for
 server authors, [make a write tool safe to retry](docs/guide/README.md), the
 [method and its limits](docs/DESIGN.md), and a guided tour of the same story on the
-demo site (`/tour`; not deployed yet, see below). Every number above is computed from
+[demo site](https://jashd12.github.io/oncecall/tour/). Every number above is computed from
 the stored results by `uv run oncecall site-data`, and a test fails if this file and the
 results disagree. Status: research prototype, not yet on the package index (the
 recording above was made by `scripts/record_terminal.py` from a real run).
@@ -65,10 +65,13 @@ recording above was made by `scripts/record_terminal.py` from a real run).
 - **On the demo site**: a guided demo, the results explorer (`/explore`), the
   playground and practice MCP servers to point the checker or your own agent at. The
   site and the API run as one container (`docker/space.Dockerfile`, tested in CI) for
-  a Hugging Face Space, and the same pages on GitHub Pages play recorded runs while the
-  Space sleeps; it is not deployed yet (docs/OPERATIONS.md).
-- **The data**: `make dataset` writes every result as JSON lines with a data card, for
-  a dataset on the Hugging Face Hub (not uploaded yet).
+  a Hugging Face Space, and the same pages on
+  [GitHub Pages](https://jashd12.github.io/oncecall/) play recorded runs while the
+  Space sleeps (docs/OPERATIONS.md).
+- **The data**: every result as JSON lines with a data card, in the
+  [dataset on the Hugging Face Hub](https://huggingface.co/datasets/Jash700/oncecall-runs)
+  (`make dataset` builds the same files; `make dataset-check` recomputes the numbers
+  above from the published ones).
 
 ## The problem
 

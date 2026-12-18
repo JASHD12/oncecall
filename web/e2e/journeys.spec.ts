@@ -51,6 +51,7 @@ test("journey 4: a visitor sees two payments, switches oncecall on, sees one", a
 test("journey 5: a researcher downloads results and a trace with the licence", async ({ page, request }) => {
   await page.goto("results/");
   await expect(page.getByTestId("licence")).toContainText("CC BY 4.0");
+  await expect(page.getByTestId("dataset-link")).toHaveAttribute("href", site.project.dataset);
   const link = page.getByRole("link", { name: "audit (JSON)" });
   const audit = await (await request.get((await link.getAttribute("href"))!)).json();
   expect(audit.round).toBe(site.audit.round);

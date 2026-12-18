@@ -75,6 +75,12 @@ export default function Results() {
           ))}
         </ul>
         <p className="text-sm">Every playground run has a trace at <code>/api/traces/&lt;id&gt;</code>.</p>
+        {data.project.dataset && (
+          <p className="text-sm">
+            The same results as a{" "}
+            <a className="underline" data-testid="dataset-link" href={data.project.dataset}>dataset on the Hugging Face Hub</a>.
+          </p>
+        )}
         <p data-testid="licence" className="text-sm">{data.licence}</p>
       </section>
       <p className="text-xs">Sources: {Object.values(data.sources).join(", ")}.</p>

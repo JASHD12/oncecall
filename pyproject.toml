@@ -34,6 +34,8 @@ Homepage = "https://github.com/JASHD12/oncecall"
 Source = "https://github.com/JASHD12/oncecall"
 Issues = "https://github.com/JASHD12/oncecall/issues"
 Documentation = "https://github.com/JASHD12/oncecall#readme"
+Demo = "https://jashd12.github.io/oncecall/"
+Dataset = "https://huggingface.co/datasets/Jash700/oncecall-runs"
 
 [project.scripts]
 oncecall = "oncecall.cli:main"

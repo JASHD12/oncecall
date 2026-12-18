@@ -999,7 +999,9 @@
    "reproduce",
    "publication",
    "public-export"
-  ]
+  ],
+  "demo": "https://jashd12.github.io/oncecall/",
+  "dataset": "https://huggingface.co/datasets/Jash700/oncecall-runs"
  },
  "guide": [
   {
