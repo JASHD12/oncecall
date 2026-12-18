@@ -655,6 +655,10 @@ the third issue).
   first publish waits for H27); the Space allows the Pages origin. Offline journey
   (`E2E_OFFLINE=1 make web-e2e`, export under /oncecall/, an API that never answers)
   3 passed; T113 journeys with the API up 8 passed, in both local modes and live-stub.
+  Published 2026-12-18 (H27): https://jashd12.github.io/oncecall/ ; home, tour,
+  playground, method and results load in Chromium with no failed request; with the
+  Space not answering, the tour's "Run all three" plays the recorded runs (payments
+  made 2, 1, held).
 - [x] T174: First screen of the README (extends T160). Order: one sentence (proposal: "Did
   your AI agent just run that action twice? Test whether an interrupted tool call is safe to
   retry."); a 20-second terminal recording made by a script from a real run (never edited by

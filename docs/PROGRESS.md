@@ -4,6 +4,10 @@
 
 ## Done log
 
+- 2026-12-18 H27 done by the owner; the site is live at https://jashd12.github.io/oncecall/
+  (pages run 50281016644). Checked in Chromium: home, tour, playground, method and
+  results load; the tour plays recorded runs while the Space (`Jash700/oncecall`,
+  empty, H17) sleeps.
 - 2026-12-18 T101, T102, T103 done; T193 not needed (public name is `oncecall`). Public
   `JASHD12/oncecall`: d8e5da1 (first copy), e03e743 (CI: export job only in the
   private repository); CI green, `publication` READY; install from the public git
@@ -144,6 +148,11 @@
 
 ## Surprising
 
+- 2026-12-18 Moving this session to a new cloud environment (for the site's and the
+  Space's hosts) reset the checkout's `origin` to the public `JASHD12/oncecall`. A
+  following `git checkout -B ... origin/main` put the public tree in the working copy;
+  `check_remote` then said OK, correctly, since that tree held no private file. Nothing
+  was pushed. Read `git remote -v` after any environment change, before a fetch.
 - With a retry option switched on (OpenAI Agents SDK `max_retry_attempts`, LangGraph
   `RetryPolicy`), the framework re-sends the payment and the model is told it
   succeeded; nothing tells it the first attempt also went through.
@@ -222,8 +231,9 @@
 ## Session report (2026-12-18, merge and first public copy)
 
 - Live addresses: public repository https://github.com/JASHD12/oncecall (commits
-  d8e5da1, e03e743). Nothing else is deployed: Pages, the Space and PyPI wait for
-  H27, H17 and H7. No post, report or message was sent.
+  d8e5da1, e03e743, ae4751d); site https://jashd12.github.io/oncecall/ (H27, recorded
+  runs only). The Space `Jash700/oncecall` exists but is empty (H17 steps 2 to 4);
+  PyPI waits for H7. No post, report or message was sent.
 - Private `JASHD12/oncecall-dev`: pull requests 1, 2, 3 merged in order (910b4bd,
   5270097, 019d635); 4 (H14), 5 (H15, H16: 15919a9) and 6 (CI export job only in the
   private repository) merged, each with CI green; `scripts/check_remote.py` OK before
