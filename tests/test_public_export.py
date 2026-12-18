@@ -225,3 +225,11 @@ def test_private_folders_stay_out(tmp_path: Path) -> None:
     assert "outreach/notes.md" in rep.left_out
     assert not (tmp_path / "out/outreach").exists()
     assert (tmp_path / "out/outreachers.md").exists()
+
+
+def test_the_export_job_runs_only_in_the_private_repository() -> None:
+    """The public copy has no export rules (audit/export.toml is left out), so CI's
+    `public-export` job must not run there (it failed on the first public push)."""
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    job = ci.split("\n  public-export:", 1)[1].split("\n    steps:", 1)[0]
+    assert "if: github.event.repository.private == true" in job

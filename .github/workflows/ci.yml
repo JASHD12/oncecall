@@ -213,6 +213,8 @@ jobs:
           fetch-depth: 0  # the history scan needs every commit
       - run: python3 scripts/publish_check.py --report
   public-export:  # the public copy (docs/HANDOVER.md M11) must be clean and pass on its own
+    # Only in the private repository: the public copy has no audit/export.toml to export with.
+    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
