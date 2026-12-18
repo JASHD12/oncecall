@@ -1,9 +1,13 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18), built on PR JASHD12/oncecall#1. Owner items open: H7 to H9, H11 to H30. **In progress:** none ready. Open tasks wait for the owner (H7, H9, H11 to H18, the name decision for T193) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** none ready. Open tasks wait for the owner (H7, H9, H12, H13, H17, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2026-12-18 T101, T102, T103 done; T193 not needed (public name is `oncecall`). Public
+  `JASHD12/oncecall`: d8e5da1 (first copy), e03e743 (CI: export job only in the
+  private repository); CI green, `publication` READY; install from the public git
+  address ran `oncecall check` with `result: pass` in a fresh `python:3.12` container.
 - 2026-12-18 H15 and H16 done by the owner's delegation in chat: author `JASHD12` in
   `CITATION.cff` and `pyproject.toml`, the README section "How this was built" from the
   offered draft; export READY with no owner part open.
@@ -215,3 +219,25 @@
   public name (T193); the proposal on GitHub's workflow lockfile
   (`docs/DECISIONS.md`, Proposals).
 
+## Session report (2026-12-18, merge and first public copy)
+
+- Live addresses: public repository https://github.com/JASHD12/oncecall (commits
+  d8e5da1, e03e743). Nothing else is deployed: Pages, the Space and PyPI wait for
+  H27, H17 and H7. No post, report or message was sent.
+- Private `JASHD12/oncecall-dev`: pull requests 1, 2, 3 merged in order (910b4bd,
+  5270097, 019d635); 4 (H14), 5 (H15, H16: 15919a9) and 6 (CI export job only in the
+  private repository) merged, each with CI green; `scripts/check_remote.py` OK before
+  every push of the private tree.
+- Checks: `make check` 615 passed, 2 skipped; `make public-export` READY (owner parts
+  open: 0); a scan of the exported tree found no excluded file, no H12 name, handle
+  or address; public CI 11 jobs success, 1 skipped (pages and Space skipped for lack
+  of variables).
+- Known limits: the owner parts (H15) and the report reading (H16) were done by the
+  owner's delegation in chat; replace the author name or the "How this was built"
+  wording at any time and the next sync carries it. Public branch protection and
+  private vulnerability reporting are not set (H20, H21).
+- Running costs: none.
+- Owner approvals still open: H7 (PyPI), H8, H9 (posts), H12 (sending the maintainer
+  reports; names stay out of public text until its date), H13, H17 (Hugging Face),
+  H18, H20 to H30 (repository settings, Pages, traffic token, trials, Zenodo, talks);
+  the proposal on GitHub's workflow lockfile (`docs/DECISIONS.md`, Proposals).

@@ -314,19 +314,26 @@ A task is ticked only when its "Done when" checks were run and passed.
   inside the copy (454 passed locally). `tests/test_public_export.py` plants a name in
   text, a link, a table, a path, an archive member and a detail; export of today's
   tree prints READY with the two owner parts open.
-- [!] T101: Reading pass over every changed place for details that identify a project
+- [x] T101: Reading pass over every changed place for details that identify a project
   without its name. Done when: the report has a section "identifying details" and the
   owner has read it (H16).
-  Result: agent's pass done (docs/PUBLIC_COPY.md, "Reading pass"); the owner's read is
-  H16. BLOCKED(needs H16)
-- [!] T102: First push to the public repository, one commit. Done when: public CI is
+  Result: agent's pass done (docs/PUBLIC_COPY.md, "Reading pass"); H16 done 2026-12-18
+  by the owner's delegation (report READY, owner parts open: 0).
+- [x] T102: First push to the public repository, one commit. Done when: public CI is
   green, its `publication` job prints `READY`, and an install from the public git
-  address runs `oncecall check` in a fresh container. BLOCKED(needs H14, H15, H16)
-- [!] T103: The public-copy routine in `AGENTS.md` (export, guard, push after each
+  address runs `oncecall check` in a fresh container.
+  Result (2026-12-18): public `JASHD12/oncecall` commit d8e5da1 (first copy, 336 files);
+  its CI failed only in job `public-export` (no `audit/export.toml` in the copy), fixed
+  in the private CI (the job runs only where the repository is private) and synced as
+  e03e743: CI 11 jobs success, 1 skipped, `publication` prints
+  `publish-check: READY (nothing)`. In a fresh `python:3.12` container,
+  `uvx --from git+https://github.com/JASHD12/oncecall` ran `oncecall init` and
+  `oncecall check` on the payments world: `result: pass`, exit 0.
+- [x] T103: The public-copy routine in `AGENTS.md` (export, guard, push after each
   task; no hand edits in the public clone; the owner's OK again when `export.toml` or
   `disclosure.toml` changes). Done when: it is written and one sync followed it.
-  Result: routine in `AGENTS.md` and `docs/PUBLIC_COPY.md`; the first sync is T102.
-  BLOCKED(needs H14, H16)
+  Result: routine in `AGENTS.md` and `docs/PUBLIC_COPY.md`; followed for T102 (d8e5da1)
+  and the CI fix (e03e743): export READY, clone, replace all but `.git`, commit, push.
 
 ## M12. Hosted demo on a Hugging Face Space (replaces the server plan in T074)
 
@@ -497,14 +504,12 @@ A task is ticked only when its "Done when" checks were run and passed.
 ## M18. Launch: honest results, safe reports, install, first result (docs/LAUNCH_PLAN.md, approved 2026-12-17)
 
 Order (third issue, 2026-12-17): done first: T187, T182, T183, T170, T184, T172,
-T173, T185, T174 to T179, T188. Now: T189, T190, T194. After the owner's decision on
-the name: T193. After H7: T171. After the launch: T191, T186, T192; T180 and T181 only
+T173, T185, T174 to T179, T188. Then: T189, T190, T194, T101 to T103 (T193 not needed). After H7: T171. After the launch: T191, T186, T192; T180 and T181 only
 if their conditions hold.
 
-Where new work goes: until pull requests 1 and 2 are merged, documents and private
-drafts (T189, owner items, drafts) go on the branch of pull request 2; code and
-workflow files (T190, T191, T192, T193, T194) go on a new branch from its head, as a
-third draft pull request. Launch gate in `docs/DECISIONS.md` ("Launch gate", changed by
+Where new work goes: pull requests 1 to 3 are merged (2026-12-17). Each change goes on
+a branch of `oncecall-dev`, through a pull request into `main`, and then to the public
+copy by the routine of T103. Launch gate in `docs/DECISIONS.md` ("Launch gate", changed by
 the third issue).
 
 - [x] T187: Keep the private tree out of the public repository. After H14 GitHub no
@@ -856,7 +861,7 @@ the third issue).
   Result (2026-12-17): eight actions pinned, `tests/test_action_pins.py` in both trees.
   The owner chose no Dependabot, so `.github/dependabot.yml` was removed; pins are
   refreshed by hand at each release with `scripts/action_pins.py` (`docs/RELEASES.md`).
-- [!] T193: The public name in one place (only if the owner chooses a public name other
+- [x] T193: The public name in one place (only if the owner chooses a public name other
   than `oncecall`; before H14). First write the proposed change to H14 into
   `docs/HUMAN_TODO.md` and wait for the owner's answer. Then: the public address is read
   from one value in the export configuration; `pyproject.toml` (`[project.urls]`), the README
@@ -868,7 +873,8 @@ the third issue).
   Done when: a test finds no link to the private repository's address in the exported tree,
   the Pages build of T185 loads under the new base path, and `scripts/draft_numbers.py`
   still prints OK.
-  BLOCKED(needs the owner's decision on the public name, H14)
+  Result (2026-12-18): not needed. The owner created the public repository as
+  `JASHD12/oncecall` (H14), the name every file already uses.
 - [ ] T191: Key contract rounds (after the launch; release 0.2). Published rules for an
   idempotency key say more than "a retry does not repeat": the same key with different
   content must be refused, and a second request that arrives while the first still runs
