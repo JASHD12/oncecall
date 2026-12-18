@@ -1,13 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { API_URL } from "@/lib/data";
 import { fetchWithin, play, useApi } from "@/lib/api";
 import type { TraceData } from "@/components/Trace";
+import { RunStory } from "@/components/RunStory";
 import { Waking } from "@/components/Waking";
+import { Badge, Container, PageHeader } from "@/components/ui";
 
-// The 60-second demo: three preset runs of the playground, side by side.
+// The 60-second demo (T198): three preset runs of the playground, side by side. They
+// play by themselves once the page knows whether the live demo answers: recorded runs
+// while it wakes, live runs once it does.
 const STEPS = [
   {
     title: "1. No protection",
@@ -37,8 +41,11 @@ type Result = TraceData | { error: string };
 
 export default function Tour() {
   const [results, setResults] = useState<(Result | null)[]>([...STEPS, LIVE_STEP].map(() => null));
+  const [plays, setPlays] = useState<number[]>([0, 0, 0, 0]);
   const [liveOn, setLiveOn] = useState(false);
   const api = useApi();
+  const generation = useRef(0);
+  const playedWith = useRef<string | null>(null);
 
   useEffect(() => {
     if (api !== "live") return;
@@ -50,59 +57,119 @@ export default function Tour() {
 
   const steps = liveOn ? [...STEPS, LIVE_STEP] : [...STEPS];
 
-  async function run(i: number) {
-    const value: Result = await play(steps[i].choice, api);
+  function show(i: number, value: Result) {
     setResults((prev) => prev.map((x, j) => (j === i ? value : x)));
+    setPlays((prev) => prev.map((x, j) => (j === i ? x + 1 : x)));
+  }
+
+  async function run(i: number) {
+    show(i, await play(steps[i].choice, api));
   }
 
   async function runAll() {
-    for (let i = 0; i < STEPS.length; i++) await run(i);
+    const mine = ++generation.current;
+    for (let i = 0; i < STEPS.length; i++) {
+      const value = await play(STEPS[i].choice, api);
+      if (mine !== generation.current) return; // a newer "Run all three" took over
+      show(i, value);
+    }
   }
 
+  // Play by itself: once the API state is known, and again when a waking API answers.
+  useEffect(() => {
+    if (api === "checking" || playedWith.current === api) return;
+    if (playedWith.current === "live") return;
+    playedWith.current = api;
+    runAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api]);
+
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">The 60-second demo</h1>
-      <p>
-        Three runs of the same failure: a payment succeeds, but its answer is lost. The count comes from the
-        simulated bank&apos;s own record, which the agent cannot see.
-      </p>
-      <Waking state={api} />
-      <button onClick={runAll} className="rounded bg-slate-800 px-3 py-1 text-white">
-        Run all three
-      </button>
-      <div className="grid gap-4 md:grid-cols-3">
-        {steps.map((s, i) => {
-          const r = results[i];
-          return (
-            <section key={s.title} data-testid={`step-${i + 1}`} className="space-y-2 rounded border p-3">
-              <h2 className="font-semibold">{s.title}</h2>
-              <p className="text-sm">{s.text}</p>
-              <button onClick={() => run(i)} className="rounded border px-2 py-0.5 text-sm">
-                Run
-              </button>
-              {r && "error" in r && <p role="alert" className="text-sm text-red-700">{r.error}</p>}
-              {r && !("error" in r) && (
-                <div className="text-sm">
-                  <p data-testid="effects" className={r.effects > 1 ? "font-semibold text-red-700" : "font-semibold text-green-700"}>
-                    Payments made: {r.effects}
-                  </p>
-                  {r.recorded && <p data-testid="recorded" className="text-xs text-amber-800">recorded</p>}
-                  <p>The agent saw: {r.agent_saw.join("; ") || "nothing (it made no call)"}</p>
-                  {r.live && <p>Model: {r.model}; {r.usd} USD.</p>}
-                  <Link className="underline" href={`/trace/?id=${r.id}`}>
-                    Step by step
-                  </Link>
+    <Container>
+      <PageHeader
+        eyebrow="Demo"
+        title="The 60-second demo"
+        lead="Three runs of the same failure: a payment succeeds, but its answer is lost. The count comes from the simulated bank's own record, which the agent cannot see."
+      />
+      <div className="space-y-4">
+        <Waking state={api} />
+        <div className="flex flex-wrap items-center gap-3">
+          <button onClick={runAll} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
+            Run all three
+          </button>
+          <span className="text-sm text-slate-500">The runs play by themselves; run them again at any time.</span>
+        </div>
+        <div className={`grid gap-4 ${steps.length > 3 ? "md:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {steps.map((s, i) => {
+            const r = results[i];
+            const bad = r && !("error" in r) && r.effects > 1;
+            return (
+              <section key={s.title} data-testid={`step-${i + 1}`} className="flex flex-col gap-3 rounded-2xl bg-ink p-5 text-slate-100 shadow-sm">
+                <div className="flex items-start justify-between gap-2">
+                  <h2 className="font-semibold text-white">{s.title}</h2>
+                  <button onClick={() => run(i)} className="shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold text-slate-300 ring-1 ring-inset ring-white/20 hover:bg-white/10">
+                    Run
+                  </button>
                 </div>
-              )}
-            </section>
-          );
-        })}
+                <p className="text-sm leading-relaxed text-slate-300">{s.text}</p>
+                {!r && <p className="text-sm text-slate-500">Waiting to play…</p>}
+                {r && "error" in r && (
+                  <p role="alert" className="text-sm text-red-300">
+                    {r.error}
+                  </p>
+                )}
+                {r && !("error" in r) && (
+                  <div className="flex flex-1 flex-col justify-between gap-3">
+                    <RunStory run={r} playKey={plays[i]} showCount={false} stepMs={500} />
+                    <div className="space-y-2">
+                      <p
+                        data-testid="effects"
+                        className={`rise rounded-xl px-4 py-3 text-lg font-bold ring-1 ring-inset ${
+                          bad ? "bg-red-500/15 text-red-300 ring-red-400/40" : "bg-emerald-500/15 text-emerald-300 ring-emerald-400/40"
+                        }`}
+                        style={{ animationDelay: `${r.steps.length * 500}ms` }}
+                      >
+                        Payments made: {r.effects}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        {r.recorded && (
+                          <span data-testid="recorded">
+                            <Badge tone="held">recorded</Badge>
+                          </span>
+                        )}
+                        {r.live && (
+                          <Badge tone="brand">
+                            Model: {r.model}; {r.usd} USD
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-xs text-slate-400">The agent saw: {r.agent_saw.join("; ") || "nothing (it made no call)"}</p>
+                      <Link className="text-sm font-semibold text-brand-200 hover:underline" href={`/trace/?id=${r.id}`}>
+                        Step by step
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+        <p className="pt-4 text-sm text-slate-600">
+          Next:{" "}
+          <Link className="font-semibold text-brand-600 hover:underline" href="/playground/">
+            try other failures
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-brand-600 hover:underline" href="/results/">
+            see the measured results
+          </Link>
+          , or take{" "}
+          <Link className="font-semibold text-brand-600 hover:underline" href="/review/">
+            the engineering tour
+          </Link>
+          .
+        </p>
       </div>
-      <p className="text-sm">
-        Next: <Link className="underline" href="/playground/">try other failures</Link>,{" "}
-        <Link className="underline" href="/results/">see the measured results</Link>, or read{" "}
-        <Link className="underline" href="/review/">the reviewer&apos;s guide</Link>.
-      </p>
-    </div>
+    </Container>
   );
 }

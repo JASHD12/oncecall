@@ -4,6 +4,15 @@
 
 ## Done log
 
+- 2026-12-18 M19 (T195 to T200), at the owner's request ("no hiring manager or visitor
+  would use the site"): a landing page with an animated before/after from the recorded
+  runs, results as bars, a framework matrix and a library grid, a demo that plays by
+  itself, the other pages on shared components, a phone menu (the old header ran off a
+  375 px screen), link previews (`web/public/og.png` from `web/scripts/og-image.mjs`),
+  icon, robots, sitemap, 404. New site-data fields `audit.servers`, `labels`,
+  `project.site`, tested against the results. `web/e2e/layout.spec.ts` in the online and
+  offline runs. The owner chose: product landing page, project only (no author block),
+  work here and exported.
 - 2026-12-18 T131, T133 done: the owner ran `publish-dataset` (H32); the Hub viewer
   shows all five configs with the built row counts; `dataset-check` SAME against the
   Hub. README, `/results` and `/explore` link the dataset and the demo from

@@ -929,3 +929,35 @@ the third issue).
   `completion replayed` (the completion is sent twice; a second effect is a failure); an
   eighth guide pattern. Done when: CI shows the failing and the fixed variant, and
   `docs/SOURCES.md` quotes the two sentences with the date.
+
+## M19. Site redesign for visitors (owner's request, 2026-12-18)
+
+The site works but reads like a test page: plain text home, a disclaimer first on every
+page, a header that overflows on phones, results as raw tables with internal ids, no
+preview card when a link is shared. Owner's choices: a product landing page, project
+only (no author block), changes made here and exported. Rules kept: every number from
+`site.json` (new derived values in `oncecall site-data`), libraries anonymous, no new
+dependency, the e2e test ids stay.
+
+- [x] T195: Site shell and design system: tokens in `globals.css`, shared components
+  (`web/components/ui.tsx`), sticky header with a menu that works on phones, footer
+  with the notice and the licence, metadata with an Open Graph image, icon, robots,
+  sitemap and a 404 page. Done when: no page overflows at 375 px and every page has a
+  title, description and preview image (T200's test).
+- [x] T196: Home as a landing page: hero with the install command, an animated
+  before/after from the recorded runs, stat cards linked to their evidence, how it
+  works, who it is for, how it was checked. Done when: the home journey passes and the
+  numbers on it are all from `site.json`.
+- [x] T197: Results that read at a glance: summary cards, a bar per audited server
+  (`audit.servers` from site-data), a framework matrix, a library grid, the overhead
+  bars, plain-word labels (`labels` from site-data). Done when: journeys 3 and 5 pass
+  and `tests/test_site.py` checks the new fields against the results.
+- [x] T198: The demo plays by itself: the tour runs its three cases on load (recorded
+  while the API wakes, live once it answers) and ends on a large count per case. Done
+  when: the journeys and the offline and video specs pass.
+- [x] T199: The other pages with the shared components: playground, trace timeline,
+  explore, guide, method, and the reviewer page labelled "Engineering". Done when: all
+  journeys pass.
+- [x] T200: Site quality gate: `web/e2e/layout.spec.ts` (no horizontal overflow at
+  375 and 1366 px, title, description and `og:image` on every page) in the site's CI
+  jobs, online and offline. Done when: it passes locally and in CI.

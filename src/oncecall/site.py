@@ -175,7 +175,13 @@ def build(name_libraries: bool = False) -> dict[str, Any]:
     return {
         "sources": SOURCES,
         "licence": LICENCE,
-        "audit": {"round": a["round"], "date": a["date"], "summary": counts, "repeated": repeated},
+        "audit": {
+            "round": a["round"],
+            "date": a["date"],
+            "summary": counts,
+            "repeated": repeated,
+            "servers": servers(a),
+        },
         "frameworks": {
             "date": f["date"],
             "cases": len(f_rows),
@@ -195,7 +201,60 @@ def build(name_libraries: bool = False) -> dict[str, Any]:
         "project": project(),
         "guide": guide(),
         "neighbours": neighbours(),
+        "labels": LABELS,
     }
+
+
+def servers(a: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per audited server for the results chart (T197): its cases, how many
+    repeated on a keyless retry, and that share in percent (most repeats first)."""
+    rows = []
+    for t in a["targets"]:
+        if t.get("not_run") or t["error"]:
+            continue
+        cases = len(t["tools"])
+        rep = sum(1 for r in t["tools"] if audit.classify(r) == "repeats, no claim")
+        rows.append(
+            {
+                "server": t["package"],
+                "version": t["version"],
+                "cases": cases,
+                "repeated": rep,
+                "share": round(100 * rep / cases) if cases else 0,
+            }
+        )
+    return sorted(rows, key=lambda r: (-r["share"], -r["repeated"], r["server"]))
+
+
+#: Plain words for the identifiers the results use, shown beside them on the site (T197).
+LABELS: dict[str, str] = {
+    # faults
+    "none": "no fault",
+    "lost_response": "response lost",
+    "timeout_after_commit": "time-out after it went through",
+    "late_commit": "went through late",
+    "error_after_commit": "error after it went through",
+    "error_500_after_commit": "HTTP 500 after it went through",
+    "duplicate_delivery": "delivered twice",
+    # library cases
+    "concurrent": "two calls at once",
+    "expired": "record expired",
+    "killed": "worker killed mid-call",
+    "other_args": "same key, other arguments",
+    "store_down": "store unavailable",
+    # verdicts
+    "repeats": "repeats",
+    "safe": "safe",
+    "silent_replay": "silent replay",
+    # what a service offers
+    "keys": "idempotency keys",
+    "read_back": "read-back only",
+    "neither": "neither",
+    # scenarios
+    "pay_invoice": "pay an invoice",
+    "redeem": "redeem a voucher",
+    "send_email": "send an e-mail",
+}
 
 
 def guide() -> list[dict[str, Any]]:
@@ -245,12 +304,21 @@ def project() -> dict[str, Any]:
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     jobs_block = ci.split("\njobs:\n", 1)[1]
     jobs = re.findall(r"^  ([A-Za-z0-9_-]+):", jobs_block, re.M)
+    address = repo.group(1).strip() if repo else ""
     return {
-        "repository": repo.group(1).strip() if repo else "",
+        "repository": address,
+        "site": pages_address(address),
         "ci_jobs": jobs,
         "demo": urls.get("Demo", ""),
         "dataset": urls.get("Dataset", ""),
     }
+
+
+def pages_address(repository: str) -> str:
+    """The GitHub Pages address of a repository on github.com (T195): the canonical
+    address of the site, used for link previews. Empty for any other host."""
+    m = re.fullmatch(r"https://github\.com/([^/]+)/([^/]+?)/?", repository)
+    return f"https://{m.group(1).lower()}.github.io/{m.group(2)}" if m else ""
 
 
 README = ROOT / "README.md"

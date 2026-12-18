@@ -96,6 +96,99 @@
     "version": "2025.4.25",
     "case": "write_query"
    }
+  ],
+  "servers": [
+   {
+    "server": "mcp-server-qdrant",
+    "version": "0.8.1",
+    "cases": 1,
+    "repeated": 1,
+    "share": 100
+   },
+   {
+    "server": "mongodb-mcp-server",
+    "version": "3.6.0",
+    "cases": 4,
+    "repeated": 2,
+    "share": 50
+   },
+   {
+    "server": "@bytebase/dbhub",
+    "version": "2.2.0",
+    "cases": 2,
+    "repeated": 1,
+    "share": 50
+   },
+   {
+    "server": "mcp-server-motherduck",
+    "version": "1.1.1",
+    "cases": 2,
+    "repeated": 1,
+    "share": 50
+   },
+   {
+    "server": "mcp-server-sqlite",
+    "version": "2025.4.25",
+    "cases": 2,
+    "repeated": 1,
+    "share": 50
+   },
+   {
+    "server": "@wonderwhy-er/desktop-commander",
+    "version": "0.3.6",
+    "cases": 5,
+    "repeated": 2,
+    "share": 40
+   },
+   {
+    "server": "redis-mcp-server",
+    "version": "0.5.1",
+    "cases": 8,
+    "repeated": 3,
+    "share": 38
+   },
+   {
+    "server": "@modelcontextprotocol/server-filesystem",
+    "version": "2.4.3",
+    "cases": 6,
+    "repeated": 2,
+    "share": 33
+   },
+   {
+    "server": "basic-memory",
+    "version": "1.1.0",
+    "cases": 4,
+    "repeated": 1,
+    "share": 25
+   },
+   {
+    "server": "serena-agent",
+    "version": "2.1.0",
+    "cases": 6,
+    "repeated": 1,
+    "share": 17
+   },
+   {
+    "server": "@modelcontextprotocol/server-memory",
+    "version": "2.2.3",
+    "cases": 3,
+    "repeated": 0,
+    "share": 0
+   },
+   {
+    "server": "chroma-mcp",
+    "version": "0.2.6",
+    "cases": 3,
+    "repeated": 0,
+    "share": 0
+   },
+   {
+    "server": "mcp-server-git",
+    "version": "2026.12.11",
+    "cases": 4,
+    "repeated": 0,
+    "share": 0
+   }
   ]
  },
  "frameworks": {
@@ -987,6 +1080,7 @@
  },
  "project": {
   "repository": "https://github.com/JASHD12/oncecall",
+  "site": "https://jashd12.github.io/oncecall",
   "ci_jobs": [
    "check",
    "web",
@@ -1145,5 +1239,28 @@
     "read": "2026-12-17"
    }
   ]
+ },
+ "labels": {
+  "none": "no fault",
+  "lost_response": "response lost",
+  "timeout_after_commit": "time-out after it went through",
+  "late_commit": "went through late",
+  "error_after_commit": "error after it went through",
+  "error_500_after_commit": "HTTP 500 after it went through",
+  "duplicate_delivery": "delivered twice",
+  "concurrent": "two calls at once",
+  "expired": "record expired",
+  "killed": "worker killed mid-call",
+  "other_args": "same key, other arguments",
+  "store_down": "store unavailable",
+  "repeats": "repeats",
+  "safe": "safe",
+  "silent_replay": "silent replay",
+  "keys": "idempotency keys",
+  "read_back": "read-back only",
+  "neither": "neither",
+  "pay_invoice": "pay an invoice",
+  "redeem": "redeem a voucher",
+  "send_email": "send an e-mail"
  }
 }

@@ -48,3 +48,39 @@ def test_project_facts_come_from_the_repository() -> None:
     p = site.build()["project"]
     assert p["repository"].startswith("https://github.com/")
     assert "check" in p["ci_jobs"] and "public-export" in p["ci_jobs"]
+
+
+def test_server_rows_add_up_to_the_summary() -> None:
+    d = site.build()["audit"]
+    rows, s = d["servers"], d["summary"]
+    assert sum(r["cases"] for r in rows) == s["cases"]
+    assert sum(r["repeated"] for r in rows) == s["repeats, no claim"]
+    assert {r["server"] for r in rows if r["repeated"]} == {r["server"] for r in d["repeated"]}
+    shares = [r["share"] for r in rows]
+    assert shares == sorted(shares, reverse=True)
+
+
+def test_every_identifier_the_site_shows_has_a_label() -> None:
+    import json
+
+    d = site.build()
+    labels = d["labels"]
+    recorded = json.loads(site.RECORDED.read_text(encoding="utf-8"))["options"]
+    shown = (
+        {r["fault"] for r in d["frameworks"]["rows"]}
+        | {r["case"] for r in d["libraries"]["rows"]}
+        | {r["verdict"] for r in d["libraries"]["rows"]}
+        | set(recorded["fault"])
+        | set(recorded["offers"])
+        | set(recorded["scenario"])
+    )
+    assert shown <= set(labels), sorted(shown - set(labels))
+
+
+def test_pages_address_follows_the_repository() -> None:
+    assert (
+        site.pages_address("https://github.com/JASHD12/oncecall")
+        == "https://jashd12.github.io/oncecall"
+    )
+    assert site.pages_address("https://gitlab.com/a/b") == ""
+    assert site.build()["project"]["site"].endswith(".github.io/oncecall")

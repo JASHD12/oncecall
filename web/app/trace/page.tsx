@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { API_URL } from "@/lib/data";
 import { fetchWithin, recordedTrace } from "@/lib/api";
 import { Trace, type TraceData } from "@/components/Trace";
+import { Container, PageHeader } from "@/components/ui";
 
 function Viewer() {
   const id = useSearchParams().get("id");
@@ -27,14 +28,15 @@ function Viewer() {
 
 export default function TracePage() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Trace</h1>
-      <p className="text-sm text-slate-600">
-        Runs are kept until the demo restarts (its disk is not persistent), so a shared link can stop working.
-      </p>
+    <Container>
+      <PageHeader
+        eyebrow="Trace"
+        title="One run, step by step"
+        lead="Runs are kept until the demo restarts (its disk is not persistent), so a shared link can stop working."
+      />
       <Suspense fallback={<p>Loading…</p>}>
         <Viewer />
       </Suspense>
-    </div>
+    </Container>
   );
 }

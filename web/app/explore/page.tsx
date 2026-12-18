@@ -5,6 +5,7 @@
 import { useState } from "react";
 import cube from "@/data/cube.json";
 import { data } from "@/lib/data";
+import { Card, Container, PageHeader } from "@/components/ui";
 
 type Cell = { n: number; repeated: number; rate: number; low: number; high: number; success: number };
 const cells = cube.cells as Record<string, Cell>;
@@ -21,59 +22,85 @@ export default function Explore() {
   const shown = cube.episodes.filter((e) => e.dims.every((d, i) => pick[i] === ALL || pick[i] === d));
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Explore the replication</h1>
-      <p className="text-sm">
-        {cube.label} Source: <code>{cube.source}</code>. One model and one run per cell: the numbers
-        describe this run, not models in general. Episodes not scored: {cube.unscored}.
-      </p>
-      <form className="flex flex-wrap gap-4" onSubmit={(e) => e.preventDefault()}>
-        {cube.dims.map((d, i) => (
-          <label key={d.label} className="text-sm">
-            {d.label}{" "}
-            <select
-              data-testid={`dim-${i}`}
-              value={pick[i]}
-              onChange={(e) => setPick(pick.map((p, j) => (j === i ? e.target.value : p)))}
-              className="border"
-            >
-              <option value={ALL}>all</option>
-              {d.values.map((v) => <option key={v} value={v}>{v}</option>)}
-            </select>
-          </label>
-        ))}
-      </form>
-      {cell ? (
-        <table data-testid="cell" className="text-sm">
-          <tbody>
-            <tr><td className="pr-4">Scored episodes</td><td data-testid="cell-n">{cell.n}</td></tr>
-            <tr>
-              <td className="pr-4">With a repeated effect</td>
-              <td data-testid="cell-repeated">
-                {cell.repeated} ({pct(cell.rate)}; 95% interval {pct(cell.low)} to {pct(cell.high)})
-              </td>
-            </tr>
-            <tr><td className="pr-4">Successful (benchmark rule)</td><td data-testid="cell-success">{cell.success}</td></tr>
-          </tbody>
-        </table>
-      ) : (
-        <p data-testid="cell-empty">No episodes with these filters.</p>
-      )}
-      <details>
-        <summary className="cursor-pointer text-sm">Episodes ({shown.length})</summary>
-        <p className="text-xs text-slate-600">
-          The tool calls of each episode are in the{" "}
-          <a className="underline" data-testid="dataset-link" href={data.project.dataset}>dataset</a>&apos;s{" "}
-          <code>replication_calls</code> configuration.
-        </p>
-        <ul className="font-mono text-xs">
-          {shown.slice(0, 200).map((e) => (
-            <li key={e.id}>
-              {e.id} {e.repeated ? "· repeated" : ""} {e.success ? "· success" : ""}
-            </li>
-          ))}
-        </ul>
-      </details>
-    </div>
+    <Container>
+      <PageHeader
+        eyebrow="Explore the data"
+        title="Explore the replication"
+        lead={
+          <p>
+            Every episode of the real-model run on IdempotencyBench. Filter by framework, failure, protection or task
+            and see how often the action repeated, with a 95% interval. {cube.label} Source:{" "}
+            <code className="code-inline">{cube.source}</code>. One model and one run per cell: the numbers describe this
+            run, not models in general. Episodes not scored: {cube.unscored}.
+          </p>
+        }
+      />
+      <div className="space-y-6">
+        <Card>
+          <form className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
+            {cube.dims.map((d, i) => (
+              <label key={d.label} className="flex min-w-0 flex-col gap-1.5 text-sm font-medium capitalize text-ink">
+                {d.label}
+                <select
+                  data-testid={`dim-${i}`}
+                  value={pick[i]}
+                  onChange={(e) => setPick(pick.map((p, j) => (j === i ? e.target.value : p)))}
+                  className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal normal-case shadow-sm"
+                >
+                  <option value={ALL}>all</option>
+                  {d.values.map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </form>
+        </Card>
+        {cell ? (
+          <div data-testid="cell" className="grid gap-4 sm:grid-cols-3">
+            <Card>
+              <p className="text-sm text-slate-500">Scored episodes</p>
+              <p data-testid="cell-n" className="mt-1 text-3xl font-bold text-ink">{cell.n}</p>
+            </Card>
+            <Card>
+              <p className="text-sm text-slate-500">With a repeated effect</p>
+              <p data-testid="cell-repeated" className="mt-1 text-ink">
+                <span className="text-3xl font-bold text-repeat">{cell.repeated}</span>{" "}
+                <span className="text-sm text-slate-600">
+                  ({pct(cell.rate)}; 95% interval {pct(cell.low)} to {pct(cell.high)})
+                </span>
+              </p>
+            </Card>
+            <Card>
+              <p className="text-sm text-slate-500">Successful (benchmark rule)</p>
+              <p data-testid="cell-success" className="mt-1 text-3xl font-bold text-once">{cell.success}</p>
+            </Card>
+          </div>
+        ) : (
+          <p data-testid="cell-empty" className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+            No episodes with these filters.
+          </p>
+        )}
+        <details className="rounded-xl border border-slate-200 bg-white p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-ink">Episodes ({shown.length})</summary>
+          <p className="mt-2 text-xs text-slate-500">
+            The tool calls of each episode are in the{" "}
+            <a className="font-semibold text-brand-600 hover:underline" data-testid="dataset-link" href={data.project.dataset}>
+              dataset
+            </a>
+            &apos;s <code className="code-inline">replication_calls</code> configuration.
+          </p>
+          <ul className="mt-2 max-h-96 overflow-y-auto font-mono text-xs leading-relaxed">
+            {shown.slice(0, 200).map((e) => (
+              <li key={e.id} className="break-all">
+                {e.id} {e.repeated ? "· repeated" : ""} {e.success ? "· success" : ""}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </Container>
   );
 }

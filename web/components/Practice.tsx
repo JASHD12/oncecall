@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { API_URL } from "@/lib/data";
 import type { ApiState } from "@/lib/api";
+import { Card, CodeBlock } from "@/components/ui";
 
 type Made = {
   sandbox: string;
@@ -34,47 +35,58 @@ export function Practice({ api }: { api: ApiState }) {
   const origin = API_URL || (typeof window === "undefined" ? "" : window.location.origin);
   const url = made ? origin + made.path.replace("{service}", service).replace("{mode}", mode) : "";
   const command = made ? `oncecall check --url ${url} --preset ${made.services[service]}` : "";
+  const select = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal shadow-sm";
 
   return (
-    <section className="space-y-2 border-t pt-4">
-      <h2 className="text-xl font-semibold">Practice server</h2>
-      <p className="text-sm">
-        Your own simulated services as MCP servers, for 30 minutes without use. Point{" "}
-        <code>oncecall check</code> or your own agent at them. Every effect is simulated.
+    <Card className="space-y-3">
+      <h2 className="text-xl font-bold tracking-tight text-ink">Your own practice server</h2>
+      <p className="text-sm leading-relaxed text-slate-600">
+        Simulated services as MCP servers, yours for 30 minutes without use. Point <code className="code-inline">oncecall check</code>{" "}
+        or your own agent at them. Every effect is simulated.
       </p>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
-      {!made && api !== "live" && (
-        <p className="text-sm text-slate-600">A sandbox needs the live demo; this button appears when it answers.</p>
+      {error && (
+        <p role="alert" className="text-sm text-repeat">
+          {error}
+        </p>
       )}
+      {!made && api !== "live" && <p className="text-sm text-slate-500">A sandbox needs the live demo; this button appears when it answers.</p>}
       {!made && api === "live" && (
-        <button data-testid="practice-new" onClick={create} className="rounded bg-slate-800 px-3 py-1 text-white">
+        <button data-testid="practice-new" onClick={create} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
           Make a practice sandbox
         </button>
       )}
       {made && (
-        <div className="space-y-2">
-          <div className="flex flex-wrap gap-4 text-sm">
-            <label>
-              service{" "}
-              <select value={service} onChange={(e) => setService(e.target.value)} className="border">
-                {Object.keys(made.services).map((s) => <option key={s} value={s}>{s}</option>)}
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-4 text-sm font-medium text-ink">
+            <label className="flex flex-col gap-1">
+              service
+              <select value={service} onChange={(e) => setService(e.target.value)} className={select}>
+                {Object.keys(made.services).map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
               </select>
             </label>
-            <label>
-              mode{" "}
-              <select value={mode} onChange={(e) => setMode(e.target.value)} className="border">
-                {made.modes.map((m) => <option key={m} value={m}>{m}</option>)}
+            <label className="flex flex-col gap-1">
+              mode
+              <select value={mode} onChange={(e) => setMode(e.target.value)} className={select}>
+                {made.modes.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
-          <p className="text-sm">Run this where oncecall is installed (see the README):</p>
-          <pre data-testid="practice-command" className="overflow-x-auto bg-slate-100 p-2 text-sm">{command}</pre>
-          <p className="text-xs text-slate-600">
-            Limits: {made.limits.requests} requests per sandbox; it ends after{" "}
-            {made.limits.idle_minutes} minutes without a call, and on any restart of the demo.
+          <p className="text-sm text-slate-600">Run this where oncecall is installed (see the README):</p>
+          <CodeBlock code={command} testid="practice-command" wrap />
+          <p className="text-xs text-slate-500">
+            Limits: {made.limits.requests} requests per sandbox; it ends after {made.limits.idle_minutes} minutes without a
+            call, and on any restart of the demo.
           </p>
         </div>
       )}
-    </section>
+    </Card>
   );
 }
