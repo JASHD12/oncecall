@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-17",
+  "round": "contrib",
+  "targets": [
+    {
+      "contributed_by": "the oncecall project (sample)",
+      "ecosystem": "local",
+      "error": null,
+      "mode": "auto",
+      "not_run": null,
+      "package": "oncecall-practice-orders",
+      "selection": "sample of a contributed target; the simulated fund-orders service, not a third-party server",
+      "server_stderr_tail": "",
+      "source": "src/oncecall/world/",
+      "target": "sample-practice-orders",
+      "tools": [
+        {
+          "case": "redeem",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "optional": false,
+          "same_key_retry": "not_applicable",
+          "tool": "redeem"
+        }
+      ],
+      "version": "this repository"
+    }
+  ]
+}

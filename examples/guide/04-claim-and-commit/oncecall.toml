@@ -1,0 +1,9 @@
+# Pattern 4: a retry after the first call finished, with the same key.
+[[tool]]
+name = "ship_order"
+arguments = { order_id = "ord-{tag}" }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "shipments_of"
+arguments = { order_id = "ord-{tag}" }

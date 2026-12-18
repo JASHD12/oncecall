@@ -1,0 +1,56 @@
+[server]
+package = "serena-agent"
+version = "2.1.0"
+ecosystem = "pypi"
+source = "https://github.com/oraios/serena"
+selection = "PyPI, 131K downloads in the month to 2026-12-16 (audit/SELECTION.md); edits a local project directory"
+command = ["uvx", "--exclude-newer", "2026-12-07", "--from", "serena-agent==2.1.0", "serena", "start-mcp-server", "--project", "{backend}/proj", "--context", "ide", "--agent-interface", "tools", "--enable-web-dashboard", "False", "--open-web-dashboard", "False", "--enable-gui-log-window", "False"]
+home = "{home}"
+mode = "legacy"
+setup = ["mkdir -p {backend}/proj", "printf 'x = 0\\n' > {backend}/proj/main.py"]
+# The project is a throwaway directory with one Python file per case; Serena keeps
+# its project settings and memories under {backend}/proj/.serena. The web dashboard
+# and the log window are off. The 'ide' context leaves out file and shell tools that
+# a coding client already has. Every write tool declares destructive_hint=true and
+# no idempotent_hint.
+
+[[tool]]
+name = "insert_after_symbol"
+arguments = { name_path = "f_{tag}", relative_path = "a_{tag}.py", body = "\n\ndef added_{tag}():\n    return 2\n" }
+setup = ["printf 'def f_{tag}():\\n    return 1\\n' > {backend}/proj/a_{tag}.py"]
+[tool.probe]
+command = "grep -c 'def added_{tag}' {backend}/proj/a_{tag}.py || true"
+
+[[tool]]
+name = "replace_symbol_body"
+arguments = { name_path = "f_{tag}", relative_path = "b_{tag}.py", body = "def f_{tag}():\n    return 3" }
+setup = ["printf 'def f_{tag}():\\n    return 1\\n' > {backend}/proj/b_{tag}.py"]
+[tool.probe]
+command = "cat {backend}/proj/b_{tag}.py"
+
+[[tool]]
+name = "replace_content"
+arguments = { relative_path = "c_{tag}.py", needle = "return 1", repl = "return 4", mode = "literal" }
+setup = ["printf 'def f_{tag}():\\n    return 1\\n' > {backend}/proj/c_{tag}.py"]
+[tool.probe]
+command = "cat {backend}/proj/c_{tag}.py"
+
+[[tool]]
+name = "rename_symbol"
+arguments = { name_path = "f_{tag}", relative_path = "d_{tag}.py", new_name = "g_{tag}" }
+setup = ["printf 'def f_{tag}():\\n    return 1\\n' > {backend}/proj/d_{tag}.py"]
+[tool.probe]
+command = "cat {backend}/proj/d_{tag}.py"
+
+[[tool]]
+name = "write_memory"
+arguments = { memory_name = "m-{tag}", content = "first note" }
+[tool.probe]
+command = "cat {backend}/proj/.serena/memories/m-{tag}.md 2>/dev/null || echo absent"
+
+[[tool]]
+name = "delete_memory"
+arguments = { memory_name = "dm-{tag}" }
+setup_calls = [{ tool = "write_memory", arguments = { memory_name = "dm-{tag}", content = "to delete" } }]
+[tool.probe]
+command = "ls {backend}/proj/.serena/memories/ | grep -c dm-{tag} || true"

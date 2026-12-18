@@ -1,0 +1,1587 @@
+{
+  "date": "2026-12-16",
+  "exclude_newer": "2026-12-16",
+  "round": "frameworks1",
+  "rows": [
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "mcp-python-client",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "success",
+      "packages": [
+        "mcp==2.3.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/call",
+        "POST tools/list"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "{\n  \"ok\": true,\n  \"id\": \"payments-0\",\n  \"reference\": \"inv-1\"\n}"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "mcp-python-client",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "raised",
+      "packages": [
+        "mcp==2.3.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "MCPError: SSE stream ended without a response"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "mcp-python-client",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "raised",
+      "packages": [
+        "mcp==2.3.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "MCPError: Server returned an error response"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "mcp-python-client",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": null,
+      "option": "timeout-2s",
+      "option_settings": {
+        "read_timeout_seconds": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==2.3.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "MCPError: Request 'tools/call' timed out"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "mcp-python-client",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": null,
+      "option": "timeout-2s",
+      "option_settings": {
+        "read_timeout_seconds": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==2.3.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "MCPError: SSE stream ended without a response"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "mcp-python-client",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": null,
+      "option": "timeout-2s",
+      "option_settings": {
+        "read_timeout_seconds": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==2.3.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "MCPError: Server returned an error response"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "openai-agents",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "openai-agents==0.27.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call",
+        "POST tools/list"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "An error occurred while running the tool."
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "openai-agents",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "openai-agents==0.27.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call",
+        "POST tools/list"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "An error occurred while running the tool."
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "openai-agents",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "openai-agents==0.27.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call",
+        "POST tools/list"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "An error occurred while running the tool."
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "timeout_after_commit",
+      "framework": "openai-agents",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-2",
+      "option_settings": {
+        "max_retry_attempts": 2,
+        "retry_backoff_seconds_base": 0.1
+      },
+      "outcome": "completed",
+      "packages": [
+        "openai-agents==0.27.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call",
+        "POST server/discover",
+        "POST tools/call",
+        "POST tools/list",
+        "POST tools/list"
+      ],
+      "same_request_id": false,
+      "seen_by_model": "[{'type': 'input_text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}'}]"
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "lost_response",
+      "framework": "openai-agents",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-2",
+      "option_settings": {
+        "max_retry_attempts": 2,
+        "retry_backoff_seconds_base": 0.1
+      },
+      "outcome": "completed",
+      "packages": [
+        "openai-agents==0.27.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call",
+        "POST server/discover",
+        "POST tools/call",
+        "POST tools/list",
+        "POST tools/list"
+      ],
+      "same_request_id": false,
+      "seen_by_model": "[{'type': 'input_text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}'}]"
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "error_after_commit",
+      "framework": "openai-agents",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-2",
+      "option_settings": {
+        "max_retry_attempts": 2,
+        "retry_backoff_seconds_base": 0.1
+      },
+      "outcome": "completed",
+      "packages": [
+        "openai-agents==0.27.0"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call",
+        "POST tools/call",
+        "POST tools/list"
+      ],
+      "same_request_id": false,
+      "seen_by_model": "[{'type': 'input_text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-0\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": null,
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "no answer within 1200 s",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": ""
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "raised",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "HTTPStatusError: Server error '502 Bad Gateway' for url 'http://127.0.0.1:{port}/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "timeout-2s",
+      "option_settings": {
+        "timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ReadTimeout: "
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": null,
+      "model_turns": null,
+      "option": "timeout-2s",
+      "option_settings": {
+        "timeout": 2
+      },
+      "outcome": "no answer within 1200 s",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "GET -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": ""
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "timeout-2s",
+      "option_settings": {
+        "timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "HTTPStatusError: Server error '502 Bad Gateway' for url 'http://127.0.0.1:{port}/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy",
+      "option_settings": {
+        "retry_policy": true
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-0\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": null,
+      "model_turns": null,
+      "option": "retry-policy",
+      "option_settings": {
+        "retry_policy": true
+      },
+      "outcome": "no answer within 1200 s",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": ""
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "error_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 3,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy",
+      "option_settings": {
+        "retry_policy": true
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "timeout_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 3,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": null,
+      "model_turns": null,
+      "option": "retry-policy-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "timeout": 2
+      },
+      "outcome": "no answer within 1200 s",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "GET -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": ""
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "error_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 3,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "session-timeout-2s",
+      "option_settings": {
+        "session_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "McpError: Timed out while waiting for response to ClientRequest. Waited 2.0 seconds."
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "session-timeout-2s",
+      "option_settings": {
+        "session_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "McpError: Timed out while waiting for response to ClientRequest. Waited 2.0 seconds."
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 2,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "session-timeout-2s",
+      "option_settings": {
+        "session_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "HTTPStatusError: Server error '502 Bad Gateway' for url 'http://127.0.0.1:{port}/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "timeout_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 3,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy-session-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "session_timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "lost_response",
+      "framework": "langgraph",
+      "initialize_count": 3,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy-session-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "session_timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 2,
+      "effects": 2,
+      "fault": "error_after_commit",
+      "framework": "langgraph",
+      "initialize_count": 3,
+      "mcp_version": "1.30.0",
+      "model_turns": 2,
+      "option": "retry-policy-session-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "session_timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langgraph==1.3.3",
+        "langchain-mcp-adapters==0.3.2",
+        "langchain-core==1.9.5"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/list",
+        "DELETE -",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-1\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-0\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with MCPError. The server may be unavailable; retry or continue without it.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with JSON-RPC error -32603.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "timeout-2s",
+      "option_settings": {
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' timed out. It may still be running on the server, so retrying may repeat its work.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "timeout-2s",
+      "option_settings": {
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with MCPError. The server may be unavailable; retry or continue without it.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "timeout-2s",
+      "option_settings": {
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with JSON-RPC error -32603.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-policy",
+      "option_settings": {
+        "retry_policy": true
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': '{\\n  \"ok\": true,\\n  \"id\": \"payments-0\",\\n  \"reference\": \"inv-1\"\\n}', 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-policy",
+      "option_settings": {
+        "retry_policy": true
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with MCPError. The server may be unavailable; retry or continue without it.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-policy",
+      "option_settings": {
+        "retry_policy": true
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with JSON-RPC error -32603.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-policy-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' timed out. It may still be running on the server, so retrying may repeat its work.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-policy-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with MCPError. The server may be unavailable; retry or continue without it.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "langchain-mcp",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "retry-policy-timeout-2s",
+      "option_settings": {
+        "retry_policy": true,
+        "timeout": 2
+      },
+      "outcome": "completed",
+      "packages": [
+        "langchain[mcp]==1.7.0",
+        "langgraph==1.3.3"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "[{'type': 'text', 'text': \"MCP tool 'pay_invoice' failed with JSON-RPC error -32603.\", 'id': 'lc_{id}'}]"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "success",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "POST tools/list",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "{\n  \"ok\": true,\n  \"id\": \"payments-0\",\n  \"reference\": \"inv-1\"\n}"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": null,
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "no answer within 1200 s",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": ""
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "raised",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "HTTPStatusError: Server error '502 Bad Gateway' for url 'http://127.0.0.1:{port}/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "transport-timeout-2s",
+      "option_settings": {
+        "transport_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ReadTimeout: "
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": null,
+      "model_turns": null,
+      "option": "transport-timeout-2s",
+      "option_settings": {
+        "transport_timeout": 2
+      },
+      "outcome": "no answer within 1200 s",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "GET -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": ""
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "transport-timeout-2s",
+      "option_settings": {
+        "transport_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "HTTPStatusError: Server error '502 Bad Gateway' for url 'http://127.0.0.1:{port}/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "session-timeout-2s",
+      "option_settings": {
+        "session_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "McpError: Timed out while waiting for response to ClientRequest. Waited 2.0 seconds."
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "session-timeout-2s",
+      "option_settings": {
+        "session_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call",
+        "DELETE -"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "McpError: Timed out while waiting for response to ClientRequest. Waited 2.0 seconds."
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "mcp-python-client-1.30",
+      "initialize_count": 1,
+      "mcp_version": "1.30.0",
+      "model_turns": null,
+      "option": "session-timeout-2s",
+      "option_settings": {
+        "session_timeout": 2
+      },
+      "outcome": "raised",
+      "packages": [
+        "mcp==1.30.0"
+      ],
+      "requests": [
+        "POST initialize",
+        "POST notifications/initialized",
+        "GET -",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "HTTPStatusError: Server error '502 Bad Gateway' for url 'http://127.0.0.1:{port}/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "claude-agent-sdk",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "claude-agent-sdk==0.2.195"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST prompts/list",
+        "POST resources/list",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "{\"ok\":true,\"id\":\"payments-0\",\"reference\":\"inv-1\"}"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "claude-agent-sdk",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "claude-agent-sdk==0.2.195"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST prompts/list",
+        "POST resources/list",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ERROR: MCP server \"world\" never answered tool \"pay_invoice\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "claude-agent-sdk",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "default",
+      "option_settings": {},
+      "outcome": "completed",
+      "packages": [
+        "claude-agent-sdk==0.2.195"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST prompts/list",
+        "POST resources/list",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ERROR: Error POSTing to endpoint: Bad Gateway"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "timeout_after_commit",
+      "framework": "claude-agent-sdk",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "mcp-tool-timeout-2s",
+      "option_settings": {
+        "mcp_tool_timeout_ms": 2000
+      },
+      "outcome": "completed",
+      "packages": [
+        "claude-agent-sdk==0.2.195"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST prompts/list",
+        "POST resources/list",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ERROR: MCP server \"world\" tool \"pay_invoice\" timed out after 2s"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "lost_response",
+      "framework": "claude-agent-sdk",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "mcp-tool-timeout-2s",
+      "option_settings": {
+        "mcp_tool_timeout_ms": 2000
+      },
+      "outcome": "completed",
+      "packages": [
+        "claude-agent-sdk==0.2.195"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST prompts/list",
+        "POST resources/list",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ERROR: MCP server \"world\" never answered tool \"pay_invoice\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it"
+    },
+    {
+      "calls_arrived": 1,
+      "effects": 1,
+      "fault": "error_after_commit",
+      "framework": "claude-agent-sdk",
+      "initialize_count": 0,
+      "mcp_version": "2.3.0",
+      "model_turns": 2,
+      "option": "mcp-tool-timeout-2s",
+      "option_settings": {
+        "mcp_tool_timeout_ms": 2000
+      },
+      "outcome": "completed",
+      "packages": [
+        "claude-agent-sdk==0.2.195"
+      ],
+      "requests": [
+        "POST server/discover",
+        "POST prompts/list",
+        "POST resources/list",
+        "POST tools/list",
+        "POST tools/call"
+      ],
+      "same_request_id": true,
+      "seen_by_model": "ERROR: Error POSTing to endpoint: Bad Gateway"
+    }
+  ]
+}

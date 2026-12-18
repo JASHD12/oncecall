@@ -1,0 +1,73 @@
+[server]
+package = "redis-mcp-server"
+version = "0.5.1"
+ecosystem = "pypi"
+source = "https://github.com/redis/mcp-redis"
+selection = "PyPI, 11K downloads in the month to 2026-12-16 (audit/SELECTION.md); a local Redis"
+requires = ["redis"]
+command = ["uvx", "--exclude-newer", "2026-12-07", "--from", "redis-mcp-server==0.5.1", "redis-mcp-server", "--url", "{redis_url}/0"]
+env = { DO_NOT_TRACK = "1" }
+home = "{home}"
+mode = "legacy"
+# Every key carries the run tag, so runs share database 0 without touching each
+# other. Tested against a throwaway redis-server (CI: a service container). The
+# server declares no tool annotations, so no case can have a false hint.
+
+[[tool]]
+name = "set"
+arguments = { key = "s-{tag}", value = "one" }
+[tool.probe]
+tool = "get"
+arguments = { key = "s-{tag}" }
+
+[[tool]]
+name = "hset"
+arguments = { name = "h-{tag}", key = "field", value = "one" }
+[tool.probe]
+tool = "hgetall"
+arguments = { name = "h-{tag}" }
+
+[[tool]]
+name = "sadd"
+arguments = { name = "set-{tag}", value = "one" }
+[tool.probe]
+tool = "smembers"
+arguments = { name = "set-{tag}" }
+
+[[tool]]
+name = "zadd"
+arguments = { key = "z-{tag}", score = 1.0, member = "one" }
+[tool.probe]
+tool = "zrange"
+arguments = { key = "z-{tag}", start = 0, end = -1, with_scores = true }
+
+[[tool]]
+name = "rpush"
+arguments = { name = "l-{tag}", value = "one" }
+[tool.probe]
+tool = "lrange"
+arguments = { name = "l-{tag}", start = 0, stop = -1 }
+
+[[tool]]
+name = "lpop"
+arguments = { name = "q-{tag}" }
+setup_calls = [{ tool = "rpush", arguments = { name = "q-{tag}", value = "first" } }, { tool = "rpush", arguments = { name = "q-{tag}", value = "second" } }]
+[tool.probe]
+tool = "lrange"
+arguments = { name = "q-{tag}", start = 0, stop = -1 }
+
+[[tool]]
+name = "xadd"
+arguments = { key = "x-{tag}", fields = { event = "paid" } }
+[tool.probe]
+error_is_state = true
+tool = "xrange"
+arguments = { key = "x-{tag}", count = 10 }
+
+[[tool]]
+name = "delete"
+arguments = { key = "d-{tag}" }
+setup_calls = [{ tool = "set", arguments = { key = "d-{tag}", value = "one" } }]
+[tool.probe]
+tool = "get"
+arguments = { key = "d-{tag}" }

@@ -1,0 +1,26 @@
+# Local run of the web application: docker compose up --build
+# Site on http://localhost:3000, API on http://localhost:8000. The live model is off.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      ONCECALL_API_ORIGINS: http://localhost:3000
+    ports: ["8000:8000"]
+    volumes: ["api-data:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      retries: 20
+  web:
+    build:
+      context: web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports: ["3000:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  api-data:

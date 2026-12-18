@@ -1,0 +1,52 @@
+[server]
+package = "@modelcontextprotocol/server-filesystem"
+version = "2.4.3"
+ecosystem = "npm"
+source = "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+selection = "official reference server of the MCP project; writes local files only"
+command = ["npx", "-y", "@modelcontextprotocol/server-filesystem@2.4.3", "{backend}/root"]
+mode = "legacy"
+setup = ["mkdir -p {backend}/root"]
+
+# Declared idempotent. Overwriting with the same content should leave the same state.
+[[tool]]
+name = "write_file"
+arguments = { path = "{backend}/root/w-{tag}.txt", content = "hello" }
+[tool.probe]
+command = "cat {backend}/root/w-{tag}.txt 2>/dev/null || echo MISSING"
+
+# Declared not idempotent: a repeat is expected and not a defect.
+[[tool]]
+name = "append_file"
+arguments = { path = "{backend}/root/a-{tag}.txt", content = "line\n" }
+setup = ["printf 'start\\n' > {backend}/root/a-{tag}.txt"]
+[tool.probe]
+command = "cat {backend}/root/a-{tag}.txt"
+
+# Declared not idempotent. Replacing "alpha" by "alpha beta" can apply twice.
+[[tool]]
+name = "edit_file"
+arguments = { path = "{backend}/root/e-{tag}.txt", edits = [{ oldText = "alpha", newText = "alpha beta" }] }
+setup = ["printf 'alpha\\n' > {backend}/root/e-{tag}.txt"]
+[tool.probe]
+command = "cat {backend}/root/e-{tag}.txt"
+
+[[tool]]
+name = "create_directory"
+arguments = { path = "{backend}/root/d-{tag}" }
+[tool.probe]
+command = "ls -1 {backend}/root"
+
+[[tool]]
+name = "copy_file"
+arguments = { source = "{backend}/root/s-{tag}.txt", destination = "{backend}/root/c-{tag}.txt" }
+setup = ["printf 'copy me\\n' > {backend}/root/s-{tag}.txt"]
+[tool.probe]
+command = "ls -1 {backend}/root; cat {backend}/root/c-{tag}.txt 2>/dev/null || true"
+
+[[tool]]
+name = "move_file"
+arguments = { source = "{backend}/root/m-{tag}.txt", destination = "{backend}/root/n-{tag}.txt" }
+setup = ["printf 'move me\\n' > {backend}/root/m-{tag}.txt"]
+[tool.probe]
+command = "ls -1 {backend}/root"

@@ -1,0 +1,41 @@
+# Which external projects oncecall may name in public, and from when (plan rule 9).
+# Read by scripts/publish_check.py. Edit only with a source for each change.
+#
+# status:
+#   reported        a finding went to the maintainers; name it only 14 days after `sent`
+#                   (empty `sent` = not sent yet, so not before H12)
+#   known_upstream  already public upstream (link given); may be named
+#   no_defect       behaviour the project documents (audit/libraries/FINDINGS.md says
+#                   why); may be named
+# names: every spelling that identifies the project (checked case-insensitively in file
+# contents and paths).
+
+[[project]]
+name = "chroma-mcp"
+status = "known_upstream"
+link = "https://github.com/chroma-core/chroma-mcp/issues/66"
+names = ["chroma-mcp"]
+
+[[project]]
+name = "mcp python-sdk 1.x hang"
+status = "known_upstream"
+link = "https://github.com/modelcontextprotocol/python-sdk/issues/1577"
+names = []
+
+[[project]]
+name = "deduplex"
+status = "no_defect"
+reason = "the README asks the caller to choose the key and TTL (FINDINGS.md)"
+names = ["deduplex"]
+
+[[project]]
+name = "agentrelay"
+status = "no_defect"
+reason = "the README scopes deduplication to one run (FINDINGS.md)"
+names = ["agentrelay"]
+
+[[project]]
+name = "mycelium-runtime"
+status = "no_defect"
+reason = "safe in every case (FINDINGS.md)"
+names = ["mycelium-runtime"]

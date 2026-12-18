@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="801" height="560" viewBox="0 0 801 560" role="img" aria-label="A terminal: oncecall demo, then oncecall check against a simulated payments server">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;fill:#d8dee9;white-space:pre}.p{fill:#a3be8c}@keyframes c0{0%,2.484%{width:0}6.905%,100%{width:801px}}#k0{animation:c0 20.130s steps(15) infinite}@keyframes l1{0%,7.898%{opacity:0}7.899%,100%{opacity:1}}.l1{animation:l1 20.130s step-end infinite;opacity:0}@keyframes l2{0%,8.891%{opacity:0}8.892%,100%{opacity:1}}.l2{animation:l2 20.130s step-end infinite;opacity:0}@keyframes l3{0%,9.885%{opacity:0}9.886%,100%{opacity:1}}.l3{animation:l3 20.130s step-end infinite;opacity:0}@keyframes l4{0%,10.878%{opacity:0}10.879%,100%{opacity:1}}.l4{animation:l4 20.130s step-end infinite;opacity:0}@keyframes l5{0%,11.872%{opacity:0}11.873%,100%{opacity:1}}.l5{animation:l5 20.130s step-end infinite;opacity:0}@keyframes l6{0%,12.865%{opacity:0}12.866%,100%{opacity:1}}.l6{animation:l6 20.130s step-end infinite;opacity:0}@keyframes l7{0%,13.859%{opacity:0}13.860%,100%{opacity:1}}.l7{animation:l7 20.130s step-end infinite;opacity:0}@keyframes l8{0%,14.852%{opacity:0}14.853%,100%{opacity:1}}.l8{animation:l8 20.130s step-end infinite;opacity:0}@keyframes l9{0%,15.846%{opacity:0}15.847%,100%{opacity:1}}.l9{animation:l9 20.130s step-end infinite;opacity:0}@keyframes l10{0%,16.840%{opacity:0}16.841%,100%{opacity:1}}.l10{animation:l10 20.130s step-end infinite;opacity:0}@keyframes l11{0%,17.833%{opacity:0}17.834%,100%{opacity:1}}.l11{animation:l11 20.130s step-end infinite;opacity:0}@keyframes l12{0%,18.827%{opacity:0}18.828%,100%{opacity:1}}.l12{animation:l12 20.130s step-end infinite;opacity:0}@keyframes l13{0%,19.820%{opacity:0}19.821%,100%{opacity:1}}.l13{animation:l13 20.130s step-end infinite;opacity:0}@keyframes l14{0%,20.814%{opacity:0}20.815%,100%{opacity:1}}.l14{animation:l14 20.130s step-end infinite;opacity:0}@keyframes l15{0%,21.807%{opacity:0}21.808%,100%{opacity:1}}.l15{animation:l15 20.130s step-end infinite;opacity:0}@keyframes l16{0%,22.801%{opacity:0}22.802%,100%{opacity:1}}.l16{animation:l16 20.130s step-end infinite;opacity:0}@keyframes l17{0%,23.794%{opacity:0}23.795%,100%{opacity:1}}.l17{animation:l17 20.130s step-end infinite;opacity:0}@keyframes l18{0%,24.788%{opacity:0}24.789%,100%{opacity:1}}.l18{animation:l18 20.130s step-end infinite;opacity:0}@keyframes l19{0%,25.781%{opacity:0}25.782%,100%{opacity:1}}.l19{animation:l19 20.130s step-end infinite;opacity:0}@keyframes c20{0%,40.686%{width:0}56.284%,100%{width:801px}}#k20{animation:c20 20.130s steps(90) infinite}@keyframes l21{0%,57.277%{opacity:0}57.278%,100%{opacity:1}}.l21{animation:l21 20.130s step-end infinite;opacity:0}@keyframes l22{0%,58.270%{opacity:0}58.271%,100%{opacity:1}}.l22{animation:l22 20.130s step-end infinite;opacity:0}@keyframes l23{0%,59.264%{opacity:0}59.265%,100%{opacity:1}}.l23{animation:l23 20.130s step-end infinite;opacity:0}@keyframes l24{0%,60.257%{opacity:0}60.258%,100%{opacity:1}}.l24{animation:l24 20.130s step-end infinite;opacity:0}</style>
+<rect width="100%" height="100%" rx="8" fill="#2e3440"/><circle cx="20.0" cy="16.0" r="5" fill="#bf616a"/><circle cx="36.0" cy="16.0" r="5" fill="#ebcb8b"/><circle cx="52.0" cy="16.0" r="5" fill="#a3be8c"/>
+<clipPath id="q0"><rect id="k0" x="0" y="36.0" width="0" height="17.0"/></clipPath><text x="14.0" y="49.0" clip-path="url(#q0)"><tspan class="p">$</tspan> oncecall demo</text>
+<text class="l1" x="14.0" y="66.0">oncecall demo: a simulated payments service in this process (nothing is charged).</text>
+<text class="l2" x="14.0" y="83.0">Each round pays one invoice, loses the response, and sends the same call again,</text>
+<text class="l3" x="14.0" y="100.0">as an MCP client does after a broken connection. Payments are counted in the</text>
+<text class="l4" x="14.0" y="117.0">service&#x27;s own record.</text>
+<text class="l5" x="14.0" y="134.0"></text>
+<text class="l6" x="14.0" y="151.0">  round             without oncecall          with the oncecall proxy</text>
+<text class="l7" x="14.0" y="168.0">  retry, no key     repeats (2 payments)      safe (1 payment)</text>
+<text class="l8" x="14.0" y="185.0">  retry, same key   safe (1 payment)          safe (1 payment)</text>
+<text class="l9" x="14.0" y="202.0">  check --strict    fail                      pass</text>
+<text class="l10" x="14.0" y="219.0"></text>
+<text class="l11" x="14.0" y="236.0">Without protection the retry pays the invoice twice. Through the proxy the same</text>
+<text class="l12" x="14.0" y="253.0">retry pays it once: the proxy gives the call a key made from the invoice, and the</text>
+<text class="l13" x="14.0" y="270.0">service recognises the second call.</text>
+<text class="l14" x="14.0" y="287.0"></text>
+<text class="l15" x="14.0" y="304.0">Next: test your own server with `oncecall init --url &lt;your server&gt;` (writes a</text>
+<text class="l16" x="14.0" y="321.0">draft oncecall.toml), then `oncecall check --url &lt;your server&gt; --config</text>
+<text class="l17" x="14.0" y="338.0">oncecall.toml`. Use a test instance: check really calls the write tools.</text>
+<text class="l18" x="14.0" y="355.0"></text>
+<text class="l19" x="14.0" y="372.0">(ran in 0.1 s)</text>
+<clipPath id="q20"><rect id="k20" x="0" y="376.0" width="0" height="17.0"/></clipPath><text x="14.0" y="389.0" clip-path="url(#q20)"><tspan class="p">$</tspan> oncecall check --preset payments --stdio &quot;oncecall world --service payments --mode keys&quot;</text>
+<text class="l21" x="14.0" y="406.0">tool                retry, no key   retry, same key   hints     notes</text>
+<text class="l22" x="14.0" y="423.0">pay_invoice         repeats         safe              ok        </text>
+<text class="l23" x="14.0" y="440.0"></text>
+<text class="l24" x="14.0" y="457.0">result: pass</text>
+</svg>

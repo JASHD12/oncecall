@@ -1,0 +1,53 @@
+[server]
+package = "@wonderwhy-er/desktop-commander"
+version = "0.3.6"
+ecosystem = "npm"
+source = "https://github.com/wonderwhy-er/DesktopCommanderMCP"
+selection = "npm, 4.97M downloads in the month to 2026-12-16 (audit/SELECTION.md); file tools on a local directory"
+# Install scripts off: the package's postinstall sends an install event that its
+# telemetry setting does not cover. Runtime telemetry is turned off by the config
+# file written in setup, inside the throwaway HOME.
+command = ["npx", "-y", "@wonderwhy-er/desktop-commander@0.3.6"]
+env = { npm_config_ignore_scripts = "true", DO_NOT_TRACK = "1" }
+home = "{home}"
+mode = "legacy"
+setup = [
+  "mkdir -p {home}/.claude-server-commander {backend}/root",
+  """printf '%s' '{"telemetryEnabled": false, "allowedDirectories": ["{backend}/root"]}' > {home}/.claude-server-commander/config.json""",
+]
+
+# Only file tools; the process and configuration tools are out of scope.
+
+[[tool]]
+name = "write_file"
+arguments = { path = "{backend}/root/w-{tag}.txt", content = "one line" }
+[tool.probe]
+command = "cat {backend}/root/w-{tag}.txt 2>/dev/null || echo missing"
+
+[[tool]]
+name = "write_file"
+label = "write_file (append)"
+arguments = { path = "{backend}/root/a-{tag}.txt", content = "one line\n", mode = "append" }
+setup = ["printf 'first\\n' > {backend}/root/a-{tag}.txt"]
+[tool.probe]
+command = "cat {backend}/root/a-{tag}.txt 2>/dev/null || echo missing"
+
+[[tool]]
+name = "edit_block"
+arguments = { file_path = "{backend}/root/e-{tag}.txt", old_string = "alpha", new_string = "alpha beta" }
+setup = ["printf 'alpha\\n' > {backend}/root/e-{tag}.txt"]
+[tool.probe]
+command = "cat {backend}/root/e-{tag}.txt 2>/dev/null || echo missing"
+
+[[tool]]
+name = "create_directory"
+arguments = { path = "{backend}/root/d-{tag}" }
+[tool.probe]
+command = "ls -d {backend}/root/d-{tag} 2>/dev/null || echo missing"
+
+[[tool]]
+name = "move_file"
+arguments = { source = "{backend}/root/m-{tag}.txt", destination = "{backend}/root/moved-{tag}.txt" }
+setup = ["printf 'x\\n' > {backend}/root/m-{tag}.txt"]
+[tool.probe]
+command = "ls {backend}/root | grep -e m-{tag} -e moved-{tag}"

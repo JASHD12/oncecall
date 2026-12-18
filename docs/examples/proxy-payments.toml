@@ -1,0 +1,13 @@
+# Example config for `oncecall proxy` in front of the simulated payments service.
+#   uv run oncecall world --service payments --mode keys --transport http --port 8000
+#   uv run oncecall proxy --config docs/examples/proxy-payments.toml \
+#       --upstream-url http://127.0.0.1:8000/mcp --transport http --port 8100
+#   uv run oncecall check --url http://127.0.0.1:8100/mcp --config docs/examples/check-payments.toml
+mode = "enforce"
+store = "oncecall-proxy.db"
+log = "oncecall-decisions.jsonl"
+
+[tool.pay_invoice]
+offers = "keys"
+business_key = ["invoice_id"]
+key_argument = "idempotency_key"

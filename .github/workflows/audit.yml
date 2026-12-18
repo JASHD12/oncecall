@@ -1,0 +1,74 @@
+name: audit
+# Runs the audit targets against pinned third-party MCP servers in this throwaway
+# CI container, with local back ends only: temporary directories and MongoDB and Redis
+# service containers that exist for this job alone. The round JSON is uploaded as
+# an artifact; a person compares it with the committed round.
+on:
+  workflow_dispatch:
+    inputs:
+      only_contrib:
+        description: Run only the contributed targets (audit/contrib)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "audit/targets/**"
+      - "audit/contrib/**"
+      - ".github/workflows/audit.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: ${{ !inputs.only_contrib }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mongodb:
+        image: mongo:9.0.9
+        ports:
+          - 27017:27017
+      redis:
+        image: redis:8.12.2-alpine
+        ports:
+          - 6379:6379
+    env:
+      ONCECALL_AUDIT_MONGODB_URL: mongodb://localhost:27017
+      ONCECALL_AUDIT_REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: uv run oncecall audit --round ci-round3 --date "$(date -u +%F)"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: audit-results
+          path: audit/results/ci-round3.json
+  contrib:  # contributed targets (T177): results only from here, never from a pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: uv run oncecall audit --contrib --date "$(date -u +%F)"
+      - name: Print the round (read back from the log when artifacts cannot be fetched)
+        run: cat audit/results/contrib.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: audit-contrib
+          path: audit/results/contrib.json

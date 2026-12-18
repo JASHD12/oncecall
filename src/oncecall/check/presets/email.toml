@@ -1,0 +1,11 @@
+# Preset "email" for `oncecall check --preset email`: the simulated e-mail service
+# (`oncecall world --service notify`, or a practice server on the demo).
+
+[[tool]]
+name = "send_email"
+arguments = { message_ref = "msg-1", to = "someone@example.org", subject = "Hello" }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "lookup"
+arguments = { tool = "send_email", reference = "msg-1" }

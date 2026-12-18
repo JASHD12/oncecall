@@ -1,0 +1,4 @@
+# Pattern 5 (failing server): there is nothing to read back with, so no probe either.
+[[tool]]
+name = "pay_supplier"
+arguments = { reference = "sup-{tag}", amount_cents = 100 }

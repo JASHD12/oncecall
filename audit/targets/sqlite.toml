@@ -1,0 +1,22 @@
+[server]
+package = "mcp-server-sqlite"
+version = "2025.4.25"
+ecosystem = "pypi"
+source = "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite"
+selection = "PyPI, 41K downloads in the month to 2026-12-16 (audit/SELECTION.md); archived reference server of the MCP project"
+command = ["uvx", "--exclude-newer", "2025-04-26", "mcp-server-sqlite==2025.4.25", "--db-path", "{backend}/db.sqlite"]
+home = "{home}"
+mode = "legacy"
+setup = ["python3 -c \"import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute(sys.argv[2]).fetchall())\" {backend}/db.sqlite 'create table t (id integer primary key autoincrement, ref text)'"]
+
+[[tool]]
+name = "write_query"
+arguments = { query = "INSERT INTO t (ref) VALUES ('w-{tag}')" }
+[tool.probe]
+command = '''python3 -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute(sys.argv[2]).fetchall())" {backend}/db.sqlite "select count(*) from t where ref = 'w-{tag}'"'''
+
+[[tool]]
+name = "create_table"
+arguments = { query = "CREATE TABLE c_{tag} (x integer)" }
+[tool.probe]
+command = '''python3 -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute(sys.argv[2]).fetchall())" {backend}/db.sqlite "select name from sqlite_master where name like 'c_%'"'''

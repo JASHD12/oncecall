@@ -1,0 +1,11 @@
+# Preset "orders" for `oncecall check --preset orders`: the simulated fund-orders service
+# (`oncecall world --service orders`, or a practice server on the demo).
+
+[[tool]]
+name = "redeem"
+arguments = { order_ref = "ord-1", fund = "F1", units = 2.5 }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "lookup"
+arguments = { tool = "redeem", reference = "ord-1" }

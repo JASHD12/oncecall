@@ -1,0 +1,46 @@
+[server]
+package = "basic-memory"
+version = "1.1.0"
+ecosystem = "pypi"
+source = "https://github.com/basicmachines-co/basic-memory"
+selection = "PyPI, 61K downloads in the month to 2026-12-16 (audit/SELECTION.md); Markdown notes in a local directory"
+command = ["uvx", "--exclude-newer", "2026-12-07", "basic-memory==1.1.0", "mcp"]
+env = { BASIC_MEMORY_NO_PROMOS = "1", BASIC_MEMORY_HOME = "{backend}/notes", DO_NOT_TRACK = "1" }
+home = "{home}"
+mode = "legacy"
+
+# Notes live in {backend}/notes (BASIC_MEMORY_HOME). The server writes files in the
+# background, so write and edit are read back with its own bm_read, and the file
+# probes for move and delete wait five seconds.
+
+[[tool]]
+name = "bm_write"
+arguments = { project = "main", title = "n-{tag}", directory = "notes", content = "hello" }
+[tool.probe]
+error_is_state = true
+tool = "bm_read"
+arguments = { project = "main", identifier = "notes/n-{tag}" }
+
+[[tool]]
+name = "bm_edit"
+arguments = { project = "main", identifier = "notes/n-{tag}", command = "append", content = "one more line" }
+setup_calls = [{ tool = "bm_write", arguments = { project = "main", title = "n-{tag}", directory = "notes", content = "hello" } }]
+[tool.probe]
+tool = "bm_read"
+arguments = { project = "main", identifier = "notes/n-{tag}" }
+
+[[tool]]
+name = "bm_move"
+arguments = { project = "main", identifier = "notes/n-{tag}", destination = "archive/n-{tag}.md" }
+setup_calls = [{ tool = "bm_write", arguments = { project = "main", title = "n-{tag}", directory = "notes", content = "hello" } }]
+[tool.probe]
+wait_seconds = 5
+command = "ls {backend}/notes/notes {backend}/notes/archive 2>/dev/null | grep -c n-{tag}; ls {backend}/notes/archive 2>/dev/null | grep n-{tag} || true"
+
+[[tool]]
+name = "bm_delete"
+arguments = { project = "main", identifier = "notes/n-{tag}" }
+setup_calls = [{ tool = "bm_write", arguments = { project = "main", title = "n-{tag}", directory = "notes", content = "hello" } }]
+[tool.probe]
+wait_seconds = 5
+command = "ls {backend}/notes/notes 2>/dev/null | grep -c n-{tag} || true"

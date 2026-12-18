@@ -1,0 +1,77 @@
+# Round frameworks2 (T190): the version sets that audit/frameworks/ROUND2.md declares.
+# Frameworks, drivers, options and faults come from frameworks.toml; the "round1" set of
+# every framework is its packages there, unchanged. Versions read from PyPI on
+# 2026-12-17 (docs/SOURCES.md). For "older", the first candidate that reaches the call
+# with the driver (a probe with no fault) is used; the others are not run.
+
+exclude_newer = "2026-12-17T14:45:00Z"
+
+# Faults a driver injects itself, after the tool returned; the proxy forwards everything.
+[extra_faults]
+langgraph = ["error_after_return"]
+langchain-mcp = ["error_after_return"]
+
+[[set]]
+framework = "langgraph"
+name = "newest"
+packages = ["langgraph==1.3.4", "langchain-mcp-adapters", "langchain-core"]
+
+[[set]]
+framework = "claude-agent-sdk"
+name = "newest"
+packages = ["claude-agent-sdk==0.2.198"]
+
+[[set]]
+framework = "openai-agents"
+name = "older"
+candidates = [
+  ["openai-agents==0.17.5"],
+  ["openai-agents==0.17.4"],
+  ["openai-agents==0.17.3"],
+  ["openai-agents==0.17.2"],
+]
+
+[[set]]
+framework = "langgraph"
+name = "older"
+candidates = [
+  ["langgraph==1.2.5", "langchain-mcp-adapters", "langchain-core"],
+  ["langgraph==1.2.4", "langchain-mcp-adapters", "langchain-core"],
+  ["langgraph==1.2.2", "langchain-mcp-adapters", "langchain-core"],
+  ["langgraph==1.2.1", "langchain-mcp-adapters", "langchain-core"],
+]
+
+[[set]]
+framework = "langchain-mcp"
+name = "older"
+candidates = [
+  ["langchain[mcp]==1.3.9", "langgraph"],
+  ["langchain[mcp]==1.3.8", "langgraph"],
+  ["langchain[mcp]==1.3.7", "langgraph"],
+  ["langchain[mcp]==1.3.6", "langgraph"],
+]
+
+[[set]]
+framework = "mcp-python-client-1.30"
+name = "older"
+candidates = [
+  ["mcp==1.28.0"],
+  ["mcp==1.27.2"],
+  ["mcp==1.27.1"],
+  ["mcp==1.27.0"],
+]
+
+[[set]]
+framework = "claude-agent-sdk"
+name = "older"
+candidates = [
+  ["claude-agent-sdk==0.2.104"],
+  ["claude-agent-sdk==0.2.103"],
+  ["claude-agent-sdk==0.2.102"],
+  ["claude-agent-sdk==0.2.101"],
+]
+
+# No older set for mcp-python-client: no stable 2.x release before 2026-07-28, and the
+# 2.x driver does not run on 1.x (ROUND2.md).
+[no_older]
+mcp-python-client = "no stable 2.x release before 2026-07-28; 1.x releases do not run with the 2.x driver"

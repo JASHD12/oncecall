@@ -1,0 +1,8 @@
+# Pattern 6: a declared idempotentHint is tested; a false one fails the check.
+[[tool]]
+name = "open_ticket"
+arguments = { subject = "printer-{tag}" }
+
+[tool.probe]
+tool = "tickets_about"
+arguments = { subject = "printer-{tag}" }

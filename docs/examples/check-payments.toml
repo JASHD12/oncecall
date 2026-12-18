@@ -1,0 +1,12 @@
+# Example config for `oncecall check` against the simulated payments service.
+#   uv run oncecall world --service payments --mode keys --transport http --port 8000
+#   uv run oncecall check --url http://127.0.0.1:8000/mcp --config docs/examples/check-payments.toml
+
+[[tool]]
+name = "pay_invoice"
+arguments = { invoice_id = "inv-1", amount_cents = 100, currency = "EUR" }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "lookup"
+arguments = { tool = "pay_invoice", reference = "inv-1" }

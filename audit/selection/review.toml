@@ -1,0 +1,164 @@
+# One entry per package reviewed for audit round 2, in the selection order of
+# audit/SELECTION.md. Reasons come from the package's own description or README,
+# or from running it in a throwaway directory; nothing else.
+# decision: "target" (audited; name of the file in audit/targets), "library"
+# (not an MCP server), or "excluded" (an MCP server that fails a filter).
+
+cut_npm = 1000000  # every npm package at or above this many downloads is reviewed
+failed_note = "A slow one-by-one retry of those 22 on 2026-12-16 gave counts for all of them; the largest was 750,083, below the cut."
+
+[[npm]]
+package = "@modelcontextprotocol/sdk"
+decision = "library"
+[[npm]]
+package = "@modelcontextprotocol/core"
+decision = "library"
+[[npm]]
+package = "@modelcontextprotocol/server"
+decision = "library"
+[[npm]]
+package = "@modelcontextprotocol/client"
+decision = "library"
+[[npm]]
+package = "@modelcontextprotocol/node"
+decision = "library"
+[[npm]]
+package = "chrome-devtools-mcp"
+decision = "excluded"
+reason = "drives a Chrome browser; its effects are browser state, not a back end a probe can read"
+[[npm]]
+package = "@modelcontextprotocol/express"
+decision = "library"
+[[npm]]
+package = "@storybook/mcp"
+decision = "excluded"
+reason = "serves knowledge about components (its description); no write tools"
+[[npm]]
+package = "@modelcontextprotocol/server-pdf"
+decision = "excluded"
+reason = "loads and extracts text from PDF files (its description); no write tools"
+[[npm]]
+package = "agent-device"
+decision = "excluded"
+reason = "controls mobile and web devices (its description); needs a device or emulator"
+[[npm]]
+package = "@upstash/context7-mcp"
+decision = "excluded"
+reason = "documentation lookup through the hosted Context7 service; no write tools"
+[[npm]]
+package = "@modelcontextprotocol/server-filesystem"
+decision = "target"
+target = "filesystem"
+[[npm]]
+package = "@wonderwhy-er/desktop-commander"
+decision = "target"
+target = "desktop-commander"
+[[npm]]
+package = "@processon/mcp-server-processon-node"
+decision = "excluded"
+reason = "creates mind maps in the hosted ProcessOn service; needs an account"
+[[npm]]
+package = "@bytebase/dbhub"
+decision = "target"
+target = "dbhub"
+[[npm]]
+package = "@notionhq/notion-mcp-server"
+decision = "excluded"
+reason = "Notion API; needs an account"
+[[npm]]
+package = "@modelcontextprotocol/server-everything"
+decision = "excluded"
+reason = "a test server that exercises protocol features; no real back end"
+[[npm]]
+package = "rea-agents"
+decision = "excluded"
+reason = "a reverse-engineering CLI and server (its description); no write back end"
+[[npm]]
+package = "@tanstack/ai-mcp"
+decision = "library"
+[[npm]]
+package = "@modelcontextprotocol/hono"
+decision = "library"
+[[npm]]
+package = "@sentry/mcp-server"
+decision = "excluded"
+reason = "Sentry API; needs an account"
+[[npm]]
+package = "@deepseek-ai/dsh-mcp-manager"
+decision = "excluded"
+reason = "manages other MCP clients (its description); no back end of its own"
+[[npm]]
+package = "@mongodb-js/mcp-types"
+decision = "library"
+[[npm]]
+package = "mongodb-mcp-server"
+decision = "target"
+target = "mongodb"
+[[npm]]
+package = "@pandacss/mcp"
+decision = "excluded"
+reason = "answers questions about Panda CSS (its description); no write back end"
+[[npm]]
+package = "@modelcontextprotocol/server-memory"
+decision = "target"
+target = "memory"
+
+# PyPI has no search ranked by downloads, so the PyPI pool is this hand-written
+# list: Python servers from the MCP servers repository and PyPI search results.
+
+[[pypi]]
+package = "mcp-server-fetch"
+decision = "excluded"
+reason = "fetches and converts web content (its description); no write tools"
+[[pypi]]
+package = "postgres-mcp"
+decision = "excluded"
+reason = "0.3.0, its latest version, cannot be installed: it pins pglast==7.2.0, which PyPI no longer lists (checked 2026-12-16)"
+[[pypi]]
+package = "mcp-server-time"
+decision = "excluded"
+reason = "time and time-zone conversion; no write tools"
+[[pypi]]
+package = "mcp-server-git"
+decision = "target"
+target = "git"
+[[pypi]]
+package = "chroma-mcp"
+decision = "target"
+target = "chroma"
+[[pypi]]
+package = "awslabs-aws-documentation-mcp-server"
+decision = "excluded"
+reason = "AWS documentation (its description); no write tools"
+[[pypi]]
+package = "markitdown-mcp"
+decision = "excluded"
+reason = "document conversion with the markitdown library (its description); no write tools"
+[[pypi]]
+package = "serena-agent"
+decision = "target"
+target = "serena"
+[[pypi]]
+package = "basic-memory"
+decision = "target"
+target = "basic-memory"
+[[pypi]]
+package = "mcp-server-sqlite"
+decision = "target"
+target = "sqlite"
+[[pypi]]
+package = "mcp-server-motherduck"
+decision = "target"
+target = "motherduck"
+[[pypi]]
+package = "mcp-server-qdrant"
+decision = "target"
+target = "qdrant"
+[[pypi]]
+package = "mcp-obsidian"
+decision = "excluded"
+reason = "works with Obsidian through its REST plugin (its description); needs the desktop app running"
+[[pypi]]
+package = "redis-mcp-server"
+decision = "target"
+target = "redis"

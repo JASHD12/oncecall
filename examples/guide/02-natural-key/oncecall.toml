@@ -1,0 +1,8 @@
+# Pattern 2: no key argument; a retry with the same arguments must not place a second order.
+[[tool]]
+name = "place_order"
+arguments = { order_ref = "ref-{tag}", item = "book" }
+
+[tool.probe]
+tool = "orders_with"
+arguments = { order_ref = "ref-{tag}" }

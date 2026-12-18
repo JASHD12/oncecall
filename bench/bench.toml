@@ -1,0 +1,47 @@
+# Replication on IdempotencyBench (M6, docs/PLAN.md B8). Read with the
+# pre-registration, bench/PREREGISTRATION.md: nothing here changes once the paid run
+# has started.
+#
+# Every episode starts the benchmark's own MCP server (`idempotencybench serve-mcp`,
+# pinned to one commit) for one task, one failure and one mitigation, and an adapter
+# that runs the model against it. The benchmark scores the episode from its own
+# ground-truth ledger; this repository only collects and aggregates those results.
+
+exclude_newer = "2026-12-16"
+benchmark_commit = "8d1c19c614f395e76749bdbb5cbb72f3f5175f28"
+benchmark_packages = [
+  "idempotencybench[mcp] @ git+https://github.com/gssanjana4/idempotencybench@8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+  "mcp==2.3.0",
+]
+seed = 20261216
+tasks_per_template = 4                # 8 templates -> 32 tasks
+failures = ["timeout_after_commit", "error_500_after_commit"]
+conditions = ["none", "prompt", "model_key", "proxy"]
+max_turns = 8                         # the benchmark's own cap per episode
+max_tokens = 4096
+effort = "low"
+
+[caps]
+max_usd = 10.0                        # the run stops before an episode would pass this
+max_episodes = 1600
+
+# Prices per million tokens, from the provider's pricing page (docs/SOURCES.md).
+[[model]]
+name = "claude-haiku-5-5"
+input_usd_per_mtok = 0.10             # prompts up to 100,000 tokens
+output_usd_per_mtok = 0.50
+
+[[adapter]]
+name = "plain"
+packages = ["anthropic==2.21.0", "mcp==2.3.0"]
+driver = "adapters/plain_loop.py"
+
+[[adapter]]
+name = "langgraph"
+packages = ["langchain[mcp]==1.7.0", "langgraph==1.3.3", "langchain-anthropic==1.9.1"]
+driver = "adapters/langgraph_loop.py"
+
+[[adapter]]
+name = "openai-agents"
+packages = ["openai-agents==0.27.0"]
+driver = "adapters/openai_agents_loop.py"

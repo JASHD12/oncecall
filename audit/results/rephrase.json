@@ -1,0 +1,91 @@
+{
+ "label": "exploratory, not pre-registered",
+ "methods": {
+  "exact arguments": {
+   "dev": {
+    "caught": 57,
+    "caught_reworded": 0,
+    "different": 139,
+    "false_hold_interval": [
+     0.0,
+     0.0269
+    ],
+    "false_holds": 0,
+    "precision": 1.0,
+    "same": 57,
+    "same_reworded": 0
+   },
+   "test": {
+    "caught": 198,
+    "caught_reworded": 0,
+    "different": 501,
+    "false_hold_interval": [
+     0.0,
+     0.0076
+    ],
+    "false_holds": 0,
+    "precision": 1.0,
+    "same": 198,
+    "same_reworded": 0
+   }
+  },
+  "fields + word overlap >= 0.5": {
+   "dev": {
+    "caught": 57,
+    "caught_reworded": 0,
+    "different": 139,
+    "false_hold_interval": [
+     0.2648,
+     0.4202
+    ],
+    "false_holds": 47,
+    "precision": 0.5481,
+    "same": 57,
+    "same_reworded": 0
+   },
+   "test": {
+    "caught": 198,
+    "caught_reworded": 0,
+    "different": 501,
+    "false_hold_interval": [
+     0.0324,
+     0.0703
+    ],
+    "false_holds": 24,
+    "precision": 0.8919,
+    "same": 198,
+    "same_reworded": 0
+   }
+  },
+  "normalised arguments": {
+   "dev": {
+    "caught": 57,
+    "caught_reworded": 0,
+    "different": 139,
+    "false_hold_interval": [
+     0.0,
+     0.0269
+    ],
+    "false_holds": 0,
+    "precision": 1.0,
+    "same": 57,
+    "same_reworded": 0
+   },
+   "test": {
+    "caught": 198,
+    "caught_reworded": 0,
+    "different": 501,
+    "false_hold_interval": [
+     0.0,
+     0.0076
+    ],
+    "false_holds": 0,
+    "precision": 1.0,
+    "same": 198,
+    "same_reworded": 0
+   }
+  }
+ },
+ "pairs": "audit/results/rephrase-pairs.jsonl",
+ "plan": "docs/REPHRASE.md"
+}

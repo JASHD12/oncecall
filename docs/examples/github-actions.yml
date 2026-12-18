@@ -1,0 +1,21 @@
+# Example: run `oncecall check` in your MCP server's CI (GitHub Actions).
+# Copy into .github/workflows/ of your repository and adapt the start command,
+# the port and the config path. oncecall is not on PyPI yet; install from git.
+name: retry-safety
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  oncecall:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "oncecall @ git+https://github.com/JASHD12/oncecall"
+      - run: pip install -e .   # your server
+      - run: |
+          your-server --port 8000 &          # start your MCP server (Streamable HTTP)
+          sleep 3
+          oncecall check --url http://127.0.0.1:8000/mcp --config oncecall.toml

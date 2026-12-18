@@ -1,0 +1,37 @@
+[server]
+package = "@modelcontextprotocol/server-memory"
+version = "2.2.3"
+ecosystem = "npm"
+source = "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+selection = "official reference server of the MCP project; knowledge graph in a local file"
+command = ["npx", "-y", "@modelcontextprotocol/server-memory@2.2.3"]
+env = { MEMORY_FILE_PATH = "{backend}/memory.jsonl" }
+mode = "legacy"
+setup = ["touch {backend}/memory.jsonl"]
+
+[[tool]]
+name = "create_entities"
+arguments = { entities = [{ name = "e-{tag}", entityType = "thing", observations = ["first"] }] }
+[tool.probe]
+tool = "open_nodes"
+arguments = { names = ["e-{tag}"] }
+
+[[tool]]
+name = "create_relations"
+arguments = { relations = [{ from = "r1-{tag}", to = "r2-{tag}", relationType = "knows" }] }
+setup = [
+  """printf '%s\\n' '{"type":"entity","name":"r1-{tag}","entityType":"thing","observations":[]}' '{"type":"entity","name":"r2-{tag}","entityType":"thing","observations":[]}' >> {backend}/memory.jsonl""",
+]
+[tool.probe]
+tool = "open_nodes"
+arguments = { names = ["r1-{tag}", "r2-{tag}"] }
+
+[[tool]]
+name = "add_observations"
+arguments = { observations = [{ entityName = "o-{tag}", contents = ["seen once"] }] }
+setup = [
+  """printf '%s\\n' '{"type":"entity","name":"o-{tag}","entityType":"thing","observations":[]}' >> {backend}/memory.jsonl""",
+]
+[tool.probe]
+tool = "open_nodes"
+arguments = { names = ["o-{tag}"] }

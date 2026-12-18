@@ -1,0 +1,87 @@
+[project]
+name = "oncecall"
+version = "0.0.1"
+description = "Tests whether a retried AI-agent tool call repeats its side effect"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+# The owner's name replaces the placeholder before the first release (H15).
+authors = [{ name = "JASHD12" }]
+keywords = [
+    "mcp", "model-context-protocol", "idempotency", "retry", "ai-agents", "testing",
+    "side-effects", "exactly-once",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+# 2.1.0 is the first release whose Client accepts StdioServerParameters (2.0.x fails
+# with a TypeError; tested 2026-12-17); 3.0 may break the public API (VERSIONING.md).
+dependencies = [
+    "mcp>=2.1.0,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/JASHD12/oncecall"
+Source = "https://github.com/JASHD12/oncecall"
+Issues = "https://github.com/JASHD12/oncecall/issues"
+Documentation = "https://github.com/JASHD12/oncecall#readme"
+
+[project.scripts]
+oncecall = "oncecall.cli:main"
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.3.10,<4",
+]
+web = [
+    "fastapi>=0.168.1,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "hypothesis==6.177.0",
+    "psycopg[binary]==3.3.10",
+    "fastapi==0.168.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oncecall"]
+
+# The sdist holds what builds the wheel, nothing else (T171).
+[tool.hatch.build.targets.sdist]
+include = ["/src/oncecall", "/audit/targets", "/audit/results/round3.json", "/README.md", "/LICENSE"]
+
+# What `reproduce` reads in an installed package; in a checkout it reads the originals.
+[tool.hatch.build.targets.wheel.force-include]
+"audit/targets" = "oncecall/data/targets"
+"audit/results/round3.json" = "oncecall/data/results/round3.json"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

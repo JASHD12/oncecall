@@ -1,0 +1,32 @@
+# Releases
+
+The package is published by `.github/workflows/release.yml` (T171) from the public
+repository only, with PyPI Trusted Publishing: no token is stored anywhere. Every
+upload waits for the owner's approval in the GitHub environments `testpypi` and `pypi`
+(H7). The version lives only in `pyproject.toml`.
+
+## Steps (owner)
+
+1. Rehearsal: in the public repository, Actions, `release`, Run workflow on `main`.
+   Approve `testpypi`. The run builds, runs `make check` and the clean install, uploads
+   to TestPyPI and runs `oncecall demo` from that upload in a clean container.
+2. Refresh the action pins (no Dependabot, `docs/DECISIONS.md`): run
+   `python3 scripts/action_pins.py`; if any pin is behind, `--write`, note each new pin
+   in `docs/SOURCES.md` with the date, and include it in the release branch.
+3. Set the version in `pyproject.toml` (first release: `0.1.0`) through the usual branch
+   and pull request; `make check` passes.
+4. Push the tag `v<version>` on `main`. Approve `testpypi`, then `pypi`. The run makes a
+   GitHub release with the SHA-256 of each file and runs `uvx oncecall@<version> demo`
+   from PyPI in a clean container.
+5. When `pypi-install` passed, add a row below. Only then may the README show an install
+   line from PyPI (a test enforces it).
+
+A release fails before any upload if the tag does not match the version, or if
+`pyproject.toml` still holds an owner placeholder (H15).
+
+## Verified releases
+
+Rows are added only after `pypi-install` passed for that version.
+
+| Version | Date | Release run |
+|---|---|---|

@@ -1,0 +1,8 @@
+# Pattern 3: the client sends the balance it saw; a retry must not add the credit twice.
+[[tool]]
+name = "add_credit"
+arguments = { account = "acc-{tag}", amount = 5, expected_balance = 0 }
+
+[tool.probe]
+tool = "balance"
+arguments = { account = "acc-{tag}" }

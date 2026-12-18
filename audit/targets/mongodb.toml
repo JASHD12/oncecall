@@ -1,0 +1,43 @@
+[server]
+package = "mongodb-mcp-server"
+version = "3.6.0"
+ecosystem = "npm"
+source = "https://github.com/mongodb-js/mongodb-mcp-server"
+selection = "npm, 1.04M downloads in the month to 2026-12-16 (audit/SELECTION.md); a local mongod"
+requires = ["mongodb"]
+command = ["npx", "-y", "mongodb-mcp-server@3.6.0"]
+env = { npm_config_ignore_scripts = "true", DO_NOT_TRACK = "1", MDB_MCP_TELEMETRY = "disabled", MDB_MCP_CONNECTION_STRINGS = '{"preconfigured": "{mongodb_url}"}' }
+home = "{home}"
+mode = "legacy"
+# Each run uses its own database, oc_{run}. Tested only in CI, where a mongod
+# service container is available (.github/workflows/audit.yml).
+
+[[tool]]
+name = "insert-many"
+arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "orders", documents = [{ ref = "w-{tag}" }] }
+[tool.probe]
+tool = "count"
+arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "orders", query = { ref = "w-{tag}" } }
+
+[[tool]]
+name = "update-many"
+arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "orders", filter = { ref = "u-{tag}" }, update = { "$inc" = { n = 1 } } }
+setup_calls = [{ tool = "insert-many", arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "orders", documents = [{ ref = "u-{tag}", n = 0 }] } }]
+[tool.probe]
+tool = "find"
+arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "orders", filter = { ref = "u-{tag}" }, projection = { _id = 0 } }
+
+[[tool]]
+name = "create-collection"
+arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "c-{tag}" }
+[tool.probe]
+tool = "list-collections"
+arguments = { connectionId = "preconfigured", database = "oc_{run}" }
+
+[[tool]]
+name = "rename-collection"
+arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "r-{tag}", newName = "renamed-{tag}" }
+setup_calls = [{ tool = "create-collection", arguments = { connectionId = "preconfigured", database = "oc_{run}", collection = "r-{tag}" } }]
+[tool.probe]
+tool = "list-collections"
+arguments = { connectionId = "preconfigured", database = "oc_{run}" }

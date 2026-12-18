@@ -1,0 +1,25 @@
+[server]
+package = "@bytebase/dbhub"
+version = "2.2.0"
+ecosystem = "npm"
+source = "https://github.com/bytebase/dbhub"
+selection = "npm, 1.72M downloads in the month to 2026-12-16 (audit/SELECTION.md); SQL on a local SQLite file"
+command = ["npx", "-y", "@bytebase/dbhub@2.2.0", "--transport", "stdio", "--dsn", "sqlite:///{backend}/db.sqlite"]
+env = { npm_config_ignore_scripts = "true", DO_NOT_TRACK = "1" }
+home = "{home}"
+mode = "legacy"
+setup = ["python3 -c \"import sqlite3; c=sqlite3.connect('{backend}/db.sqlite'); c.execute('create table t (id integer primary key autoincrement, ref text)'); c.commit()\""]
+
+[[tool]]
+name = "execute_sql"
+label = "execute_sql (INSERT)"
+arguments = { sql = "INSERT INTO t (ref) VALUES ('w-{tag}')" }
+[tool.probe]
+command = '''python3 -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute(sys.argv[2]).fetchall())" {backend}/db.sqlite "select count(*) from t where ref = 'w-{tag}'"'''
+
+[[tool]]
+name = "execute_sql"
+label = "execute_sql (CREATE TABLE)"
+arguments = { sql = "CREATE TABLE c_{tag} (x integer)" }
+[tool.probe]
+command = '''python3 -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute(sys.argv[2]).fetchall())" {backend}/db.sqlite "select name from sqlite_master where name like 'c_%'"'''

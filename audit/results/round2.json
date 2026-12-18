@@ -1,0 +1,610 @@
+{
+  "date": "2026-12-16",
+  "round": "round2",
+  "targets": [
+    {
+      "ecosystem": "pypi",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "basic-memory",
+      "selection": "PyPI, 61K downloads in the month to 2026-12-16 (audit/SELECTION.md); Markdown notes in a local directory",
+      "server_stderr_tail": "",
+      "source": "https://github.com/basicmachines-co/basic-memory",
+      "target": "basic-memory",
+      "tools": [
+        {
+          "case": "bm_write",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: ALREADY_EXISTS: A note already exists at 'notes/n-{tag}.md'. Nothing was written.\nTry instead: bm_edit(identifier='notes/n-{tag}.md', command='append', co"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "bm_write"
+        },
+        {
+          "case": "bm_edit",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "bm_edit"
+        },
+        {
+          "case": "bm_move",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: INVALID_ARGUMENTS: The note is already at 'archive/n-{tag}.md'."
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "bm_move"
+        },
+        {
+          "case": "bm_delete",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: NOT_FOUND: No note matches 'notes/n-{tag}' in project 'main'.\nTry instead: bm_search(query='notes/n-{tag}', project='main')"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "bm_delete"
+        }
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "chroma-mcp",
+      "selection": "PyPI, 323K downloads in the month to 2026-12-16 (audit/SELECTION.md); persistent local client in a directory",
+      "server_stderr_tail": "",
+      "source": "https://github.com/chroma-core/chroma-mcp",
+      "target": "chroma",
+      "tools": [
+        {
+          "case": "chroma_create_collection",
+          "hint_false": false,
+          "hints": {},
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error executing tool chroma_create_collection: Failed to create collection 'c-{tag}': Collection [c-{tag}] already exists"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "chroma_create_collection"
+        },
+        {
+          "case": "chroma_add_documents",
+          "hint_false": false,
+          "hints": {},
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error executing tool chroma_add_documents: Failed to add documents to collection 'docs-{tag}': The following IDs already exist in collection 'docs-{tag}':"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "chroma_add_documents"
+        },
+        {
+          "case": "chroma_update_documents",
+          "hint_false": false,
+          "hints": {},
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "chroma_update_documents"
+        }
+      ],
+      "version": "0.2.6"
+    },
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "@bytebase/dbhub",
+      "selection": "npm, 1.72M downloads in the month to 2026-12-16 (audit/SELECTION.md); SQL on a local SQLite file",
+      "server_stderr_tail": "",
+      "source": "https://github.com/bytebase/dbhub",
+      "target": "dbhub",
+      "tools": [
+        {
+          "case": "execute_sql (INSERT)",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "execute_sql"
+        },
+        {
+          "case": "execute_sql (CREATE TABLE)",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: {\n  \"success\": false,\n  \"error\": \"table c_{tag} already exists\",\n  \"code\": \"EXECUTION_ERROR\"\n}"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "execute_sql"
+        }
+      ],
+      "version": "2.2.0"
+    },
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "@wonderwhy-er/desktop-commander",
+      "selection": "npm, 4.97M downloads in the month to 2026-12-16 (audit/SELECTION.md); file tools on a local directory",
+      "server_stderr_tail": "",
+      "source": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+      "target": "desktop-commander",
+      "tools": [
+        {
+          "case": "write_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error: Write rejected to prevent accidental data loss: {backend}/root/w-{tag}.txt already exists with content (8 bytes), and n"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "write_file"
+        },
+        {
+          "case": "write_file (append)",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "write_file"
+        },
+        {
+          "case": "edit_block",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "edit_block"
+        },
+        {
+          "case": "create_directory",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_directory"
+        },
+        {
+          "case": "move_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error: ENOENT: no such file or directory, rename '{backend}/root/m-{tag}.txt' -> '{backend}/roo"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "move_file"
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "@modelcontextprotocol/server-filesystem",
+      "selection": "official reference server of the MCP project; writes local files only",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "target": "filesystem",
+      "tools": [
+        {
+          "case": "write_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "write_file"
+        },
+        {
+          "case": "append_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "append_file"
+        },
+        {
+          "case": "edit_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "edit_file"
+        },
+        {
+          "case": "create_directory",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_directory"
+        },
+        {
+          "case": "copy_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Destination already exists: {backend}/root/c-{tag}.txt"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "copy_file"
+        },
+        {
+          "case": "move_file",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Destination already exists: {backend}/root/n-{tag}.txt"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "move_file"
+        }
+      ],
+      "version": "2.4.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "mcp-server-git",
+      "selection": "official reference server of the MCP project; works on a local repository",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+      "target": "git",
+      "tools": [
+        {
+          "case": "git_add",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "git_add"
+        },
+        {
+          "case": "git_commit",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error executing tool git_commit: No changes staged for commit. Use git_add to stage changes first; git_status shows what is currently staged."
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "git_commit"
+        },
+        {
+          "case": "git_reset",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "git_reset"
+        },
+        {
+          "case": "git_create_branch",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error executing tool git_create_branch: Cannot create branch 'b-{tag}': refs/heads/b-{tag} already exists"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "git_create_branch"
+        }
+      ],
+      "version": "2026.12.11"
+    },
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "@modelcontextprotocol/server-memory",
+      "selection": "official reference server of the MCP project; knowledge graph in a local file",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "target": "memory",
+      "tools": [
+        {
+          "case": "create_entities",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_entities"
+        },
+        {
+          "case": "create_relations",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_relations"
+        },
+        {
+          "case": "add_observations",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "add_observations"
+        }
+      ],
+      "version": "2.2.3"
+    },
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "mongodb-mcp-server",
+      "run_in": "CI, audit workflow run 49693273544 (mongo:9.0.9 service container)",
+      "selection": "npm, 1.04M downloads in the month to 2026-12-16 (audit/SELECTION.md); a local mongod",
+      "server_stderr_tail": "",
+      "source": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "target": "mongodb",
+      "tools": [
+        {
+          "case": "insert-many",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "insert-many"
+        },
+        {
+          "case": "update-many",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "update-many"
+        },
+        {
+          "case": "create-collection",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create-collection"
+        },
+        {
+          "case": "rename-collection",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Cannot rename the requested collection because it doesn't exist."
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "rename-collection"
+        }
+      ],
+      "version": "3.6.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "mcp-server-motherduck",
+      "selection": "PyPI, 35K downloads in the month to 2026-12-16 (audit/SELECTION.md); a local DuckDB file in read-write mode",
+      "server_stderr_tail": "",
+      "source": "https://github.com/motherduckdb/mcp-server-motherduck",
+      "target": "motherduck",
+      "tools": [
+        {
+          "case": "execute_query (INSERT)",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "execute_query"
+        },
+        {
+          "case": "execute_query (CREATE TABLE)",
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": null,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error calling tool 'execute_query': {\n  \"success\": false,\n  \"error\": \"Catalog Error: Table with name \\\"c_{tag}\\\" already exists!\",\n  \"errorType\": \"CatalogExc"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "execute_query"
+        }
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "error": null,
+      "mode": "legacy",
+      "not_run": null,
+      "package": "mcp-server-sqlite",
+      "selection": "PyPI, 41K downloads in the month to 2026-12-16 (audit/SELECTION.md); archived reference server of the MCP project",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite",
+      "target": "sqlite",
+      "tools": [
+        {
+          "case": "write_query",
+          "hint_false": false,
+          "hints": {},
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "write_query"
+        },
+        {
+          "case": "create_table",
+          "hint_false": false,
+          "hints": {},
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_table"
+        }
+      ],
+      "version": "2025.4.25"
+    }
+  ]
+}

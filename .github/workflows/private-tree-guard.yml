@@ -1,0 +1,42 @@
+name: private-tree-guard
+# Runs only in the public repository: a push that carries a file of the private tree
+# (scripts/check_remote.py, T187) fails here and opens an issue for the owner.
+on:
+  push:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  guard:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: scan
+        shell: bash  # pipefail: the script's exit status, not tee's
+        run: python3 scripts/check_remote.py --public-tree --tree . | tee guard.txt
+      - if: failure() && steps.scan.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "A push to this public repository carries files of the private tree"
+            echo "(commit ${GITHUB_SHA} on ${GITHUB_REF_NAME}). For the owner, in this order"
+            echo "(docs/PUBLIC_COPY.md, T187):"
+            echo
+            echo "1. Make this repository private at once (Settings, General, Danger Zone)."
+            echo "2. Treat the files as disclosed: copies may already have been fetched."
+            echo "   If the reports of H12 are not sent yet, send them the same day."
+            echo "3. Delete this repository and create it again from the export"
+            echo "   (make public-export, READY), then make it public."
+            echo "4. Point every clone of the private tree at oncecall-dev, or delete it."
+            echo
+            echo "Do not rewrite the history here: a forced push does not reach copies"
+            echo "already fetched."
+            echo
+            echo '```'
+            cat guard.txt
+            echo '```'
+          } > body.md
+          gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Private files pushed to the public repository" -F body=@body.md

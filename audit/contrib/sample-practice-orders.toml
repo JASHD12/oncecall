@@ -1,0 +1,20 @@
+# A sample contributed target (T177): the project's own practice server, so the flow
+# can be seen end to end without running anyone else's code. Copy this file to add
+# your server (audit/contrib/README.md).
+
+[server]
+package = "oncecall-practice-orders"
+version = "this repository"
+ecosystem = "local"
+source = "src/oncecall/world/"
+selection = "sample of a contributed target; the simulated fund-orders service, not a third-party server"
+contributed_by = "the oncecall project (sample)"
+command = ["oncecall", "world", "--service", "orders", "--mode", "lookup_only"]
+home = "{home}"
+
+[[tool]]
+name = "redeem"
+arguments = { order_ref = "ord-{tag}", fund = "F1", units = 2.5 }
+[tool.probe]
+tool = "lookup"
+arguments = { tool = "redeem", reference = "ord-{tag}" }

@@ -1,0 +1,9 @@
+# Pattern 1: a retry with the same idempotency key must not pay again.
+[[tool]]
+name = "pay_invoice"
+arguments = { invoice_id = "inv-{tag}", amount_cents = 100 }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "payments_of"
+arguments = { invoice_id = "inv-{tag}" }

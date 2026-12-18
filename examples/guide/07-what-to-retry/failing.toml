@@ -1,0 +1,8 @@
+# Pattern 7 (failing server): a plain retry, as a client that retries every error sends it.
+[[tool]]
+name = "send_reminder"
+arguments = { to = "ops-{tag}", text = "renew the certificate" }
+
+[tool.probe]
+tool = "sent_to"
+arguments = { to = "ops-{tag}" }

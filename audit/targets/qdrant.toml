@@ -1,0 +1,22 @@
+[server]
+package = "mcp-server-qdrant"
+version = "0.8.1"
+ecosystem = "pypi"
+source = "https://github.com/qdrant/mcp-server-qdrant"
+selection = "PyPI, 29K downloads in the month to 2026-12-16 (audit/SELECTION.md); local Qdrant in a directory (QDRANT_LOCAL_PATH)"
+command = ["uvx", "--exclude-newer", "2026-12-07", "mcp-server-qdrant==0.8.1"]
+env = { QDRANT_LOCAL_PATH = "{backend}/qdrant", COLLECTION_NAME = "notes", DO_NOT_TRACK = "1", HF_HUB_DISABLE_TELEMETRY = "1" }
+home = "{home}"
+mode = "legacy"
+# The store tool embeds the text with fastembed, which downloads its default model
+# (sentence-transformers/all-MiniLM-L6-v2) into the throwaway home on first use.
+# The local database is locked by the server, so the probe is the server's own
+# qdrant-find; a stored entry that appears twice is a repeat.
+
+[[tool]]
+name = "qdrant-store"
+arguments = { information = "invoice {tag} was paid" }
+[tool.probe]
+error_is_state = true
+tool = "qdrant-find"
+arguments = { query = "invoice {tag} was paid" }

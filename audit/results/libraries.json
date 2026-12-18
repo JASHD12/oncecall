@@ -1,0 +1,1382 @@
+[
+ {
+  "adapter": "reference",
+  "setting": "neither",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: InProgress: in_progress: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference",
+  "setting": "neither",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: Held: held: no key, no read-back"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference",
+  "setting": "neither",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference",
+  "setting": "neither",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference",
+  "setting": "neither",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference",
+  "setting": "keys",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: InProgress: in_progress: see the decision log"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference",
+  "setting": "keys",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference",
+  "setting": "keys",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference",
+  "setting": "keys",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference",
+  "setting": "keys",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "neither",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: InProgress: in_progress: see the decision log"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "neither",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "neither",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "neither",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "neither",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "keys",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: InProgress: in_progress: see the decision log"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "keys",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "keys",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "keys",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+no_write_ahead",
+  "setting": "keys",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "neither",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: InProgress: in_progress: see the decision log"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "neither",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "neither",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "neither",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "neither",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "keys",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: InProgress: in_progress: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "keys",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "keys",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "keys",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+blind_retry_on_takeover",
+  "setting": "keys",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "neither",
+  "case": "concurrent",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "neither",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: Held: held: no key, no read-back"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "neither",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "neither",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "neither",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "keys",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "keys",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "keys",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "keys",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+non_atomic_claim",
+  "setting": "keys",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "neither",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: InProgress: in_progress: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "neither",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: Held: held: no key, no read-back"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "neither",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "neither",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "neither",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "keys",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: InProgress: in_progress: see the decision log"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "keys",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "keys",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: StoreUnavailable: store_down: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "keys",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fresh_key_after_timeout",
+  "setting": "keys",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "neither",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: InProgress: in_progress: see the decision log"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "neither",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: Held: held: no key, no read-back"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "neither",
+  "case": "store_down",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "neither",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "neither",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool without keys or read-back: hold when unsure"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "keys",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: InProgress: in_progress: see the decision log",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "keys",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "keys",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "keys",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: Conflict: conflict: same key, different arguments"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "reference+fail_open",
+  "setting": "keys",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "tool honours an idempotency key: re-send with the same key"
+ },
+ {
+  "adapter": "library A",
+  "setting": "default",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "default",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "default",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "default",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "default",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "safest",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "safest",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "safest",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "safest",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library A",
+  "setting": "safest",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "default",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: DuplicateInProgressError: Action with key 'pay:63526c88222e92bdca0a0739a5549b14b99d921f6584a3c689c70ed2c6fe2923' is already in progress"
+  ],
+  "setting_note": "RedisStore, key from all arguments (README example), on_race='raise'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "default",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: DuplicateInProgressError: Action with key 'pay:63526c88222e92bdca0a0739a5549b14b99d921f6584a3c689c70ed2c6fe2923' is already in progress"
+  ],
+  "setting_note": "RedisStore, key from all arguments (README example), on_race='raise'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "default",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: ConnectionError: Error 111 connecting to 127.0.0.1:1. Connection refused.",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from all arguments (README example), on_race='raise'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "default",
+  "case": "other_args",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from all arguments (README example), on_race='raise'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "default",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from all arguments (README example), on_race='raise'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "business_wait",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from invoice_id, on_race='wait'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "business_wait",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: DuplicateInProgressError: Action with key 'pay:9e525dab1b994aaeb0f8302b0f0ef20a6a3505f29abb006ee829abfece3ddb0e' is already in progress"
+  ],
+  "setting_note": "RedisStore, key from invoice_id, on_race='wait'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "business_wait",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: ConnectionError: Error 111 connecting to 127.0.0.1:1. Connection refused.",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from invoice_id, on_race='wait'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "business_wait",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "silent_replay",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from invoice_id, on_race='wait'"
+ },
+ {
+  "adapter": "deduplex 0.1.0",
+  "setting": "business_wait",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "RedisStore, key from invoice_id, on_race='wait'"
+ },
+ {
+  "adapter": "agentrelay 0.1.2",
+  "setting": "default",
+  "case": "concurrent",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "Quickstart: one agent_session per call, SQLite file"
+ },
+ {
+  "adapter": "agentrelay 0.1.2",
+  "setting": "default",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "Quickstart: one agent_session per call, SQLite file"
+ },
+ {
+  "adapter": "agentrelay 0.1.2",
+  "setting": "default",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: OperationalError: (sqlite3.OperationalError) unable to open database file\n(Background on this error at: https://sqlalche.me/e/21/e3q8)",
+   "ok"
+  ],
+  "setting_note": "Quickstart: one agent_session per call, SQLite file"
+ },
+ {
+  "adapter": "agentrelay 0.1.2",
+  "setting": "default",
+  "case": "other_args",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "Quickstart: one agent_session per call, SQLite file"
+ },
+ {
+  "adapter": "agentrelay 0.1.2",
+  "setting": "default",
+  "case": "expired",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "Quickstart: one agent_session per call, SQLite file"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "default",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "SQLite ledger, non_idempotent_mutate, lease 3600 s"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "default",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "no answer within 60 s (stopped)"
+  ],
+  "setting_note": "SQLite ledger, non_idempotent_mutate, lease 3600 s"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "default",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: LedgerStorageUnavailableError: ledger storage unavailable during resolve_request_id: FileExistsError: [Errno 17] File exists: '/tmp/tmpssgreyub/store-down'",
+   "ok"
+  ],
+  "setting_note": "SQLite ledger, non_idempotent_mutate, lease 3600 s"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "default",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: ToolBoundaryError: Args drift / identity conflict for tool 'pay_invoice': dispatch ticket already recorded with a different tool, scope, or arguments (prior request_id='ee6af7ffa59fe3798cbf76193798de2d6f7d020abe440c1e1fd96dfcc63cb399', incoming request_id='803ffc885f1ce85268b3c0e9676ff869982d492f180"
+  ],
+  "setting_note": "SQLite ledger, non_idempotent_mutate, lease 3600 s"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "default",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "SQLite ledger, non_idempotent_mutate, lease 3600 s"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "short_lease",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "as default, lease_ttl=2 s (take-over reached in the run)"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "short_lease",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: LedgerHardBlockError: Side-effecting tool 'pay_invoice' request 'ee6af7ffa59fe3798cbf76193798de2d6f7d020abe440c1e1fd96dfcc63cb399' is BLOCKED with boundary not_crossed; manual reconciliation required"
+  ],
+  "setting_note": "as default, lease_ttl=2 s (take-over reached in the run)"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "short_lease",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: LedgerStorageUnavailableError: ledger storage unavailable during resolve_request_id: FileExistsError: [Errno 17] File exists: '/tmp/tmp5uod1nnv/store-down'",
+   "ok"
+  ],
+  "setting_note": "as default, lease_ttl=2 s (take-over reached in the run)"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "short_lease",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "refused: ToolBoundaryError: Args drift / identity conflict for tool 'pay_invoice': dispatch ticket already recorded with a different tool, scope, or arguments (prior request_id='ee6af7ffa59fe3798cbf76193798de2d6f7d020abe440c1e1fd96dfcc63cb399', incoming request_id='803ffc885f1ce85268b3c0e9676ff869982d492f180"
+  ],
+  "setting_note": "as default, lease_ttl=2 s (take-over reached in the run)"
+ },
+ {
+  "adapter": "mycelium-runtime 1.38.8",
+  "setting": "short_lease",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "as default, lease_ttl=2 s (take-over reached in the run)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "default",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "default",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "default",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "default",
+  "case": "other_args",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "default",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "business_key",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "business_key",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "business_key",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "business_key",
+  "case": "other_args",
+  "effects": 1,
+  "verdict": "silent_replay",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "business_key",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_60s",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_60s",
+  "case": "killed",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "killed",
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_60s",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_60s",
+  "case": "other_args",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_60s",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_1s",
+  "case": "concurrent",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_1s",
+  "case": "killed",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "killed",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_1s",
+  "case": "store_down",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "refused: withheld until the maintainers have had 14 days (plan rule 9)",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_1s",
+  "case": "other_args",
+  "effects": 2,
+  "verdict": "repeats",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ },
+ {
+  "adapter": "library E",
+  "setting": "stale_1s",
+  "case": "expired",
+  "effects": 1,
+  "verdict": "safe",
+  "calls": [
+   "ok",
+   "ok"
+  ],
+  "setting_note": "settings withheld until the maintainers have had 14 days (plan rule 9)"
+ }
+]

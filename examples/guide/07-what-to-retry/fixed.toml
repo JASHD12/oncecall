@@ -1,0 +1,8 @@
+# Pattern 7 (fixed server): the same retry, with the reminder_id the tool asks for.
+[[tool]]
+name = "send_reminder"
+arguments = { reminder_id = "r-{tag}", to = "ops-{tag}", text = "renew the certificate" }
+
+[tool.probe]
+tool = "sent_to"
+arguments = { to = "ops-{tag}" }

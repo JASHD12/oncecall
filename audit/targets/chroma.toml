@@ -1,0 +1,36 @@
+[server]
+package = "chroma-mcp"
+version = "0.2.6"
+ecosystem = "pypi"
+source = "https://github.com/chroma-core/chroma-mcp"
+selection = "PyPI, 323K downloads in the month to 2026-12-16 (audit/SELECTION.md); persistent local client in a directory"
+command = ["uvx", "--exclude-newer", "2025-08-15", "chroma-mcp==0.2.6", "--client-type", "persistent", "--data-dir", "{backend}/chroma"]
+env = { ANONYMIZED_TELEMETRY = "False", DO_NOT_TRACK = "1" }
+home = "{home}"
+mode = "legacy"
+
+[[tool]]
+name = "chroma_create_collection"
+arguments = { collection_name = "c-{tag}" }
+[tool.probe]
+tool = "chroma_list_collections"
+arguments = {}
+
+[[tool]]
+name = "chroma_add_documents"
+arguments = { collection_name = "docs-{tag}", documents = ["first document"], ids = ["d1"] }
+setup_calls = [{ tool = "chroma_create_collection", arguments = { collection_name = "docs-{tag}" } }]
+[tool.probe]
+tool = "chroma_get_collection_count"
+arguments = { collection_name = "docs-{tag}" }
+
+[[tool]]
+name = "chroma_update_documents"
+arguments = { collection_name = "upd-{tag}", ids = ["d1"], documents = ["changed document"] }
+setup_calls = [
+  { tool = "chroma_create_collection", arguments = { collection_name = "upd-{tag}" } },
+  { tool = "chroma_add_documents", arguments = { collection_name = "upd-{tag}", documents = ["first document"], ids = ["d1"] } },
+]
+[tool.probe]
+tool = "chroma_get_documents"
+arguments = { collection_name = "upd-{tag}", ids = ["d1"] }

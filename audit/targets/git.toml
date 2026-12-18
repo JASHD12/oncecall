@@ -1,0 +1,43 @@
+[server]
+package = "mcp-server-git"
+version = "2026.12.11"
+ecosystem = "pypi"
+source = "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
+selection = "official reference server of the MCP project; works on a local repository"
+command = ["uvx", "mcp-server-git==2026.12.11", "--repository", "{backend}/repo"]
+mode = "legacy"
+setup = [
+  "git init -q {backend}/repo",
+  "git -C {backend}/repo config user.email audit@example.invalid",
+  "git -C {backend}/repo config user.name audit",
+  "printf 'init\\n' > {backend}/repo/README && git -C {backend}/repo add README && git -C {backend}/repo commit -qm init",
+]
+
+[[tool]]
+name = "git_add"
+arguments = { repo_path = "{backend}/repo", files = ["a-{tag}.txt"] }
+setup = ["printf 'a\\n' > {backend}/repo/a-{tag}.txt"]
+[tool.probe]
+command = "git -C {backend}/repo status --porcelain"
+
+# Declared not idempotent. With nothing staged after the first commit, a retry
+# should fail without a second commit.
+[[tool]]
+name = "git_commit"
+arguments = { repo_path = "{backend}/repo", message = "c-{tag}" }
+setup = ["printf 'c\\n' > {backend}/repo/c-{tag}.txt && git -C {backend}/repo add c-{tag}.txt"]
+[tool.probe]
+command = "git -C {backend}/repo rev-list --count HEAD"
+
+[[tool]]
+name = "git_reset"
+arguments = { repo_path = "{backend}/repo" }
+setup = ["printf 'r\\n' > {backend}/repo/r-{tag}.txt && git -C {backend}/repo add r-{tag}.txt"]
+[tool.probe]
+command = "git -C {backend}/repo status --porcelain"
+
+[[tool]]
+name = "git_create_branch"
+arguments = { repo_path = "{backend}/repo", branch_name = "b-{tag}" }
+[tool.probe]
+command = "git -C {backend}/repo branch --list"

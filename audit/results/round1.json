@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-15",
+  "round": "round1",
+  "targets": [
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "selection": "official reference server of the MCP project; writes local files only",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "target": "filesystem",
+      "tools": [
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "write_file"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "append_file"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "repeats",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "edit_file"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_directory"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Destination already exists: {backend}/root/c-{tag}.txt"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "copy_file"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Destination already exists: {backend}/root/n-{tag}.txt"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "move_file"
+        }
+      ],
+      "version": "2.4.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "error": null,
+      "mode": "legacy",
+      "package": "mcp-server-git",
+      "selection": "official reference server of the MCP project; works on a local repository",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+      "target": "git",
+      "tools": [
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "git_add"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error executing tool git_commit: No changes staged for commit. Use git_add to stage changes first; git_status shows what is currently staged."
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "git_commit"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "git_reset"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [
+            "retry returned an error: Error executing tool git_create_branch: Cannot create branch 'b-{tag}': refs/heads/b-{tag} already exists"
+          ],
+          "same_key_retry": "not_checked",
+          "tool": "git_create_branch"
+        }
+      ],
+      "version": "2026.12.11"
+    },
+    {
+      "ecosystem": "npm",
+      "error": null,
+      "mode": "legacy",
+      "package": "@modelcontextprotocol/server-memory",
+      "selection": "official reference server of the MCP project; knowledge graph in a local file",
+      "server_stderr_tail": "",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "target": "memory",
+      "tools": [
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_entities"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "create_relations"
+        },
+        {
+          "hint_false": false,
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": false
+          },
+          "keyless_retry": "safe",
+          "notes": [],
+          "same_key_retry": "not_checked",
+          "tool": "add_observations"
+        }
+      ],
+      "version": "2.2.3"
+    }
+  ]
+}

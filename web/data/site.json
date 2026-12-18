@@ -1,0 +1,1147 @@
+{
+ "sources": {
+  "audit": "audit/results/round3.json",
+  "frameworks": "audit/results/frameworks1.json",
+  "libraries": "audit/results/libraries.json",
+  "overhead": "audit/results/overhead.json"
+ },
+ "licence": "Code MIT. Results and traces: CC BY 4.0; cite the repository and the date.",
+ "audit": {
+  "round": "round3",
+  "date": "2026-12-16",
+  "summary": {
+   "targets": 13,
+   "ran": 13,
+   "not_run": 0,
+   "errors": 0,
+   "cases": 50,
+   "false hint": 0,
+   "repeats, no claim": 15,
+   "safe": 35,
+   "no verdict": 0
+  },
+  "repeated": [
+   {
+    "server": "basic-memory",
+    "version": "1.1.0",
+    "case": "bm_edit"
+   },
+   {
+    "server": "@bytebase/dbhub",
+    "version": "2.2.0",
+    "case": "execute_sql (INSERT)"
+   },
+   {
+    "server": "@wonderwhy-er/desktop-commander",
+    "version": "0.3.6",
+    "case": "write_file (append)"
+   },
+   {
+    "server": "@wonderwhy-er/desktop-commander",
+    "version": "0.3.6",
+    "case": "edit_block"
+   },
+   {
+    "server": "@modelcontextprotocol/server-filesystem",
+    "version": "2.4.3",
+    "case": "append_file"
+   },
+   {
+    "server": "@modelcontextprotocol/server-filesystem",
+    "version": "2.4.3",
+    "case": "edit_file"
+   },
+   {
+    "server": "mongodb-mcp-server",
+    "version": "3.6.0",
+    "case": "insert-many"
+   },
+   {
+    "server": "mongodb-mcp-server",
+    "version": "3.6.0",
+    "case": "update-many"
+   },
+   {
+    "server": "mcp-server-motherduck",
+    "version": "1.1.1",
+    "case": "execute_query (INSERT)"
+   },
+   {
+    "server": "mcp-server-qdrant",
+    "version": "0.8.1",
+    "case": "qdrant-store"
+   },
+   {
+    "server": "redis-mcp-server",
+    "version": "0.5.1",
+    "case": "rpush"
+   },
+   {
+    "server": "redis-mcp-server",
+    "version": "0.5.1",
+    "case": "lpop"
+   },
+   {
+    "server": "redis-mcp-server",
+    "version": "0.5.1",
+    "case": "xadd"
+   },
+   {
+    "server": "serena-agent",
+    "version": "2.1.0",
+    "case": "insert_after_symbol"
+   },
+   {
+    "server": "mcp-server-sqlite",
+    "version": "2025.4.25",
+    "case": "write_query"
+   }
+  ]
+ },
+ "frameworks": {
+  "date": "2026-12-16",
+  "cases": 57,
+  "repeated": 9,
+  "rows": [
+   {
+    "framework": "mcp-python-client",
+    "option": "default",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "success"
+   },
+   {
+    "framework": "mcp-python-client",
+    "option": "default",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client",
+    "option": "default",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client",
+    "option": "timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client",
+    "option": "timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client",
+    "option": "timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "openai-agents",
+    "option": "default",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "openai-agents",
+    "option": "default",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "openai-agents",
+    "option": "default",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "openai-agents",
+    "option": "retry-2",
+    "fault": "timeout_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "openai-agents",
+    "option": "retry-2",
+    "fault": "lost_response",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "openai-agents",
+    "option": "retry-2",
+    "fault": "error_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "default",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "default",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "no answer within 1200 s"
+   },
+   {
+    "framework": "langgraph",
+    "option": "default",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "langgraph",
+    "option": "timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "langgraph",
+    "option": "timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "no answer within 1200 s"
+   },
+   {
+    "framework": "langgraph",
+    "option": "timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "no answer within 1200 s"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy",
+    "fault": "error_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy-timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "no answer within 1200 s"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "session-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "langgraph",
+    "option": "session-timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "langgraph",
+    "option": "session-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy-session-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy-session-timeout-2s",
+    "fault": "lost_response",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langgraph",
+    "option": "retry-policy-session-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 2,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "default",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "default",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "default",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "retry-policy",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "retry-policy",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "retry-policy",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "retry-policy-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "retry-policy-timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "langchain-mcp",
+    "option": "retry-policy-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "default",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "success"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "default",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "no answer within 1200 s"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "default",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "transport-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "transport-timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "no answer within 1200 s"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "transport-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "session-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "session-timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "mcp-python-client-1.30",
+    "option": "session-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "raised"
+   },
+   {
+    "framework": "claude-agent-sdk",
+    "option": "default",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "claude-agent-sdk",
+    "option": "default",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "claude-agent-sdk",
+    "option": "default",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "claude-agent-sdk",
+    "option": "mcp-tool-timeout-2s",
+    "fault": "timeout_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "claude-agent-sdk",
+    "option": "mcp-tool-timeout-2s",
+    "fault": "lost_response",
+    "effects": 1,
+    "outcome": "completed"
+   },
+   {
+    "framework": "claude-agent-sdk",
+    "option": "mcp-tool-timeout-2s",
+    "fault": "error_after_commit",
+    "effects": 1,
+    "outcome": "completed"
+   }
+  ]
+ },
+ "libraries": {
+  "named": false,
+  "rows": [
+   {
+    "library": "reference",
+    "setting": "neither",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "neither",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "neither",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "neither",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "neither",
+    "case": "expired",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "reference",
+    "setting": "keys",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "keys",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "keys",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "keys",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "reference",
+    "setting": "keys",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "default",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "default",
+    "case": "killed",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library A",
+    "setting": "default",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "default",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "default",
+    "case": "expired",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library A",
+    "setting": "safest",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "safest",
+    "case": "killed",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library A",
+    "setting": "safest",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "safest",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library A",
+    "setting": "safest",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "default",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "default",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "default",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "default",
+    "case": "other_args",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library B",
+    "setting": "default",
+    "case": "expired",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library B",
+    "setting": "business_wait",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "business_wait",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "business_wait",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library B",
+    "setting": "business_wait",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "silent_replay"
+   },
+   {
+    "library": "library B",
+    "setting": "business_wait",
+    "case": "expired",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library C",
+    "setting": "default",
+    "case": "concurrent",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library C",
+    "setting": "default",
+    "case": "killed",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library C",
+    "setting": "default",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library C",
+    "setting": "default",
+    "case": "other_args",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library C",
+    "setting": "default",
+    "case": "expired",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library D",
+    "setting": "default",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "default",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "default",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "default",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "default",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "short_lease",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "short_lease",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "short_lease",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "short_lease",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library D",
+    "setting": "short_lease",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "default",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "default",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "default",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "default",
+    "case": "other_args",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library E",
+    "setting": "default",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "business_key",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "business_key",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "business_key",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "business_key",
+    "case": "other_args",
+    "effects": 1,
+    "verdict": "silent_replay"
+   },
+   {
+    "library": "library E",
+    "setting": "business_key",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_60s",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_60s",
+    "case": "killed",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_60s",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_60s",
+    "case": "other_args",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_60s",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_1s",
+    "case": "concurrent",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_1s",
+    "case": "killed",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_1s",
+    "case": "store_down",
+    "effects": 1,
+    "verdict": "safe"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_1s",
+    "case": "other_args",
+    "effects": 2,
+    "verdict": "repeats"
+   },
+   {
+    "library": "library E",
+    "setting": "stale_1s",
+    "case": "expired",
+    "effects": 1,
+    "verdict": "safe"
+   }
+  ]
+ },
+ "overhead": {
+  "machine": "Linux x86_64, Python 3.13.18, x86_64",
+  "calls": 300,
+  "direct_median_ms": 4.16,
+  "proxied_new_median_ms": 9.51,
+  "proxied_replay_median_ms": 2.73,
+  "added_median_ms": 5.35
+ },
+ "replication": {
+  "source": "bench/results/2026-12-16/results.jsonl",
+  "episodes": 768,
+  "scored": 768,
+  "repeated": 1,
+  "repeated_without_protection": 1,
+  "without_protection": 192,
+  "usd": 0.52,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "adapters": 3
+ },
+ "project": {
+  "repository": "https://github.com/JASHD12/oncecall",
+  "ci_jobs": [
+   "check",
+   "web",
+   "guide-examples",
+   "readme-trial",
+   "compose-e2e",
+   "space-image",
+   "action",
+   "package",
+   "reproduce",
+   "publication",
+   "public-export"
+  ]
+ },
+ "guide": [
+  {
+   "pattern": "01-key-with-result",
+   "title": "Idempotency key stored with its result",
+   "strict": false,
+   "failing": "fail",
+   "fixed": "pass"
+  },
+  {
+   "pattern": "02-natural-key",
+   "title": "Natural key or upsert",
+   "strict": true,
+   "failing": "fail",
+   "fixed": "pass"
+  },
+  {
+   "pattern": "03-conditional-write",
+   "title": "Conditional write",
+   "strict": true,
+   "failing": "fail",
+   "fixed": "pass"
+  },
+  {
+   "pattern": "04-claim-and-commit",
+   "title": "Claim and commit with a lease",
+   "strict": false,
+   "failing": "fail",
+   "fixed": "pass"
+  },
+  {
+   "pattern": "05-read-back",
+   "title": "Read back before a retry",
+   "strict": false,
+   "failing": "inconclusive",
+   "fixed": "pass"
+  },
+  {
+   "pattern": "06-honest-hints",
+   "title": "Honest idempotentHint and readOnlyHint",
+   "strict": false,
+   "failing": "fail",
+   "fixed": "pass"
+  },
+  {
+   "pattern": "07-what-to-retry",
+   "title": "What a client should retry at all",
+   "strict": true,
+   "failing": "fail",
+   "fixed": "pass"
+  }
+ ],
+ "neighbours": {
+  "columns": [
+   "Tool",
+   "What it tests",
+   "Counts effects in the backend's own state",
+   "Faults",
+   "Runs in CI",
+   "Ever says \"safe\"",
+   "Licence",
+   "Last release"
+  ],
+  "rows": [
+   {
+    "name": "oncecall",
+    "link": "",
+    "tests": "MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks",
+    "state": "Yes, through the server's own read tools, or a probe that reads the backend",
+    "faults": "Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery",
+    "ci": "Yes: a GitHub Action and exit codes 0 to 3",
+    "safe": "Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says \"safe\"; tables call a retry that stayed at one effect \"safe\"",
+    "licence": "MIT",
+    "release": "None yet (version 0.0.1, not published)",
+    "release_date": "",
+    "read": "2026-12-17"
+   },
+   {
+    "name": "SafeSink",
+    "link": "https://github.com/virajsabhaya23/safesink",
+    "tests": "MCP servers: whether observed effects match the declared annotations",
+    "state": "Through observers it owns: a filesystem sandbox, a read-only SQLite query, an allowlisted HTTP JSON GET",
+    "faults": "A repeated identical call; a dropped first result followed by a second call (ambiguous-result mode)",
+    "ci": "Yes: exit codes 0, 2, 3, a GitHub Actions summary",
+    "safe": "No: `pass`, `fail` or `inconclusive`",
+    "licence": "Apache-2.0",
+    "release": "0.4.3 (PyPI)",
+    "release_date": "2026-11-21",
+    "read": "2026-12-17"
+   },
+   {
+    "name": "IdempotencyBench",
+    "link": "https://github.com/gssanjana4/idempotencybench",
+    "tests": "Agents and models, in a simulated tool world (also served over MCP)",
+    "state": "Yes, in its own simulated world: a ground-truth effect ledger the agent cannot see",
+    "faults": "Time-out after or before the commit, HTTP 500 after the commit; five retry modes",
+    "ci": "No workflow; a benchmark run by hand",
+    "safe": "No",
+    "licence": "Code MIT; tasks and transcripts CC BY 4.0",
+    "release": "Tag v1.0.1 (not on PyPI)",
+    "release_date": "2026-10-30",
+    "read": "2026-12-17"
+   },
+   {
+    "name": "mcp-retry-repro",
+    "link": "https://github.com/brianhliou/mcp-retry-repro",
+    "tests": "Four fixed reproductions: MCP SDK clients, a retrying harness, a LangGraph graph",
+    "state": "A ledger file its own demo tools write to",
+    "faults": "Client time-out then cancel; server killed and restarted; Streamable HTTP time-out; an error raised after the tool returned",
+    "ci": "No",
+    "safe": "No",
+    "licence": "MIT",
+    "release": "None (one commit)",
+    "release_date": "2026-09-01",
+    "read": "2026-12-17"
+   },
+   {
+    "name": "MCP Inspector",
+    "link": "https://github.com/modelcontextprotocol/inspector",
+    "tests": "MCP servers, by hand or from a script (web, CLI, terminal clients)",
+    "state": "No",
+    "faults": "None found",
+    "ci": "Its CLI is meant for \"automation, CI\" smoke tests; \"not a conformance suite\"",
+    "safe": "No",
+    "licence": "Moving from MIT to Apache-2.0",
+    "release": "2.19.0 (npm)",
+    "release_date": "2026-12-11",
+    "read": "2026-12-17"
+   },
+   {
+    "name": "MCP conformance suite",
+    "link": "https://github.com/modelcontextprotocol/conformance",
+    "tests": "MCP servers and clients, against the specification",
+    "state": "No",
+    "faults": "Protocol scenarios; no lost-response scenario found",
+    "ci": "Yes: a GitHub Action",
+    "safe": "No",
+    "licence": "Moving from MIT to Apache-2.0 (npm says MIT)",
+    "release": "0.1.16 (npm latest; 0.2.0-alpha.12 on 2026-10-01)",
+    "release_date": "2026-03-30",
+    "read": "2026-12-17"
+   }
+  ]
+ }
+}

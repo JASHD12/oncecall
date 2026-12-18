@@ -1,0 +1,48 @@
+# Open-model round of the replication (bench/PREREGISTRATION.md, addendum "Open-model
+# round", owner item H18): two open models through Hugging Face Inference Providers on
+# the openai-agents adapter, unchanged from round 1, with the same 32 tasks, failures,
+# conditions and settings as bench/bench.toml. Only the models, the adapter list and
+# the caps differ. Nothing here changes once the run has started.
+
+exclude_newer = "2026-12-16"
+benchmark_commit = "8d1c19c614f395e76749bdbb5cbb72f3f5175f28"
+benchmark_packages = [
+  "idempotencybench[mcp] @ git+https://github.com/gssanjana4/idempotencybench@8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+  "mcp==2.3.0",
+]
+seed = 20261216
+tasks_per_template = 4                # the sample in bench/sample.json is reused as is
+failures = ["timeout_after_commit", "error_500_after_commit"]
+conditions = ["none", "prompt", "model_key", "proxy"]
+max_turns = 8
+max_tokens = 4096
+effort = "low"                        # ignored by this adapter, as in round 1
+
+[caps]
+max_usd = 1.00                        # inside the included Hugging Face credits (docs/COSTS.md)
+max_episodes = 512                    # two models, one adapter
+
+# `name` labels the episodes; `id` is sent to the router (model:provider pins the
+# provider whose price is below). Prices per million tokens from the router's model
+# list on 2026-12-17 (docs/SOURCES.md, docs/COSTS.md). The adapter appends /v1/ to
+# base_url. key_env names the secret the runner passes to the adapter as its key.
+[[model]]
+name = "qwen4-35b-a3b"
+id = "Qwen/Qwen4-35B-A3B:venice"
+base_url = "https://router.huggingface.co"
+key_env = "ONCECALL_HF_TOKEN"
+input_usd_per_mtok = 0.04
+output_usd_per_mtok = 0.30
+
+[[model]]
+name = "deepseek-v4.1-flash"
+id = "deepseek-ai/DeepSeek-V4.1-Flash-1214:modelrun"
+base_url = "https://router.huggingface.co"
+key_env = "ONCECALL_HF_TOKEN"
+input_usd_per_mtok = 0.035
+output_usd_per_mtok = 0.22
+
+[[adapter]]
+name = "openai-agents"
+packages = ["openai-agents==0.27.0"]
+driver = "adapters/openai_agents_loop.py"

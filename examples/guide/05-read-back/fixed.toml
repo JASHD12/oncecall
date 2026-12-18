@@ -1,0 +1,8 @@
+# Pattern 5 (fixed server): the read tool a careful client uses before a retry.
+[[tool]]
+name = "pay_supplier"
+arguments = { reference = "sup-{tag}", amount_cents = 100 }
+
+[tool.probe]
+tool = "find_payments"
+arguments = { reference = "sup-{tag}" }

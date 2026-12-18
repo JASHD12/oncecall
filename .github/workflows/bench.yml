@@ -1,0 +1,92 @@
+name: bench
+# Replication on IdempotencyBench (bench/PREREGISTRATION.md). Started by hand only.
+# A dry run uses the scripted stub model and costs nothing. A real run calls the
+# model provider with the repository secret ONCECALL_ANTHROPIC_API_KEY, and refuses
+# to start unless the owner has set the repository variable ONCECALL_BENCH_APPROVED
+# to "true" after approving docs/COSTS.md (owner item H6). The caps in
+# bench/bench.toml (spending and episodes) stop the run. To go on after a stop, give
+# the run id of the earlier run as resume_from: its results are downloaded first and
+# finished episodes are not run again. `config` picks the round: bench.toml is the
+# first round (Haiku 5.5, three adapters), bench-sonnet.toml the second (H13),
+# bench-open.toml the open-model round through Hugging Face (H18; its key is the
+# repository secret ONCECALL_HF_TOKEN, passed only to that round).
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        type: choice
+        options: [bench.toml, bench-sonnet.toml, bench-open.toml]
+        default: bench.toml
+      mode:
+        type: choice
+        options: [dry-run, real]
+        default: dry-run
+      limit:
+        description: "run at most this many new episodes"
+        default: "20"
+      resume_from:
+        description: "run id of an earlier bench run to continue (optional)"
+        default: ""
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bench
+  cancel-in-progress: false
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      MODE: ${{ inputs.mode }}
+      LIMIT: ${{ inputs.limit }}
+      CONFIG: bench/${{ inputs.config }}
+      ARTIFACT: ${{ inputs.config == 'bench.toml' && 'bench-runs' || (inputs.config == 'bench-open.toml' && 'bench-runs-open' || 'bench-runs-sonnet') }}
+    steps:
+      - name: Refuse a real run without the owner's approval
+        if: inputs.mode == 'real' && vars.ONCECALL_BENCH_APPROVED != 'true'
+        run: |
+          echo "A real run needs the owner's approval of docs/COSTS.md (HUMAN_TODO H6; H13 for the second round)."
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - if: inputs.resume_from != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: runs
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume_from }}
+      - name: Dry run (scripted stub model)
+        if: inputs.mode == 'dry-run'
+        run: uv run oncecall bench run --config "$CONFIG" --dry-run --out runs --limit "$LIMIT"
+      - name: Real run
+        if: inputs.mode == 'real'
+        env:
+          ANTHROPIC_API_KEY: ${{ inputs.config != 'bench-open.toml' && secrets.ONCECALL_ANTHROPIC_API_KEY || '' }}
+          ONCECALL_HF_TOKEN: ${{ inputs.config == 'bench-open.toml' && secrets.ONCECALL_HF_TOKEN || '' }}
+        run: uv run oncecall bench run --config "$CONFIG" --out runs --limit "$LIMIT"
+      - name: Retry harness errors once (the caps still apply)
+        if: always() && (inputs.mode == 'dry-run' || vars.ONCECALL_BENCH_APPROVED == 'true')
+        env:
+          ANTHROPIC_API_KEY: ${{ inputs.mode == 'real' && inputs.config != 'bench-open.toml' && secrets.ONCECALL_ANTHROPIC_API_KEY || '' }}
+          ONCECALL_HF_TOKEN: ${{ inputs.mode == 'real' && inputs.config == 'bench-open.toml' && secrets.ONCECALL_HF_TOKEN || '' }}
+          DRY: ${{ inputs.mode == 'dry-run' && '--dry-run' || '' }}
+        run: uv run oncecall bench run --config "$CONFIG" $DRY --retry-errors --out runs --limit "$LIMIT"
+      - name: Report
+        if: always() && (inputs.mode == 'dry-run' || vars.ONCECALL_BENCH_APPROVED == 'true')
+        run: uv run oncecall bench report --runs runs --doc runs/REPORT.md && cat runs/REPORT.md
+      - if: always() && (inputs.mode == 'dry-run' || vars.ONCECALL_BENCH_APPROVED == 'true')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: |
+            runs/results.jsonl
+            runs/REPORT.md
+            runs/episodes/*/transcript.json
+            runs/episodes/*/result.json
+            runs/episodes/*/decisions.jsonl

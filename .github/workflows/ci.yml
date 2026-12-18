@@ -1,0 +1,238 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust  # a throwaway container; no password exists
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s
+          --health-retries 20
+    env:
+      ONCECALL_TEST_POSTGRES_URL: postgresql://postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: make check
+      - run: make proxy-e2e
+      - run: make proxy-observe-e2e
+      - run: make bench-dry
+      - run: make upstream-adapters-dry
+      - run: uv run oncecall overhead --calls 300 --out overhead.md --json overhead.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: overhead
+          path: |
+            overhead.md
+            overhead.json
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npm run typecheck
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - name: The site with the API asleep, under a path as on GitHub Pages (T185)
+        run: E2E_OFFLINE=1 bash scripts/web_e2e.sh
+  guide-examples:  # every example server of the field guide gives its declared result (T175)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: make guide-examples
+  readme-trial:  # the README's first commands, as printed, in a clean container (T174)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: make readme-trial
+  compose-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: docker compose up -d --build --wait
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: E2E_NO_SERVERS=1 bash scripts/web_e2e.sh
+      - if: failure()
+        run: docker compose logs
+  space-image:  # the Hugging Face Space image (docker/space.Dockerfile): site and API in one process
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: docker build -f docker/space.Dockerfile -t oncecall-space .
+      - run: docker run -d --name space -p 7860:7860 --user 1000 oncecall-space
+      - run: for _ in $(seq 60); do curl -sf http://localhost:7860/api/health && break; sleep 1; done
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: E2E_NO_SERVERS=1 E2E_SITE_URL=http://localhost:7860 E2E_API_URL=http://localhost:7860 bash scripts/web_e2e.sh
+      # The same image with live mode on, its model being the scripted stub (no network, no cost).
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: |
+          docker rm -f space
+          uv run python scripts/live_stub.py "$RUNNER_TEMP/stub.port" &
+          for _ in $(seq 30); do [ -s "$RUNNER_TEMP/stub.port" ] && break; sleep 1; done
+          docker run -d --name space-live --network host --user 1000 \
+            -e ONCECALL_HF_TOKEN=dummy-not-a-secret \
+            -e ONCECALL_LIVE_BASE_URL="http://127.0.0.1:$(cat "$RUNNER_TEMP/stub.port")/v1" oncecall-space
+          for _ in $(seq 60); do curl -sf http://localhost:7860/api/health && break; sleep 1; done
+          E2E_LIVE=1 E2E_GREP="live" E2E_NO_SERVERS=1 E2E_SITE_URL=http://localhost:7860 \
+            E2E_API_URL=http://localhost:7860 bash scripts/web_e2e.sh
+      - if: failure()
+        run: docker logs space || docker logs space-live
+  action:  # the GitHub Action in action.yml, used as an outside repository would use it
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: A service with keys passes
+        uses: ./
+        with:
+          stdio: oncecall world --service payments --mode keys
+          preset: payments
+          report: keys.md
+          badge: keys-badge.svg
+      - name: The README's badge is the one this run produced (T176)
+        run: cmp keys-badge.svg docs/media/check-badge.svg
+      - name: A service without keys fails in strict mode (expected)
+        id: nokeys
+        continue-on-error: true
+        uses: ./
+        with:
+          stdio: oncecall world --service payments --mode lookup_only
+          preset: payments
+          strict: "true"
+          report: nokeys.html
+      - name: A deliberately wrong probe is inconclusive, never a pass (expected)
+        id: wrong
+        continue-on-error: true
+        uses: ./
+        with:
+          stdio: oncecall world --service payments --mode keys
+          config: docs/examples/check-wrong-probe.toml
+          report: wrong.md
+      - name: The failures were the expected ones
+        run: |
+          test "${{ steps.nokeys.outcome }}" = failure
+          test "${{ steps.nokeys.outputs.result }}" = fail
+          grep -q "repeats" nokeys.html
+          grep -q "| pay_invoice | retry, same key | safe |" keys.md
+          test "${{ steps.wrong.outcome }}" = failure
+          test "${{ steps.wrong.outputs.result }}" = inconclusive
+          grep -q "Result: \*\*inconclusive\*\*" wrong.md
+  package:  # the wheel installed outside the checkout, with the lowest and the newest allowed mcp
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mcp: ["2.1.0", ""]  # "" = the newest release the range allows
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: make clean-install
+        env:
+          MCP_VERSION: ${{ matrix.mcp }}
+      - run: uv build --out-dir dist
+        if: matrix.mcp == ''
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.mcp == ''
+        with:
+          name: dist
+          path: dist/
+  reproduce:  # T173: two light audit targets from the installed wheel equal docs/AUDIT.md
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: python -m pip install uv
+      - run: bash scripts/reproduce_wheel.sh filesystem sqlite
+  publication:  # reports what still blocks going public (H11); never fails the build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # the history scan needs every commit
+      - run: python3 scripts/publish_check.py --report
+  public-export:  # the public copy (docs/HANDOVER.md M11) must be clean and pass on its own
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - run: uv sync --locked
+      - run: uv run python scripts/public_export.py --out "$RUNNER_TEMP/public/oncecall"
+      - name: Lint and tests inside the public copy
+        working-directory: ${{ runner.temp }}/public/oncecall
+        run: |
+          uv sync --locked
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy
+          uv run pytest -q
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: public-export-report
+          path: ${{ runner.temp }}/public/oncecall-report.md

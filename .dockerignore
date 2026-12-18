@@ -1,0 +1,8 @@
+.git
+.venv
+web/node_modules
+web/out
+web/.next
+web/test-results
+**/__pycache__
+.bench-dry

@@ -1,0 +1,76 @@
+# Agent frameworks and protocol clients under the same faults (T032).
+# Each driver runs in a throwaway environment made by `uv run --isolated` with the
+# packages below, resolved as of `exclude_newer`, and talks to the simulated payments
+# service through the fault proxy. The model is scripted: it asks for one payment,
+# then ends the run whatever the tool returned. So every extra arrival of the call
+# at the server came from the framework or the protocol client, never the model.
+
+exclude_newer = "2026-12-16"
+faults = ["timeout_after_commit", "lost_response", "error_after_commit"]
+delay_seconds = 8   # how long timeout_after_commit holds the response
+
+[[framework]]
+name = "mcp-python-client"
+packages = ["mcp==2.3.0"]
+driver = "drivers/mcp_client.py"
+source = "https://py.sdk.modelcontextprotocol.io/client/"
+[framework.options]
+default = {}
+timeout-2s = { read_timeout_seconds = 2 }
+
+[[framework]]
+name = "openai-agents"
+packages = ["openai-agents==0.27.0"]
+driver = "drivers/openai_agents.py"
+source = "https://openai.github.io/openai-agents-python/mcp/"
+# Tracing is switched off in the driver; no request goes to OpenAI.
+[framework.options]
+default = {}
+retry-2 = { max_retry_attempts = 2, retry_backoff_seconds_base = 0.1 }
+
+[[framework]]
+name = "langgraph"
+packages = ["langgraph==1.3.3", "langchain-mcp-adapters==0.3.2", "langchain-core==1.9.5"]
+driver = "drivers/langgraph_driver.py"
+source = "https://docs.langchain.com/oss/python/langgraph/fault-tolerance"
+[framework.options]
+default = {}
+timeout-2s = { timeout = 2 }
+retry-policy = { retry_policy = true }
+retry-policy-timeout-2s = { retry_policy = true, timeout = 2 }
+session-timeout-2s = { session_timeout = 2 }
+retry-policy-session-timeout-2s = { retry_policy = true, session_timeout = 2 }
+
+[[framework]]
+name = "langchain-mcp"
+packages = ["langchain[mcp]==1.7.0", "langgraph==1.3.3"]
+driver = "drivers/langchain_mcp_driver.py"
+source = "https://docs.langchain.com/oss/python/langchain/mcp/tools"
+# The successor of langchain-mcp-adapters (archived 2026-09-17), on FastMCP.
+[framework.options]
+default = {}
+timeout-2s = { timeout = 2 }
+retry-policy = { retry_policy = true }
+retry-policy-timeout-2s = { retry_policy = true, timeout = 2 }
+
+[[framework]]
+name = "mcp-python-client-1.30"
+packages = ["mcp==1.30.0"]
+driver = "drivers/mcp_client_v1.py"
+source = "https://github.com/modelcontextprotocol/python-sdk/tree/v1.x"
+# The 1.x client that langchain-mcp-adapters 0.3.2 resolves to (T038).
+[framework.options]
+default = {}
+transport-timeout-2s = { transport_timeout = 2 }
+session-timeout-2s = { session_timeout = 2 }
+
+[[framework]]
+name = "claude-agent-sdk"
+packages = ["claude-agent-sdk==0.2.195"]
+driver = "drivers/claude_agent_sdk_driver.py"
+source = "https://code.claude.com/docs/en/agent-sdk"
+# The SDK runs its bundled Claude Code CLI against a scripted stand-in for the
+# Messages API on localhost; telemetry and other nonessential traffic are off.
+[framework.options]
+default = {}
+mcp-tool-timeout-2s = { mcp_tool_timeout_ms = 2000 }

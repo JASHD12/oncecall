@@ -1,0 +1,11 @@
+# Preset "payments" for `oncecall check --preset payments`: the simulated payments service
+# (`oncecall world --service payments`, or a practice server on the demo).
+
+[[tool]]
+name = "pay_invoice"
+arguments = { invoice_id = "inv-1", amount_cents = 100, currency = "EUR" }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "lookup"
+arguments = { tool = "pay_invoice", reference = "inv-1" }

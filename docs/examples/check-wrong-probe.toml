@@ -1,0 +1,12 @@
+# A deliberately wrong probe (T182): it looks up a reference the call never writes, so it
+# sees no effect and the run is `inconclusive` (exit 3), never `pass`. Used by the CI job
+# `action` to show what a wrong config looks like.
+
+[[tool]]
+name = "pay_invoice"
+arguments = { invoice_id = "inv-{tag}", amount_cents = 100, currency = "EUR" }
+key_argument = "idempotency_key"
+
+[tool.probe]
+tool = "lookup"
+arguments = { tool = "pay_invoice", reference = "nothing-{tag}" }

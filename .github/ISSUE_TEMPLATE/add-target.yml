@@ -1,0 +1,39 @@
+name: Add a server to the audit
+description: Propose an MCP server for the contributed table (audit/contrib/)
+labels: ["contributed target"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Contributed targets get their own, labelled table in docs/AUDIT.md; results are
+        computed only by this repository's audit workflow. A false hint found there goes
+        to the server's maintainers first and is shown 14 days after the report was
+        sent. The quickest way: a pull request with one file, as audit/contrib/README.md
+        explains.
+  - type: input
+    id: package
+    attributes:
+      label: Package and exact version
+      placeholder: "e.g. some-mcp-server==1.2.3 (PyPI) or @scope/server@1.2.3 (npm)"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source repository
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is worth testing
+      description: Which write tools it has, and who uses it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: local
+    attributes:
+      label: Runs locally
+      options:
+        - label: It runs on stdio against a temporary directory or a throwaway local database, with no account and no live service.
+          required: true

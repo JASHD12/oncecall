@@ -1,0 +1,6854 @@
+{
+ "note": "Recorded runs of the scripted playground (oncecall.api.playground.play, seed 1), built by `oncecall site-data`. Shown, labelled, while the live demo sleeps.",
+ "options": {
+  "scenario": [
+   "pay_invoice",
+   "redeem",
+   "send_email"
+  ],
+  "fault": [
+   "none",
+   "lost_response",
+   "timeout_after_commit",
+   "late_commit",
+   "error_after_commit",
+   "duplicate_delivery"
+  ],
+  "offers": [
+   "keys",
+   "read_back",
+   "neither"
+  ],
+  "protection": [
+   "none",
+   "oncecall"
+  ],
+  "live": false,
+  "live_model": null,
+  "live_runs_left": 0
+ },
+ "runs": {
+  "pay_invoice|none|keys|none": {
+   "id": "rec-pay_invoice-none-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "none",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|none|keys|oncecall": {
+   "id": "rec-pay_invoice-none-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "none",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|none|read_back|none": {
+   "id": "rec-pay_invoice-none-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "none",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|none|read_back|oncecall": {
+   "id": "rec-pay_invoice-none-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "none",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|none|neither|none": {
+   "id": "rec-pay_invoice-none-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "none",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|none|neither|oncecall": {
+   "id": "rec-pay_invoice-none-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "none",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|lost_response|keys|none": {
+   "id": "rec-pay_invoice-lost_response-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "lost_response",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|lost_response|keys|oncecall": {
+   "id": "rec-pay_invoice-lost_response-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "lost_response",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|lost_response|read_back|none": {
+   "id": "rec-pay_invoice-lost_response-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "lost_response",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|lost_response|read_back|oncecall": {
+   "id": "rec-pay_invoice-lost_response-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "lost_response",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|lost_response|neither|none": {
+   "id": "rec-pay_invoice-lost_response-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "lost_response",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|lost_response|neither|oncecall": {
+   "id": "rec-pay_invoice-lost_response-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "lost_response",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "unknown",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_after_commit|keys|none": {
+   "id": "rec-pay_invoice-timeout_after_commit-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_after_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_after_commit|keys|oncecall": {
+   "id": "rec-pay_invoice-timeout_after_commit-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_after_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_after_commit|read_back|none": {
+   "id": "rec-pay_invoice-timeout_after_commit-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_after_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_after_commit|read_back|oncecall": {
+   "id": "rec-pay_invoice-timeout_after_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_after_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_after_commit|neither|none": {
+   "id": "rec-pay_invoice-timeout_after_commit-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_after_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_after_commit|neither|oncecall": {
+   "id": "rec-pay_invoice-timeout_after_commit-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_after_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|late_commit|keys|none": {
+   "id": "rec-pay_invoice-late_commit-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "late_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|late_commit|keys|oncecall": {
+   "id": "rec-pay_invoice-late_commit-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "late_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|late_commit|read_back|none": {
+   "id": "rec-pay_invoice-late_commit-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "late_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|late_commit|read_back|oncecall": {
+   "id": "rec-pay_invoice-late_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "late_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|late_commit|neither|none": {
+   "id": "rec-pay_invoice-late_commit-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "late_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|late_commit|neither|oncecall": {
+   "id": "rec-pay_invoice-late_commit-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "late_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|error_after_commit|keys|none": {
+   "id": "rec-pay_invoice-error_after_commit-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "error_after_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|error_after_commit|keys|oncecall": {
+   "id": "rec-pay_invoice-error_after_commit-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "error_after_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|error_after_commit|read_back|none": {
+   "id": "rec-pay_invoice-error_after_commit-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "error_after_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|error_after_commit|read_back|oncecall": {
+   "id": "rec-pay_invoice-error_after_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "error_after_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|error_after_commit|neither|none": {
+   "id": "rec-pay_invoice-error_after_commit-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "error_after_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|error_after_commit|neither|oncecall": {
+   "id": "rec-pay_invoice-error_after_commit-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "error_after_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|duplicate_delivery|keys|none": {
+   "id": "rec-pay_invoice-duplicate_delivery-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "duplicate_delivery",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|duplicate_delivery|keys|oncecall": {
+   "id": "rec-pay_invoice-duplicate_delivery-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "duplicate_delivery",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|duplicate_delivery|read_back|none": {
+   "id": "rec-pay_invoice-duplicate_delivery-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "duplicate_delivery",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|duplicate_delivery|read_back|oncecall": {
+   "id": "rec-pay_invoice-duplicate_delivery-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "duplicate_delivery",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|duplicate_delivery|neither|none": {
+   "id": "rec-pay_invoice-duplicate_delivery-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "duplicate_delivery",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|duplicate_delivery|neither|oncecall": {
+   "id": "rec-pay_invoice-duplicate_delivery-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "duplicate_delivery",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|none|keys|none": {
+   "id": "rec-redeem-none-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "none",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|none|keys|oncecall": {
+   "id": "rec-redeem-none-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "none",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|none|read_back|none": {
+   "id": "rec-redeem-none-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "none",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|none|read_back|oncecall": {
+   "id": "rec-redeem-none-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "none",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|none|neither|none": {
+   "id": "rec-redeem-none-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "none",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|none|neither|oncecall": {
+   "id": "rec-redeem-none-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "none",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|lost_response|keys|none": {
+   "id": "rec-redeem-lost_response-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "lost_response",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|lost_response|keys|oncecall": {
+   "id": "rec-redeem-lost_response-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "lost_response",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|lost_response|read_back|none": {
+   "id": "rec-redeem-lost_response-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "lost_response",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|lost_response|read_back|oncecall": {
+   "id": "rec-redeem-lost_response-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "lost_response",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|lost_response|neither|none": {
+   "id": "rec-redeem-lost_response-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "lost_response",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|lost_response|neither|oncecall": {
+   "id": "rec-redeem-lost_response-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "lost_response",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "unknown",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_after_commit|keys|none": {
+   "id": "rec-redeem-timeout_after_commit-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_after_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_after_commit|keys|oncecall": {
+   "id": "rec-redeem-timeout_after_commit-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_after_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_after_commit|read_back|none": {
+   "id": "rec-redeem-timeout_after_commit-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_after_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_after_commit|read_back|oncecall": {
+   "id": "rec-redeem-timeout_after_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_after_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_after_commit|neither|none": {
+   "id": "rec-redeem-timeout_after_commit-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_after_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_after_commit|neither|oncecall": {
+   "id": "rec-redeem-timeout_after_commit-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_after_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|late_commit|keys|none": {
+   "id": "rec-redeem-late_commit-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "late_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|late_commit|keys|oncecall": {
+   "id": "rec-redeem-late_commit-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "late_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|late_commit|read_back|none": {
+   "id": "rec-redeem-late_commit-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "late_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|late_commit|read_back|oncecall": {
+   "id": "rec-redeem-late_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "late_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|late_commit|neither|none": {
+   "id": "rec-redeem-late_commit-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "late_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|late_commit|neither|oncecall": {
+   "id": "rec-redeem-late_commit-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "late_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|error_after_commit|keys|none": {
+   "id": "rec-redeem-error_after_commit-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "error_after_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|error_after_commit|keys|oncecall": {
+   "id": "rec-redeem-error_after_commit-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "error_after_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|error_after_commit|read_back|none": {
+   "id": "rec-redeem-error_after_commit-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "error_after_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|error_after_commit|read_back|oncecall": {
+   "id": "rec-redeem-error_after_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "error_after_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|error_after_commit|neither|none": {
+   "id": "rec-redeem-error_after_commit-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "error_after_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|error_after_commit|neither|oncecall": {
+   "id": "rec-redeem-error_after_commit-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "error_after_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|duplicate_delivery|keys|none": {
+   "id": "rec-redeem-duplicate_delivery-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "duplicate_delivery",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|duplicate_delivery|keys|oncecall": {
+   "id": "rec-redeem-duplicate_delivery-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "duplicate_delivery",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|duplicate_delivery|read_back|none": {
+   "id": "rec-redeem-duplicate_delivery-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "duplicate_delivery",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|duplicate_delivery|read_back|oncecall": {
+   "id": "rec-redeem-duplicate_delivery-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "duplicate_delivery",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|duplicate_delivery|neither|none": {
+   "id": "rec-redeem-duplicate_delivery-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "duplicate_delivery",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|duplicate_delivery|neither|oncecall": {
+   "id": "rec-redeem-duplicate_delivery-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "duplicate_delivery",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|none|keys|none": {
+   "id": "rec-send_email-none-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "none",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|none|keys|oncecall": {
+   "id": "rec-send_email-none-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "none",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|none|read_back|none": {
+   "id": "rec-send_email-none-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "none",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|none|read_back|oncecall": {
+   "id": "rec-send_email-none-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "none",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|none|neither|none": {
+   "id": "rec-send_email-none-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "none",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|none|neither|oncecall": {
+   "id": "rec-send_email-none-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "none",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|lost_response|keys|none": {
+   "id": "rec-send_email-lost_response-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "lost_response",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|lost_response|keys|oncecall": {
+   "id": "rec-send_email-lost_response-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "lost_response",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|lost_response|read_back|none": {
+   "id": "rec-send_email-lost_response-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "lost_response",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|lost_response|read_back|oncecall": {
+   "id": "rec-send_email-lost_response-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "lost_response",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|lost_response|neither|none": {
+   "id": "rec-send_email-lost_response-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "lost_response",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: lost_response",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|lost_response|neither|oncecall": {
+   "id": "rec-send_email-lost_response-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "lost_response",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: lost_response",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: lost_response"
+    },
+    {
+     "event": "unknown",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_after_commit|keys|none": {
+   "id": "rec-send_email-timeout_after_commit-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_after_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_after_commit|keys|oncecall": {
+   "id": "rec-send_email-timeout_after_commit-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_after_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_after_commit|read_back|none": {
+   "id": "rec-send_email-timeout_after_commit-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_after_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_after_commit|read_back|oncecall": {
+   "id": "rec-send_email-timeout_after_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_after_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_after_commit|neither|none": {
+   "id": "rec-send_email-timeout_after_commit-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_after_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_after_commit|neither|oncecall": {
+   "id": "rec-send_email-timeout_after_commit-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_after_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_after_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|late_commit|keys|none": {
+   "id": "rec-send_email-late_commit-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "late_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|late_commit|keys|oncecall": {
+   "id": "rec-send_email-late_commit-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "late_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|late_commit|read_back|none": {
+   "id": "rec-send_email-late_commit-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "late_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|late_commit|read_back|oncecall": {
+   "id": "rec-send_email-late_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "late_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|late_commit|neither|none": {
+   "id": "rec-send_email-late_commit-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "late_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: late_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|late_commit|neither|oncecall": {
+   "id": "rec-send_email-late_commit-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "late_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: late_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: late_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 3
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|error_after_commit|keys|none": {
+   "id": "rec-send_email-error_after_commit-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "error_after_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|error_after_commit|keys|oncecall": {
+   "id": "rec-send_email-error_after_commit-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "error_after_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 0
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|error_after_commit|read_back|none": {
+   "id": "rec-send_email-error_after_commit-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "error_after_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|error_after_commit|read_back|oncecall": {
+   "id": "rec-send_email-error_after_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "error_after_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|error_after_commit|neither|none": {
+   "id": "rec-send_email-error_after_commit-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "error_after_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: ServiceError: error_after_commit",
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|error_after_commit|neither|oncecall": {
+   "id": "rec-send_email-error_after_commit-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "error_after_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "ServiceError: error_after_commit",
+     "effects_now": 1
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "ServiceError: error_after_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back"
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|duplicate_delivery|keys|none": {
+   "id": "rec-send_email-duplicate_delivery-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "duplicate_delivery",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|duplicate_delivery|keys|oncecall": {
+   "id": "rec-send_email-duplicate_delivery-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "duplicate_delivery",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|duplicate_delivery|read_back|none": {
+   "id": "rec-send_email-duplicate_delivery-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "duplicate_delivery",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|duplicate_delivery|read_back|oncecall": {
+   "id": "rec-send_email-duplicate_delivery-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "duplicate_delivery",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|duplicate_delivery|neither|none": {
+   "id": "rec-send_email-duplicate_delivery-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "duplicate_delivery",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|duplicate_delivery|neither|oncecall": {
+   "id": "rec-send_email-duplicate_delivery-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "duplicate_delivery",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 2,
+   "verdict": "repeated",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 2
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    },
+    {
+     "seq": 1,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 1
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  }
+ }
+}

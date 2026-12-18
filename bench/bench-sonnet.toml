@@ -1,0 +1,33 @@
+# Second round of the replication (bench/PREREGISTRATION.md, addendum "Second round",
+# owner item H13): a stronger model on the plain adapter, on the same 32 tasks, the
+# same failures, conditions and settings as bench/bench.toml. Only the model, the
+# adapter list and the caps differ. Nothing here changes once the run has started.
+
+exclude_newer = "2026-12-16"
+benchmark_commit = "8d1c19c614f395e76749bdbb5cbb72f3f5175f28"
+benchmark_packages = [
+  "idempotencybench[mcp] @ git+https://github.com/gssanjana4/idempotencybench@8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+  "mcp==2.3.0",
+]
+seed = 20261216
+tasks_per_template = 4                # the sample in bench/sample.json is reused as is
+failures = ["timeout_after_commit", "error_500_after_commit"]
+conditions = ["none", "prompt", "model_key", "proxy"]
+max_turns = 8
+max_tokens = 4096
+effort = "low"
+
+[caps]
+max_usd = 10.0                        # the run stops before an episode would pass this
+max_episodes = 256                    # one model, one adapter
+
+# Prices per million tokens, from the provider's pricing page (docs/SOURCES.md).
+[[model]]
+name = "claude-sonnet-5-5"
+input_usd_per_mtok = 2.00
+output_usd_per_mtok = 10.00
+
+[[adapter]]
+name = "plain"
+packages = ["anthropic==2.21.0", "mcp==2.3.0"]
+driver = "adapters/plain_loop.py"

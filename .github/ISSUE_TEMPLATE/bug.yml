@@ -1,0 +1,31 @@
+name: Something does not work
+description: oncecall did something you did not expect
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks. Please do not include tokens, passwords or private addresses; `check`
+        reports already mask them. For a security problem use the Security tab instead
+        (SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "oncecall --help shows the commands; pip show oncecall shows the version"
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The command, and the config file if there is one.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true

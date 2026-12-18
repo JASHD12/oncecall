@@ -1,0 +1,101 @@
+# "What each tool checks" (T189): one row per tool, rendered into README.md (between the
+# neighbours markers) and onto the site's method page by `uv run oncecall site-data`.
+# Every cell comes from a file or a run noted in docs/SOURCES.md: `source` is a phrase that
+# starts the SOURCES line for that tool, and tests/test_readme.py checks that the line
+# also holds the row's link, the date it was read and the release date given here.
+# The two libraries under H12 have no row (launch plan, rule 7).
+
+columns = [
+  "Tool",
+  "What it tests",
+  "Counts effects in the backend's own state",
+  "Faults",
+  "Runs in CI",
+  "Ever says \"safe\"",
+  "Licence",
+  "Last release",
+]
+
+[[tool]]
+name = "oncecall"
+link = ""
+source = "oncecall (this repository)"
+read = "2026-12-17"
+tests = "MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks"
+state = "Yes, through the server's own read tools, or a probe that reads the backend"
+faults = "Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery"
+ci = "Yes: a GitHub Action and exit codes 0 to 3"
+safe = "Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says \"safe\"; tables call a retry that stayed at one effect \"safe\""
+licence = "MIT"
+release = "None yet (version 0.0.1, not published)"
+release_date = ""
+
+[[tool]]
+name = "SafeSink"
+link = "https://github.com/virajsabhaya23/safesink"
+source = "SafeSink, T189 row"
+read = "2026-12-17"
+tests = "MCP servers: whether observed effects match the declared annotations"
+state = "Through observers it owns: a filesystem sandbox, a read-only SQLite query, an allowlisted HTTP JSON GET"
+faults = "A repeated identical call; a dropped first result followed by a second call (ambiguous-result mode)"
+ci = "Yes: exit codes 0, 2, 3, a GitHub Actions summary"
+safe = "No: `pass`, `fail` or `inconclusive`"
+licence = "Apache-2.0"
+release = "0.4.3 (PyPI)"
+release_date = "2026-11-21"
+
+[[tool]]
+name = "IdempotencyBench"
+link = "https://github.com/gssanjana4/idempotencybench"
+source = "IdempotencyBench, T189 row"
+read = "2026-12-17"
+tests = "Agents and models, in a simulated tool world (also served over MCP)"
+state = "Yes, in its own simulated world: a ground-truth effect ledger the agent cannot see"
+faults = "Time-out after or before the commit, HTTP 500 after the commit; five retry modes"
+ci = "No workflow; a benchmark run by hand"
+safe = "No"
+licence = "Code MIT; tasks and transcripts CC BY 4.0"
+release = "Tag v1.0.1 (not on PyPI)"
+release_date = "2026-10-30"
+
+[[tool]]
+name = "mcp-retry-repro"
+link = "https://github.com/brianhliou/mcp-retry-repro"
+source = "mcp-retry-repro, T189 row"
+read = "2026-12-17"
+tests = "Four fixed reproductions: MCP SDK clients, a retrying harness, a LangGraph graph"
+state = "A ledger file its own demo tools write to"
+faults = "Client time-out then cancel; server killed and restarted; Streamable HTTP time-out; an error raised after the tool returned"
+ci = "No"
+safe = "No"
+licence = "MIT"
+release = "None (one commit)"
+release_date = "2026-09-01"
+
+[[tool]]
+name = "MCP Inspector"
+link = "https://github.com/modelcontextprotocol/inspector"
+source = "MCP Inspector, T189 row"
+read = "2026-12-17"
+tests = "MCP servers, by hand or from a script (web, CLI, terminal clients)"
+state = "No"
+faults = "None found"
+ci = "Its CLI is meant for \"automation, CI\" smoke tests; \"not a conformance suite\""
+safe = "No"
+licence = "Moving from MIT to Apache-2.0"
+release = "2.19.0 (npm)"
+release_date = "2026-12-11"
+
+[[tool]]
+name = "MCP conformance suite"
+link = "https://github.com/modelcontextprotocol/conformance"
+source = "MCP conformance suite, T189 row"
+read = "2026-12-17"
+tests = "MCP servers and clients, against the specification"
+state = "No"
+faults = "Protocol scenarios; no lost-response scenario found"
+ci = "Yes: a GitHub Action"
+safe = "No"
+licence = "Moving from MIT to Apache-2.0 (npm says MIT)"
+release = "0.1.16 (npm latest; 0.2.0-alpha.12 on 2026-10-01)"
+release_date = "2026-03-30"

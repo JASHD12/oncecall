@@ -1,0 +1,217 @@
+# Progress
+
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18), built on PR JASHD12/oncecall#1. Owner items open: H7 to H9, H11 to H30. **In progress:** none ready. Open tasks wait for the owner (H7, H9, H11 to H18, the name decision for T193) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+
+## Done log
+
+- 2026-12-18 H15 and H16 done by the owner's delegation in chat: author `JASHD12` in
+  `CITATION.cff` and `pyproject.toml`, the README section "How this was built" from the
+  offered draft; export READY with no owner part open.
+- 2026-12-17 At the owner's request the agent merged
+  pull requests 1, 2 and 3 into `main` in that order (910b4bd, 5270097, 019d635). H14
+  done: private repository renamed `oncecall-dev`, public `JASHD12/oncecall` created
+  (empty). This clone's `origin` was repointed; `check_remote.py` prints OK. The first
+  public push (T102) waits for H15 (name, "How this was built") and H16 (export report).
+- 2026-12-17 T190 (third pull request): round `frameworks2`, declared beforehand in
+  `audit/frameworks/ROUND2.md`: 136 cases, no version changed calls or payments, the
+  control equal to round 1; `oncecall compare` not built. The added after-return error
+  repeated the payment under every LangGraph retry policy.
+- 2026-12-17 Drafts in `launch/` and `outreach/` made fact sheets (third issue's rule):
+  the owner writes every post and note; each ends with a line "How it was built" to keep
+  or reword; no request for stars or votes. Numbers re-checked (`draft_numbers: OK`).
+- 2026-12-17 T189: table "What each tool checks" (README, site method page, from
+  `docs/neighbours.toml`, sources checked by `tests/test_readme.py`); mcp-retry-repro
+  (LangGraph case run here: 3 charges for 1 call), mcp-retry-safe, McpOnce, EffectFence,
+  the client-key experiment and τ-bench placed in `docs/RELATED_WORK.md`; the arXiv paper
+  could not be read (host not reachable). The after-call node error is new to
+  `frameworks1`, so T190 adds it.
+- 2026-12-17 T194 (third pull request, JASHD12/oncecall#3): eight outside actions pinned
+  to release commit ids, a test in both trees. The owner chose no Dependabot: the file
+  was removed and `scripts/action_pins.py` refreshes the pins at each release.
+- 2026-12-17 Third issue of the launch plan (revision 4 and addendum) confirmed by the
+  owner and recorded: T189 to T194, T171, T186 and T181 changed, H9, H14, H23, H25, H30.
+- 2026-12-17 Revision 4 of the launch plan received from the planning session, kept
+  unrecorded in `docs/LAUNCH_PLAN_REV4_RECEIVED.md` until the owner confirms it (H31).
+- 2026-12-17 T188: weekly traffic record (private workflow, branch `traffic`); waits for
+  the H28 token.
+- 2026-12-17 T179: launch kit (private) with checked numbers, SafeSink placed in
+  related work, a 63-second tour video made by a Playwright journey, H9 in order.
+- 2026-12-17 T178: upstream pack (private): ten server notes from the code at the
+  audited versions, a specification comment, a conformance issue; numbers checked by
+  `scripts/draft_numbers.py`.
+- 2026-12-17 T177: contributed audit targets (second table, false hints held 14 days),
+  issue forms, "add your server in one file", good-first-issue drafts kept private.
+- 2026-12-17 T176: check badge from `--json`; the README's badge is the one CI's Action
+  run produces.
+- 2026-12-17 T175: field guide skeleton, 14 example servers checked as declared, page
+  `/guide`; wording waits for H22.
+- 2026-12-17 T174: README first screen. Scripted run, not a trial by a person (H29):
+  the README's first commands as printed, in a fresh `python:3.12-slim` container (uv
+  installed with pip first, the install source replaced by the wheel of this commit,
+  through this environment's proxy), reached the result table in 6 s
+  (`make readme-trial`).
+- 2026-12-17 T187 (second issue): every push target must be confirmed private by GitHub;
+  the guard's issue gives the owner's response steps.
+- 2026-12-17 T171 (prepared, still blocked on H7): release workflow, version check,
+  small sdist, `docs/RELEASES.md`; not run.
+- 2026-12-17 T185: the tour and playground play recorded runs while the API sleeps;
+  Pages workflow ready (waits for H27); offline and online journeys pass.
+- 2026-12-17 T173: `oncecall reproduce`; filesystem and sqlite from the wheel equal
+  the published rows.
+- 2026-12-17 T172: `oncecall init`; drafts run unchanged on the practice servers; on
+  the audit targets the probes are weak (2 of 22 tool probes named right, `docs/INIT.md`).
+- 2026-12-17 T184: `oncecall demo`, offline, two payments then one; 6 s by `uvx` from
+  the wheel with an empty cache. Closes T170's check.
+- 2026-12-17 T170: the wheel installs anywhere (`mcp>=2.1.0,<3`); package data for
+  `reproduce`; checkout-only commands say so.
+- 2026-12-17 T183: reports hide credentials; JSON has `schema_version` and a schema.
+- 2026-12-17 T182: `check` has four outcomes (pass 0, fail 1, error 2, inconclusive 3);
+  a run that observed nothing no longer passes.
+- 2026-12-17 T187: `scripts/check_remote.py` before every push; public job
+  `private-tree-guard`; H14 steps in order.
+- 2026-12-17 Launch plan approved by the owner and recorded (`docs/DECISIONS.md`); M18
+  (T170 to T187) and owner items H7, H9, H14, H21 to H28 added.
+- 2026-12-17 T153/T152: rephrase evaluation; every round-1 retry repeated its arguments
+  exactly, no method met the rule, nothing shipped (`docs/REPHRASE.md`).
+- 2026-12-17 T150/T151: 895 labelled call pairs; plan committed before any method ran.
+- 2026-12-17 T143: open-model round prepared (`bench/bench-open.toml`, per-model
+  provider and key, addendum, dry run of 8 episodes); nothing paid has run.
+- 2026-12-17 T140-T142: open models and costs from the router's list; live runner with
+  ceiling, request limit, worst-case time-outs and the daily cap; switch and tour step
+  hidden while off; journey with the stub model in CI.
+- 2026-12-17 T132/T133: `/explore` from a precomputed cube that matches the report
+  table; `make dataset-check` (Hub run waits for H17).
+- 2026-12-17 T130: `oncecall dataset build`, five configurations and a data card.
+- 2026-12-17 T122: practice MCP servers on the demo; `oncecall check` against one
+  gives the local world's result in all four modes.
+- 2026-12-16 T120/T121: check presets, JSON and report; the GitHub Action with a CI job.
+- 2026-12-16 T110-T115: one container for a Hugging Face Space (journeys pass in CI),
+  guided demo, reviewer page, stats, restart exercise. Deploy waits for H17.
+- 2026-12-16 T100/T103: public export with its report and CI job; READY except the
+  owner's parts. First push waits for H14 to H16.
+- 2026-12-16 Handover written and approved by the owner: `docs/HANDOVER.md`, tasks M11
+  to M17 (T100 to T162), owner items H14 to H20. No feature code yet.
+- 2026-12-16 H13 step 1: the owner approved the second round as written; the run waits
+  for the variable `ONCECALL_BENCH_APPROVED` and the pilot (H13 steps 2 to 5).
+- 2026-12-16 T094: second round prepared (Sonnet 5.5, plain adapter, 256 episodes,
+  estimate 3.5 to 5.5 USD); waits for H13. Nothing paid was run.
+- 2026-12-16 T093: standalone adapters in `bench/upstream/adapters/`; dry run 6 of 6 in
+  fresh environments; episode loops tested identical to the run's.
+- 2026-12-16 T092: exploratory memo rescoring; benchmark rule reproduced (8 of 96
+  payments achieved); with "memo contains" 96 of 96. Pre-registered results unchanged.
+- 2026-12-16 T091: `make publish-check` and CI job `publication`; SECURITY.md,
+  CONTRIBUTING.md, CITATION.cff. No secrets, e-mails or local paths found (files, traces,
+  history); blocked only by the two unreported libraries and two owner parts.
+- 2026-12-16 H12 prep: both library reproductions rerun (still reproduce); adapter offer
+  updated with the real-run result; owner is sending the drafts.
+- 2026-12-16 H6 closed: the owner removed `ONCECALL_BENCH_APPROVED`; no real bench run
+  can start until it is set again.
+- 2026-12-16 T063: real replication, 768 episodes, one repeated effect; Haiku 5.5 read
+  back before retrying. Cost 0.52 USD, 30% under the estimate (outside the 20% band).
+- 2026-12-16 T063 pilot: bench run 49833227121, 20 real episodes, all scored, 0.0163 USD
+  (0.0008 per episode against 0.0010 typical and 0.0051 long in `docs/COSTS.md`): the
+  check in the pre-registration passes. An earlier attempt failed locally (API key
+  header) at no cost; recorded in `bench/PREREGISTRATION.md`.
+- 2026-12-16 T061/T062: full dry run, 768 episodes, three adapters, all scored (one
+  transient start-up error passed on retry); `docs/REPLICATION-DRYRUN.md`.
+- 2026-12-16 T064: adapter offer drafted for IdempotencyBench (owner sends);
+  `bench run --adapter` and `--retry-errors`.
+- 2026-12-16 T083: write-up draft, launch pack and demo script in the private
+  repository's `launch/`.
+- 2026-12-16 T084: explain-back questions, 30 interview questions and the pitch in the
+  private repository's `prep/`.
+- 2026-12-16 T082: study pack in `docs/study/` (exercises, design walkthrough,
+  alternatives, library comparison, one page per milestone).
+- 2026-12-16 T081: README opens with one sentence and three generated result lines;
+  a test checks every number in it.
+- 2026-12-16 T080: wheel builds; a clean install outside the repository runs
+  `oncecall check` on the world (local and CI job `package`).
+- 2026-12-16 T072: Docker Compose; the five B3 journeys pass locally and in CI
+  (compose stack). The API now withholds library names too.
+- 2026-12-16 T073: `docs/OPERATIONS.md`, `oncecall ops` (probe, backup, restore), uptime
+  workflow waiting for a deployment.
+- 2026-12-16 T071: static Next.js site (results, playground, trace, method) rendering
+  only `web/data/site.json`, which `oncecall site-data` builds from stored results.
+
+## Open risks
+
+- Related work was read at abstract and README level; full papers, mycelium's failure
+  model and the IdempotencyBench source are read before the audit.
+
+## Surprising
+
+- With a retry option switched on (OpenAI Agents SDK `max_retry_attempts`, LangGraph
+  `RetryPolicy`), the framework re-sends the payment and the model is told it
+  succeeded; nothing tells it the first attempt also went through.
+- LangGraph through langchain-mcp-adapters waits forever after a dropped stream, even
+  with 2-second timeouts (T038).
+
+- Round 2 (ten servers, MongoDB in CI): no declared hint was contradicted. The only
+  write tool that claims idempotency, basic-memory's `bm_delete`, held.
+- postgres-mcp, the second-most downloaded Python server in the pool, cannot be
+  installed today (a pinned dependency version no longer on PyPI).
+- chroma-mcp prints plain text on stdout (T036).
+
+- Round 1 found no false hint in the official reference servers: the tools that
+  repeat (`append_file`, `edit_file`) declare that they are not idempotent.
+- 2026-12-15 the SDK client in `auto` mode seemed to fail over stdio; on 2026-12-16 it
+  did not reproduce (T033). Targets keep `mode = "legacy"`, as the stored rounds used it.
+- `@modelcontextprotocol/server-memory` 2.2.3 declares Node >= 24; it ran on Node 22
+  with a warning. CI uses Node 24.
+
+- The LIMBO abstract reports that lost acknowledgements are rarely duplicated by
+  frontier models; in-flight and redelivered writes are the hard case. The checker
+  should cover `late_commit` and `duplicate_delivery`, not only `lost_response`.
+
+## Session summary (2026-12-16)
+
+- Done this session: M3 round 3, M6 prepared with a full dry run, M7 (API, site,
+  Compose, browser journeys, operations), M8 preparation (clean install, README with
+  checked numbers, study pack), private drafts (write-up, launch pack, demo script,
+  explain-back, adapter offer).
+- Open, owner only: H7 (hosting and package index), H8 (rewrite of keys and claim), H9 (launch),
+  H11 (public, after H12 + 14 days), H12 (send the maintainer drafts).
+- Fixed on the way: a timing flake in the harness's concurrent case (handshake start).
+
+## Session summary (2026-12-17)
+
+- Done on the branch `claude/handover-m11-m17` (one pull request, not merged): M11
+  export, M12 Space image and demo pages, M13 presets, report, Action and practice
+  servers, M14 dataset and explorer, M15 live runner and open-model round prepared,
+  M16 rephrase evaluation (negative), M17 README and study pages.
+- Waiting for the owner: H14 to H16 (public repository and first push: T101, T102),
+  H17 (Space and dataset: T112, T116, T131, T133, T161b), H18 (live mode and the
+  open-model round: T144), H13 steps 2 to 5 (second round), H12 (reports), H7.
+- The export rules gained a listed exception: the date term of one hidden project
+  appears as calendar dates in `audit/results/rephrase-pairs.jsonl`; the report lists
+  it for the owner's reading (H16).
+- Nothing paid ran; no token was seen.
+
+## Session report (2026-12-17, third issue of the launch plan)
+
+- Live addresses: none. Nothing is deployed, published or posted; the repository is
+  private (`scripts/check_remote.py` OK before every push).
+- Pull requests (drafts, none merged): JASHD12/oncecall#1 (M11 to M17), JASHD12/oncecall#2
+  (M18 documents and drafts; this branch), JASHD12/oncecall#3 (M18 code and workflows:
+  T194, T190; branch `claude/m18-code-pins`, based on this branch).
+- Commits this session: on this branch 72faa79 (third issue recorded), c3c1d3e (T189),
+  6632e3b (drafts as fact sheets), and this report; on the third branch eb7e0bd (T194),
+  e59a9dd (round 2 declared before any run), fa12753 (round 2 runner), 9b25cd1 (round 2
+  published), aff43c9 (no Dependabot; pin refresh script).
+- Checks: `make check` 605 passed, 2 skipped here and 612 passed, 2 skipped on the third
+  branch; `draft_numbers: OK`; `make public-export` READY (owner parts open: 3) on both;
+  the exported copy's tests for the table, the pins and round 2 pass; the site's journey
+  3 with the new table passes in Chromium; CI green on every push checked
+  (72faa79, c3c1d3e, 6632e3b, eb7e0bd, e59a9dd).
+- Result files: `audit/results/frameworks2.json` (third branch); `docs/neighbours.toml`
+  (table source); `docs/FRAMEWORKS.md` round 2 section.
+- Known limits: τ-bench's paper and the posting rules of the launch venues could not be
+  read (hosts not reachable); 83 hidden comments of specification issue 3394 not
+  loaded; McpOnce and mcp-retry-safe found by search, not confirmed to be the projects
+  the plan named; round 2 has one run per case and no older set for three frameworks.
+- Running costs: none. No paid model call, no hosted service; the scripted model ran
+  locally.
+- Owner approvals still open: H7, H8, H9, H11 to H30 (see `docs/HUMAN_TODO.md`); the
+  public name (T193); the proposal on GitHub's workflow lockfile
+  (`docs/DECISIONS.md`, Proposals).
+

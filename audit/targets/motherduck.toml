@@ -1,0 +1,29 @@
+[server]
+package = "mcp-server-motherduck"
+version = "1.1.1"
+ecosystem = "pypi"
+source = "https://github.com/motherduckdb/mcp-server-motherduck"
+selection = "PyPI, 35K downloads in the month to 2026-12-16 (audit/SELECTION.md); a local DuckDB file in read-write mode"
+command = ["uvx", "--exclude-newer", "2026-11-12", "mcp-server-motherduck==1.1.1", "--db-path", "{backend}/db.duckdb", "--read-write"]
+env = { DO_NOT_TRACK = "1" }
+home = "{home}"
+mode = "legacy"
+# The server holds the write lock on the file, so probes read through its own
+# execute_query tool with a SELECT.
+
+[[tool]]
+name = "execute_query"
+label = "execute_query (INSERT)"
+arguments = { sql = "INSERT INTO t VALUES ('w-{tag}')" }
+setup_calls = [{ tool = "execute_query", arguments = { sql = "CREATE TABLE IF NOT EXISTS t (ref VARCHAR)" } }]
+[tool.probe]
+tool = "execute_query"
+arguments = { sql = "SELECT count(*) AS n FROM t WHERE ref = 'w-{tag}'" }
+
+[[tool]]
+name = "execute_query"
+label = "execute_query (CREATE TABLE)"
+arguments = { sql = "CREATE TABLE c_{tag} (x INTEGER)" }
+[tool.probe]
+tool = "execute_query"
+arguments = { sql = "SELECT count(*) AS n FROM information_schema.tables WHERE table_name = 'c_{tag}'" }

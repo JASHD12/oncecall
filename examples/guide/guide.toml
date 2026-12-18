@@ -1,0 +1,49 @@
+# The field guide's example servers (docs/guide/, T175) and the result `oncecall check`
+# must give for each. Run all: `make guide-examples` (CI job `guide-examples`).
+# config: the TOML next to the server (default oncecall.toml); strict: also fail a
+# repeated retry without a key.
+
+[[example]]
+pattern = "01-key-with-result"
+title = "Idempotency key stored with its result"
+failing = "fail"   # a same-key retry pays again
+fixed = "pass"
+
+[[example]]
+pattern = "02-natural-key"
+title = "Natural key or upsert"
+strict = true
+failing = "fail"
+fixed = "pass"
+
+[[example]]
+pattern = "03-conditional-write"
+title = "Conditional write"
+strict = true
+failing = "fail"
+fixed = "pass"
+
+[[example]]
+pattern = "04-claim-and-commit"
+title = "Claim and commit with a lease"
+failing = "fail"   # the lock is gone when the retry comes
+fixed = "pass"
+
+[[example]]
+pattern = "05-read-back"
+title = "Read back before a retry"
+failing = "inconclusive"   # nothing to read back with: neither a client nor the check can tell
+fixed = "pass"             # the retry still repeats; a client can now read back first
+
+[[example]]
+pattern = "06-honest-hints"
+title = "Honest idempotentHint and readOnlyHint"
+failing = "fail"   # a false idempotentHint
+fixed = "pass"     # the repeat is reported, the hints are true
+
+[[example]]
+pattern = "07-what-to-retry"
+title = "What a client should retry at all"
+strict = true
+failing = "fail"
+fixed = "pass"

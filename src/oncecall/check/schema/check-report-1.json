@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JASHD12/oncecall/blob/main/src/oncecall/check/schema/check-report-1.json",
+  "title": "oncecall check report, schema version 1",
+  "description": "What `oncecall check --json` prints and `--report x.json` writes. Credentials are removed before it is written (oncecall.check.redact).",
+  "type": "object",
+  "required": ["schema_version", "result", "tools", "rounds", "repeats", "no_evidence", "target", "command", "oncecall", "date", "reports"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1"},
+    "result": {
+      "enum": ["pass", "fail", "error", "inconclusive"],
+      "description": "pass (exit 0), fail (1), error (2), inconclusive (3)"
+    },
+    "error": {"type": "string", "description": "why the run could not execute (result error only)"},
+    "tools": {"type": "integer", "minimum": 0},
+    "rounds": {"type": "integer", "minimum": 0},
+    "repeats": {"type": "integer", "minimum": 0, "description": "rounds in which the retry repeated the effect"},
+    "no_evidence": {"type": "array", "items": {"type": "string"}, "description": "required rounds that gave no evidence"},
+    "target": {"type": "string", "description": "address without user, password or query; or the stdio program name"},
+    "command": {"type": "string", "description": "the command that reproduces the run, rebuilt from its options"},
+    "oncecall": {"type": "string", "description": "oncecall version"},
+    "date": {"type": "string", "format": "date"},
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "case", "keyless_retry", "same_key_retry", "hints", "hint_false", "optional", "notes", "arguments"],
+        "additionalProperties": false,
+        "properties": {
+          "tool": {"type": "string"},
+          "case": {"type": "string"},
+          "keyless_retry": {"$ref": "#/$defs/verdict"},
+          "same_key_retry": {"$ref": "#/$defs/verdict"},
+          "fault_rounds": {"type": "object", "additionalProperties": {"$ref": "#/$defs/verdict"}},
+          "hints": {
+            "type": "object",
+            "properties": {
+              "readOnlyHint": {"type": ["boolean", "null"]},
+              "idempotentHint": {"type": ["boolean", "null"]},
+              "destructiveHint": {"type": ["boolean", "null"]}
+            },
+            "additionalProperties": false
+          },
+          "hint_false": {"type": "boolean"},
+          "optional": {"type": "boolean"},
+          "notes": {"type": "array", "items": {"type": "string"}},
+          "arguments": {"type": "object", "description": "arguments used, secret-looking values replaced by ***"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "verdict": {"enum": ["safe", "repeats", "no_effect", "no_probe", "not_applicable", "error"]}
+  }
+}
