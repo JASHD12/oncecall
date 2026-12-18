@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { API_URL, data } from "@/lib/data";
 import { type Choice, type Options, fetchWithin, play, recordedOptions, useApi } from "@/lib/api";
 import { Trace, type TraceData } from "@/components/Trace";
+import { TraceComparison } from "@/components/TraceComparison";
 import { Practice } from "@/components/Practice";
 import { Waking } from "@/components/Waking";
 import { Card, Container, PageHeader } from "@/components/ui";
@@ -17,8 +18,9 @@ const QUESTION: Record<(typeof FIELDS)[number], string> = {
   protection: "Protection",
 };
 const labels = data.labels as Record<string, string>;
-/** A choice in plain words; protection values ("none", "oncecall") are words already. */
-const L = (field: string, v: string) => (field === "protection" ? v : (labels[v] ?? v));
+const L = (field: string, v: string) => field === "protection"
+  ? v === "oncecall" ? "With OnceCall" : "Without OnceCall"
+  : labels[v] ?? v;
 /** The first run should show the problem, so the fault starts at a lost response. */
 const START: Record<string, string> = { fault: "lost_response" };
 
@@ -28,7 +30,9 @@ export default function Playground() {
   const [trace, setTrace] = useState<TraceData | null>(null);
   const [error, setError] = useState<string>("");
   const [live, setLive] = useState(false);
+  const [busy, setBusy] = useState(false);
   const api = useApi();
+  const useModel = live && api === "live" && !!opts?.live;
 
   // The choices are known without the API (recorded); a live API adds the live model.
   useEffect(() => {
@@ -47,14 +51,24 @@ export default function Playground() {
       .catch(() => undefined);
   }, [api]);
 
-  async function run() {
+  function clearResult() {
+    setTrace(null);
     setError("");
-    const r = await play({ ...(choice as Choice), live: live && api === "live" }, api);
-    if ("error" in r) {
-      setError(r.error);
-      return;
+  }
+
+  async function run() {
+    if (busy) return;
+    clearResult();
+    setBusy(true);
+    try {
+      const r = await play({ ...(choice as Choice), live: useModel }, api);
+      if ("error" in r) setError(r.error);
+      else setTrace(r);
+    } catch {
+      setError("Could not load this run. Try again in a moment.");
+    } finally {
+      setBusy(false);
     }
-    setTrace(r);
   }
 
   return (
@@ -62,7 +76,7 @@ export default function Playground() {
       <PageHeader
         eyebrow="Playground"
         title="Break a tool call yourself"
-        lead="Pick a failure and a protection. A scripted agent (no language model) calls the tool and retries once; the count comes from the simulated service's own record."
+        lead="Choose a failure and see what a retry costs. The simulated service counts the effects. No real money or messages change hands."
       />
       <div className="space-y-6">
         <Waking state={api} />
@@ -71,7 +85,7 @@ export default function Playground() {
             {error}
           </p>
         )}
-        {opts && (
+        {opts && choice.scenario && (
           <Card>
             <form
               className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-5"
@@ -86,7 +100,8 @@ export default function Playground() {
                   <select
                     name={f}
                     value={choice[f] ?? ""}
-                    onChange={(e) => setChoice({ ...choice, [f]: e.target.value })}
+                    disabled={busy}
+                    onChange={(e) => { clearResult(); setChoice({ ...choice, [f]: e.target.value }); }}
                     className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-800 shadow-sm focus:border-brand-500"
                   >
                     {opts[f].map((v) => (
@@ -97,22 +112,30 @@ export default function Playground() {
                   </select>
                 </label>
               ))}
-              <button type="submit" className="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
-                Run
+              <button type="submit" disabled={busy} className="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 disabled:opacity-60">
+                {busy ? "Running…" : "Run"}
               </button>
               {opts.live && api === "live" && (
                 <label className="text-sm sm:col-span-2 lg:col-span-5" data-testid="live-switch">
-                  <input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} /> Live model{" "}
-                  {opts.live_model} ({opts.live_runs_left} runs left today; the instruction is fixed)
+                  <input type="checkbox" checked={live} disabled={busy} onChange={(e) => { clearResult(); setLive(e.target.checked); }} /> Live model{" "}
+                  {opts.live_model} ({opts.live_runs_left} runs left today, fixed instruction)
                 </label>
               )}
             </form>
+            <p className="mt-4 border-t border-slate-100 pt-3 text-sm text-slate-600">
+              {useModel
+                ? "The model chooses whether to retry. Turn off live mode to compare the scripted recordings."
+                : "The scripted agent retries once after an error. Run shows the trace for your selected protection."}
+            </p>
           </Card>
+        )}
+        {choice.scenario && !useModel && (
+          <TraceComparison choice={choice as Choice} key={[choice.scenario, choice.fault, choice.offers].join("|")} />
         )}
         {trace && (
           <div className="space-y-3">
-            <p className="text-sm text-slate-600">
-              Link to this run:{" "}
+            <p className="text-sm text-slate-600 [overflow-wrap:anywhere]">
+              Your trace ·{" "}
               <Link className="font-semibold text-brand-600 hover:underline" href={`/trace/?id=${trace.id}`}>
                 /trace/?id={trace.id}
               </Link>

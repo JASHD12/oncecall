@@ -83,6 +83,8 @@ test("the 60-second demo: two payments, then one, then held", async ({ page }) =
   await expect(page.getByTestId("step-2").getByTestId("effects")).toHaveText("Payments made: 1");
   await expect(page.getByTestId("step-3").getByTestId("effects")).toHaveText("Payments made: 1");
   await expect(page.getByTestId("step-3")).toContainText("Held");
+  await expect(page.getByTestId("step-2").getByTestId("effects")).toHaveAttribute("data-state", "confirmed");
+  await expect(page.getByTestId("step-3").getByTestId("effects")).toHaveAttribute("data-state", "held");
 });
 
 test("a practice sandbox gives one command that reaches a simulated MCP server", async ({ page, request }) => {

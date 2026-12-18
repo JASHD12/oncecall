@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { API_URL, data } from "@/lib/data";
+import recorded from "@/data/recorded.json";
+import { CaseStudies } from "@/components/CaseStudies";
 import { Badge, Bar, ButtonLink, Card, Container, PageHeader, Section, Stat, toneOf } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -51,6 +53,14 @@ export default function Results() {
         <Stat tone="brand" value={`${r.repeated} in ${r.scored}`} label="real-model episodes repeated" detail={`IdempotencyBench, ${r.adapters} frameworks`} />
         <Stat tone="once" value={`+${o.added_median_ms} ms`} label="median proxy cost per call" detail={`${o.calls} calls`} />
       </div>
+
+      <CaseStudies
+        without={recorded.runs["pay_invoice|lost_response|keys|none"]}
+        protectedRun={recorded.runs["pay_invoice|lost_response|keys|oncecall"]}
+        replication={r}
+        cases={data.cases}
+        repository={data.project.repository}
+      />
 
       <Section
         id="audit"

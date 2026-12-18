@@ -11,6 +11,7 @@ Exit 1 if any differs.
 from __future__ import annotations
 
 import json
+import shlex
 import subprocess
 import sys
 import tomllib
@@ -45,7 +46,12 @@ def examples() -> list[dict[str, object]]:
 def run(ex: dict[str, object]) -> str:
     """The result `oncecall check` gives for one example server."""
     cmd = [sys.executable, "-c", CLI, "check", "--json", "--timeout", "20"]
-    cmd += ["--stdio", f"{sys.executable} {ex['server']}", "--config", str(ex["config"])]
+    cmd += [
+        "--stdio",
+        shlex.join([sys.executable, str(ex["server"])]),
+        "--config",
+        str(ex["config"]),
+    ]
     if ex["strict"]:
         cmd.append("--strict")
     done = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=120)

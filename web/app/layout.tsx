@@ -42,6 +42,7 @@ const FOOTER = [
     links: [
       { href: "/tour/", label: "60-second demo" },
       { href: "/playground/", label: "Playground" },
+      { href: "/trace/", label: "Trace inspector" },
       { href: "/explore/", label: "Explore the data" },
     ],
   },
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col bg-white text-slate-800">
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-ink focus:p-3 focus:text-white">Skip to content</a>
         <p role="note" data-testid="notice" className="bg-ink px-4 py-1.5 text-center text-xs text-slate-300">
           {NOTICE}
         </p>
@@ -85,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <MobileMenu nav={NAV} repo={repo} />
           </Container>
         </header>
-        <main className="flex-1">{children}</main>
+        <main id="content" tabIndex={-1} className="flex-1 scroll-mt-16 focus:outline-none">{children}</main>
         <footer className="mt-16 border-t border-slate-200 bg-slate-50">
           <Container className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-2 lg:col-span-2">

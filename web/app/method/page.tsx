@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { data } from "@/lib/data";
 import { Card, Container, PageHeader, Section } from "@/components/ui";
@@ -13,16 +14,26 @@ const file = (path: string) => `${repo}/blob/main/${path}`;
 export default function Method() {
   return (
     <Container>
-      <PageHeader eyebrow="Method" title="Method and limits" />
+      <PageHeader eyebrow="Method" title="Method and limits"
+        lead="A success message only tells us that a reply arrived. To detect a duplicate, we check the service’s own record after the retry." />
+      <ol aria-label="How a case is run" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ["Send a request", "Call a write tool through a proxy that can interrupt the reply."],
+          ["Interrupt the reply", "After the service commits, drop the reply or return a timeout or an error."],
+          ["Retry once", "Send the request again with the same inputs."],
+          ["Count the effects", "Read the service record independently. Two payments for one invoice reveal a duplicate."],
+        ].map(([title, detail], i) => (
+          <li key={title} className="rounded-xl bg-brand-50 p-4">
+            <h2 className="font-bold text-ink"><span className="mr-2 text-brand-700">{i + 1}</span>{title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">{detail}</p>
+          </li>
+        ))}
+      </ol>
+      <nav aria-label="Check the method" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-brand-700">
+        <Link href="/trace/" className="hover:underline">Inspect a duplicate payment →</Link>
+        <a href="#neighbours" className="hover:underline">Compare testing tools ↓</a>
+      </nav>
       <div className="prose-site max-w-3xl text-slate-700">
-        <Section title="How a case is run">
-          <p>
-            Each case calls one write tool through a fault proxy. The proxy lets the call through and then breaks the
-            answer: it loses the response, times out after the service committed, or returns an error after the commit.
-            The caller retries once. Afterwards a separate read of the service&apos;s own state counts how many times the
-            action really happened. One effect is safe; two is a repeat.
-          </p>
-        </Section>
         <Section title="What oncecall can and cannot promise">
           <ul className="space-y-2">
             <Point tone="bg-once">If the service accepts an idempotency key, a retry reuses the key and the service does the action once.</Point>
@@ -34,7 +45,7 @@ export default function Method() {
         <Section title="Limits">
           <ul className="list-disc space-y-1 pl-5">
             <li>The audit runs each server against a local back end, not against real accounts.</li>
-            <li>The playground uses a scripted agent and a simulated service, not a language model.</li>
+            <li>The default playground uses a scripted agent. A live model is optional when enabled. The service is always simulated.</li>
             <li>Counts are for the versions named in the results; newer versions may behave differently.</li>
           </ul>
         </Section>
@@ -63,7 +74,7 @@ export default function Method() {
             <tbody className="divide-y divide-slate-100">
               {data.neighbours.rows.map((r) => (
                 <tr key={r.name} className={r.name === "oncecall" ? "bg-brand-50/60" : undefined}>
-                  <td className="px-3 py-2 align-top font-semibold text-ink">
+                  <td className="sticky left-0 max-w-36 bg-white px-3 py-2 align-top font-semibold text-ink [overflow-wrap:anywhere]">
                     {r.link ? (
                       <a className="hover:underline" href={r.link}>
                         {r.name}

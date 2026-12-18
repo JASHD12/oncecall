@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { API_URL } from "@/lib/data";
 import { fetchWithin, play, useApi } from "@/lib/api";
 import type { TraceData } from "@/components/Trace";
-import { RunStory } from "@/components/RunStory";
+import { outcome, OUTCOMES } from "@/components/TraceEvents";
+import { RunStory, paymentTone } from "@/components/RunStory";
 import { Waking } from "@/components/Waking";
 import { Badge, Container, PageHeader } from "@/components/ui";
 
@@ -102,7 +103,6 @@ export default function Tour() {
         <div className={`grid gap-4 ${steps.length > 3 ? "md:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {steps.map((s, i) => {
             const r = results[i];
-            const bad = r && !("error" in r) && r.effects > 1;
             return (
               <section key={s.title} data-testid={`step-${i + 1}`} className="flex flex-col gap-3 rounded-2xl bg-ink p-5 text-slate-100 shadow-sm">
                 <div className="flex items-start justify-between gap-2">
@@ -124,14 +124,16 @@ export default function Tour() {
                     <div className="space-y-2">
                       <p
                         data-testid="effects"
-                        className={`rise rounded-xl px-4 py-3 text-lg font-bold ring-1 ring-inset ${
-                          bad ? "bg-red-500/15 text-red-300 ring-red-400/40" : "bg-emerald-500/15 text-emerald-300 ring-emerald-400/40"
-                        }`}
+                        data-state={outcome(r)}
+                        className={`rise rounded-xl px-4 py-3 text-lg font-bold ring-1 ring-inset ${paymentTone(r)}`}
                         style={{ animationDelay: `${r.steps.length * 500}ms` }}
                       >
                         Payments made: {r.effects}
                       </p>
                       <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <Badge tone={outcome(r) === "repeated" ? "repeat" : outcome(r) === "confirmed" ? "once" : "held"}>
+                          {OUTCOMES[outcome(r)].title}
+                        </Badge>
                         {r.recorded && (
                           <span data-testid="recorded">
                             <Badge tone="held">recorded</Badge>

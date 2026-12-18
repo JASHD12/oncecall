@@ -5,6 +5,11 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = ["", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"];
 const SIZES = [
+  { name: "small phone", width: 320, height: 640 },
+  { name: "large phone", width: 390, height: 844 },
+  { name: "tablet", width: 768, height: 1024 },
+  { name: "desktop", width: 1280, height: 800 },
+  { name: "large desktop", width: 1440, height: 900 },
   { name: "phone", width: 375, height: 740 },
   { name: "laptop", width: 1366, height: 800 },
 ];
@@ -48,5 +53,22 @@ test("the phone menu reaches every main page", async ({ page }) => {
     await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: label, exact: true }).click();
     await expect(page.locator("h1")).toBeVisible();
     await page.goto("");
+  }
+});
+
+test("replay and both payment counts precede the install command on phones", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("");
+    const button = page.getByRole("button", { name: "Replay" });
+    await expect(button).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId("hero-without")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId("hero-with")).toBeInViewport({ ratio: 1 });
+    await button.click();
+    await expect(page.getByTestId("hero-without")).toContainText("2 payments");
+    await expect(page.getByTestId("hero-with")).toContainText("1 payment");
+    await page.getByRole("link", { name: "My contribution" }).click();
+    await expect(page.locator("#contribution")).toBeInViewport();
   }
 });

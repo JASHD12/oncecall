@@ -961,3 +961,9 @@ dependency, the e2e test ids stay.
 - [x] T200: Site quality gate: `web/e2e/layout.spec.ts` (no horizontal overflow at
   375 and 1366 px, title, description and `og:image` on every page) in the site's CI
   jobs, online and offline. Done when: it passes locally and in CI.
+
+## M20. Interactive evidence (owner request)
+
+- [x] T201: Mobile payment comparison, recorded trace inspector, complete episode explorer,
+  case studies and engineering walkthrough. Verify all routes at both site roots and check
+  the public export against the release inputs.

@@ -3,7 +3,7 @@ import { data } from "@/lib/data";
 import recorded from "@/data/recorded.json";
 import type { TraceData } from "@/components/Trace";
 import { HeroStory } from "@/components/HeroStory";
-import { ButtonLink, Card, CodeBlock, Container, GitHubIcon, Section, Stat } from "@/components/ui";
+import { ButtonLink, Card, CodeBlock, Container, Section, Stat } from "@/components/ui";
 
 // The landing page (T196). Every number is from site.json; the animated runs are the
 // recorded runs of the tour's first two steps (recorded.json, built by `oncecall site-data`).
@@ -26,35 +26,34 @@ export default function Home() {
       {/* Hero */}
       <div className="relative overflow-hidden bg-ink text-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_10%_-10%,rgba(99,102,241,0.35),transparent),radial-gradient(40rem_20rem_at_90%_10%,rgba(220,38,38,0.18),transparent)]" />
-        <Container className="relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
-          <div className="min-w-0 space-y-6">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-brand-200 ring-1 ring-inset ring-white/15">
-              Reliability testing for AI agents and MCP servers
+        <Container className="relative grid items-center gap-x-10 gap-y-5 py-7 sm:py-12 lg:grid-cols-[1fr_1.12fr] lg:py-16">
+          <div className="min-w-0 space-y-4 lg:self-end">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-200">
+              AI agent reliability · MCP
             </p>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Your AI agent retried.
-              <br />
-              <span className="text-red-300">Did the customer pay twice?</span>
+            <h1 className="text-[clamp(1.75rem,7.6vw,3rem)] font-bold leading-[1.1] tracking-tight">
+              Your agent retried.<br />
+              <span className="text-red-300">Did you pay twice?</span>
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-slate-300">
-              A tool call times out, but the payment already went through. The model, the framework or the
-              protocol client sends it again. <b className="text-white">oncecall</b> tests whether your tools are
-              safe to retry, and keeps a retried call to one effect where the service makes that possible.
+            <p className="max-w-lg leading-relaxed text-slate-300 sm:text-lg">
+              The bank sent the payment but its reply never arrived. See how a stable idempotency key lets the bank recognise a retry.
             </p>
-            <div className="flex flex-wrap gap-3">
+          </div>
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <HeroStory without={WITHOUT} withOncecall={WITH} />
+          </div>
+          <div className="min-w-0 space-y-5 lg:self-start">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <ButtonLink href="/tour/" testid="start-tour">
-                ▶ Watch the 60-second demo
+                Watch the demo
               </ButtonLink>
-              <ButtonLink href={repo} variant="dark" external>
-                <GitHubIcon /> View on GitHub
-              </ButtonLink>
+              <Link href="/review/#contribution" className="py-2 text-sm font-semibold text-brand-100 hover:underline">
+                My contribution <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <div className="max-w-xl">
-              <CodeBlock wrap code={install} label="Try it offline in seconds (needs uv)" />
+              <CodeBlock wrap code={install} label="Run locally with uv and Git" />
             </div>
-          </div>
-          <div className="min-w-0">
-            <HeroStory without={WITHOUT} withOncecall={WITH} />
           </div>
         </Container>
       </div>
@@ -63,8 +62,8 @@ export default function Home() {
         {/* Proof */}
         <Section
           id="numbers"
-          title="Measured, not claimed"
-          lead="Each number is computed from stored results by the repository's own code, and a test fails if the site and the results disagree."
+          title="What happened under test?"
+          lead={<>Explore the measurements below or <Link href="/results/#case-studies" className="font-semibold text-brand-700 hover:underline">walk through three cases</Link> to see why a success message can hide a duplicate.</>}
         >
           <div data-testid="headline" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Stat

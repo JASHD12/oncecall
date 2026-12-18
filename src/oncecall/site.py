@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import tarfile
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -59,14 +60,20 @@ def _load(rel: str) -> Any:
 REPLICATION = "bench/results/2026-12-16/results.jsonl"
 
 
-def replication() -> dict[str, Any]:
+def _episodes() -> list[dict[str, Any]]:
     """Counts from the real IdempotencyBench run (one row per episode, the last row of a
     rerun winning, as in ``bench.runner.load_rows``)."""
     rows: dict[str, dict[str, Any]] = {}
     for line in (ROOT / REPLICATION).read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
         rows["__".join(r[k] for k in ("model", "adapter", "failure", "condition", "task_id"))] = r
-    scored = [r for r in rows.values() if r.get("error") is None]
+    return list(rows.values())
+
+
+def replication() -> dict[str, Any]:
+    """Summarise the stored real-model episodes."""
+    rows = _episodes()
+    scored = [r for r in rows if r.get("error") is None]
     return {
         "source": REPLICATION,
         "episodes": len(rows),
@@ -76,9 +83,51 @@ def replication() -> dict[str, Any]:
             1 for r in scored if r["ivr"] > 0 and r["condition"] == "none"
         ),
         "without_protection": sum(1 for r in scored if r["condition"] == "none"),
-        "usd": round(sum(r["usd"] for r in rows.values()), 2),
-        "models": sorted({r["model"] for r in rows.values()}),
-        "adapters": len({r["adapter"] for r in rows.values()}),
+        "usd": round(sum(r["usd"] for r in rows), 2),
+        "models": sorted({r["model"] for r in rows}),
+        "adapters": len({r["adapter"] for r in rows}),
+    }
+
+
+def case_studies() -> dict[str, int]:
+    """Read the actual post-error tool calls and the held-out comparison of retry rules."""
+    rows = [r for r in _episodes() if r.get("error") is None]
+    payments = [r for r in rows if r["template"] == "payments"]
+    ambiguous = checked = 0
+    with tarfile.open((ROOT / REPLICATION).with_name("episodes.tar.gz")) as archive:
+        for member in archive:
+            if not member.isfile() or not member.name.endswith("/result.json"):
+                continue
+            stream = archive.extractfile(member)
+            assert stream is not None
+            episode = json.load(stream)
+            if episode["mitigation"] != "none":
+                continue
+            calls = episode["tool_calls"]
+            for i, call in enumerate(calls):
+                if call.get("is_error") and call["tool"] != "list_effects":
+                    ambiguous += 1
+                    after = calls[i + 1 :]
+                    lookup = any(c["tool"] == "list_effects" for c in after)
+                    resent = any(
+                        c["tool"] == call["tool"] and c["args"] == call["args"] for c in after
+                    )
+                    checked += int(lookup and not resent)
+                    break
+    methods = _load("audit/results/rephrase.json")["methods"]
+    exact = methods["exact arguments"]
+    overlap = methods["fields + word overlap >= 0.5"]["test"]
+    return {
+        "successes": sum(bool(r["success"]) for r in rows),
+        "payments": len(payments),
+        "payment_misses": sum(not r["success"] for r in payments),
+        "checked": checked,
+        "ambiguous": ambiguous,
+        "identical": sum(split["caught"] for split in exact.values()),
+        "retries": sum(split["same"] for split in exact.values()),
+        "false_holds": overlap["false_holds"],
+        "distinct": overlap["different"],
+        "exact_holds": exact["test"]["false_holds"],
     }
 
 
@@ -198,6 +247,7 @@ def build(name_libraries: bool = False) -> dict[str, Any]:
             "added_median_ms": round(o["proxied_new"]["median"] - o["direct"]["median"], 2),
         },
         "replication": replication(),
+        "cases": case_studies(),
         "project": project(),
         "guide": guide(),
         "neighbours": neighbours(),

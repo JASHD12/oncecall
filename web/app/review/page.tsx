@@ -1,61 +1,96 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { data } from "@/lib/data";
+import { Architecture } from "@/components/Architecture";
 import { Card, Container, PageHeader, Section } from "@/components/ui";
+import cube from "@/data/cube.json";
+import { data } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Engineering tour",
-  description: "A guided read of oncecall for engineers and reviewers: the protocol, the stores, the simulator, the agent-framework study, the statistics and the CI.",
+  description: "Follow a payment through oncecall, inspect the retry decisions and check the evidence from the framework study, model evaluation and proxy benchmark.",
 };
 
-// A guide for a reviewer (for example someone hiring for software, AI, ML or data roles).
-// Every number comes from site.json; every file link points into the repository.
 const repo = data.project.repository;
 const file = (path: string) => `${repo}/blob/main/${path}`;
-
-const SECTIONS: { title: string; items: { text: string; path: string }[] }[] = [
+const { frameworks, replication, overhead } = data;
+// The explorer builds this cell from the stored replication. Only format the interval here.
+const unprotected = cube.cells["*|*|*|*|none|*"];
+const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 2 });
+const paths = [
   {
-    title: "Systems and reliability",
-    items: [
-      { text: "The protocol: claim, write-ahead, send, settle; reconcile by key, read-back or hold", path: "docs/DESIGN.md" },
-      { text: "The core state machine, with no I/O", path: "src/oncecall/core/protocol.py" },
-      { text: "Stores with an atomic claim (SQLite and Postgres)", path: "src/oncecall/core/store.py" },
-      { text: "Deterministic simulator and its invariants", path: "src/oncecall/sim" },
-      { text: "The MCP proxy, observe and enforce modes", path: "src/oncecall/proxy" },
-    ],
+    id: "ai",
+    role: "AI engineering",
+    question: "Which layer retried the payment?",
+    result: `${frameworks.repeated} of ${frameworks.cases} cases`,
+    caption: "repeated a simulated payment in the framework study",
+    decision: "Script the model to request one payment and stop. A second request after the injected fault can then be traced to the framework or protocol client.",
+    limit: "The service had no idempotency keys. The script excludes retries initiated by the model itself.",
+    demo: "/trace/?id=rec-pay_invoice-lost_response-keys-none",
+    action: "Trace a simulated duplicate",
+    source: file("src/oncecall/frameworks.py"),
+    test: file("tests/test_frameworks.py"),
+    report: file("docs/FRAMEWORKS.md"),
   },
   {
-    title: "AI agents and ML",
-    items: [
-      { text: "Which layer retries: agent frameworks under injected faults", path: "docs/FRAMEWORKS.md" },
-      { text: "Replication on IdempotencyBench with a real model, pre-registered", path: "bench/PREREGISTRATION.md" },
-      { text: "The results, with every failed and rerun episode listed", path: "docs/REPLICATION.md" },
-      { text: "Adapters: a plain loop, LangGraph, the OpenAI Agents SDK", path: "bench/adapters" },
-    ],
+    id: "ml",
+    role: "Machine learning",
+    question: "Can a successful task still repeat?",
+    result: `${replication.repeated} in ${replication.scored} episodes`,
+    caption: "had a repeated effect in the real-model evaluation",
+    decision: "Score task success and repeated effects separately. In the repeated episode the model sent an email again after the server returned an error. The benchmark still marked the task successful.",
+    limit: `The run used ${replication.models.join(", ")} across ${replication.adapters} adapters. A different model or a tool without read-back could behave differently.`,
+    demo: "/explore/?repeated=yes&success=yes",
+    action: "Inspect the repeated episode",
+    source: file("src/oncecall/bench/runner.py"),
+    test: file("tests/test_replication.py"),
+    report: file("bench/PREREGISTRATION.md"),
   },
   {
-    title: "Data and statistics",
-    items: [
-      { text: "Wilson intervals and the exact McNemar test", path: "src/oncecall/bench/stats.py" },
-      { text: "Every number on this site is computed from stored results", path: "src/oncecall/site.py" },
-      { text: "Exploratory analyses, labelled as such", path: "src/oncecall/bench/explore.py" },
-      { text: "Costs estimated before each paid run, then measured", path: "docs/COSTS.md" },
-    ],
+    id: "data",
+    role: "Data science",
+    question: "How uncertain is the baseline?",
+    result: `${unprotected.repeated} of ${unprotected.n} episodes`,
+    caption: `repeated without protection · 95% Wilson interval ${percent.format(unprotected.low)}–${percent.format(unprotected.high)}`,
+    decision: "Report the interval alongside the observed rate. Compare protections on matched episodes with an exact McNemar test so the same task and fault appear on both sides.",
+    limit: "So few episodes differed that these comparisons cannot establish a benefit from the proxy.",
+    demo: "/explore/?protection=none&compare=1&b_protection=proxy",
+    action: "Compare the baseline and proxy",
+    source: file("src/oncecall/bench/stats.py"),
+    test: file("tests/test_bench.py"),
+    report: file("docs/REPLICATION.md"),
   },
   {
-    title: "Engineering practice",
-    items: [
-      { text: "Decisions with context and the alternatives rejected", path: "docs/DECISIONS.md" },
-      { text: "Operations: health check, runbook, restore", path: "docs/OPERATIONS.md" },
-      { text: "Bugs found in this project's own code, and how", path: "docs/BUGS_FOUND.md" },
-      { text: "Related work, and what this project does not claim", path: "docs/RELATED_WORK.md" },
-      { text: "CI workflows", path: ".github/workflows/ci.yml" },
-    ],
+    id: "backend",
+    role: "Backend engineering",
+    question: "What does the proxy cost?",
+    result: `+${overhead.added_median_ms} ms`,
+    caption: `difference in median latency for a new operation · ${overhead.calls} calls per path`,
+    decision: "Record the intent to send before contacting the service. After a crash, an uncertain write can be held for review. Time new operations and stored replays separately.",
+    limit: "This benchmark used sequential calls on one machine with a simulated service. Concurrent traffic and network delays could change the result.",
+    demo: "/trace/?id=rec-pay_invoice-lost_response-neither-oncecall",
+    action: "Trace a held write",
+    source: file("src/oncecall/overhead.py"),
+    test: file("tests/test_overhead.py"),
+    report: file(data.sources.overhead),
   },
 ];
 
+const reading = [
+  { text: "Protocol design", path: "docs/DESIGN.md" },
+  { text: "State transitions", path: "src/oncecall/core/protocol.py" },
+  { text: "Simulation tests", path: "tests/test_sim.py" },
+  { text: "Model adapters", path: "tests/test_upstream_adapters.py" },
+  { text: "Exploratory analysis", path: "src/oncecall/bench/explore.py" },
+  { text: "Site data generation", path: "src/oncecall/site.py" },
+  { text: "Experiment costs", path: "docs/COSTS.md" },
+  { text: "Design decisions", path: "docs/DECISIONS.md" },
+  { text: "Operations and recovery", path: "docs/OPERATIONS.md" },
+  { text: "Bugs found", path: "docs/BUGS_FOUND.md" },
+  { text: "Related work", path: "docs/RELATED_WORK.md" },
+  { text: "CI workflow", path: ".github/workflows/ci.yml" },
+];
+
 export default function Review() {
-  const r = data.replication;
   return (
     <Container>
       <PageHeader
@@ -63,86 +98,92 @@ export default function Review() {
         title="How oncecall is built"
         lead={
           <p>
-            oncecall asks one question: when an AI agent&apos;s tool call fails and is retried, does the action happen
-            twice? It measures this on simulated services and real agent frameworks, and offers a small layer that keeps
-            such calls to one effect where the service makes that possible. This page is a path through the work for an
-            engineer or a reviewer.
+            A payment goes through, but the reply never arrives. Follow the retry from the agent to the service,
+            then inspect the evidence behind each decision.
           </p>
         }
       />
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <p className="text-sm font-bold text-brand-600">2 minutes</p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            <Link className="font-semibold text-ink hover:underline" href="/tour/">
-              Run the 60-second demo
-            </Link>
-            : the same lost answer gives two payments, then one with oncecall, then a held call when the service offers no
-            way to check.
-          </p>
-        </Card>
-        <Card>
-          <p className="text-sm font-bold text-brand-600">10 minutes</p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            <Link className="font-semibold text-ink hover:underline" href="/results/">
-              The results
-            </Link>{" "}
-            (an audit of {data.audit.summary.targets} MCP servers, {data.frameworks.cases} agent-framework cases, and {r.episodes}{" "}
-            episodes of IdempotencyBench with a real model), then{" "}
-            <Link className="font-semibold text-ink hover:underline" href="/method/">
-              the method and its limits
-            </Link>
-            .
-          </p>
-        </Card>
-        <Card>
-          <p className="text-sm font-bold text-brand-600">30 minutes</p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Read{" "}
-            <a className="font-semibold text-ink hover:underline" href={file("docs/DESIGN.md")}>
-              the design
-            </a>
-            , then pick one area below and follow it into the code.
-          </p>
-        </Card>
-      </div>
+      <nav aria-label="Choose a tour length" className="grid gap-4 md:grid-cols-3">
+        {[
+          { time: "2 minutes", href: "/tour/", title: "Watch a payment retry", text: "See the same failure produce a duplicate, a single payment or a hold." },
+          { time: "10 minutes", href: "#architecture", title: "Follow the request", text: "Select a component to see how it handles uncertainty and where it is tested." },
+          { time: "30 minutes", href: "#paths", title: "Check the evidence", text: "Choose an engineering question, inspect a run and read the code behind it." },
+        ].map((tour) => (
+          <Link key={tour.href} href={tour.href}
+            className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-500 hover:shadow-md">
+            <span className="text-sm font-bold text-brand-700">{tour.time}</span>
+            <span className="mt-1 block font-bold text-ink group-hover:text-brand-700">{tour.title} <span aria-hidden="true">→</span></span>
+            <span className="mt-2 block text-sm leading-relaxed text-slate-600">{tour.text}</span>
+          </Link>
+        ))}
+      </nav>
 
-      <Section title="How it fits together">
-        <div className="overflow-x-auto rounded-2xl bg-ink shadow-sm">
-          <pre data-testid="architecture" className="p-5 font-mono text-xs leading-relaxed text-slate-200 sm:text-sm">{`agent ──► oncecall proxy ──► MCP server ──► service
-              │  claim, write-ahead "sent", send, settle
-              ▼
-            store (SQLite / Postgres)   decision log (hash-chained)
+      <Section id="architecture" title="How it fits together"
+        lead="Select a component to inspect its role in the simulated payment, its implementation and its tests.">
+        <Architecture repository={repo} />
+      </Section>
 
-checker: calls each write tool, loses the answer, retries, counts effects with a probe
-world:   simulated services whose ground-truth record the agent cannot see`}</pre>
+      <aside id="contribution" aria-label="Contribution" className="scroll-mt-24 rounded-2xl bg-ink p-5 text-sm leading-relaxed text-slate-200 sm:p-7">
+        <h2 className="text-xl font-bold text-white">Project contribution</h2>
+        <p className="mt-1 max-w-3xl">
+          Jashdeep Singh set and reviewed the written plan and task list. Coding agents wrote the code, tests and documents.{" "}
+          <a className="font-semibold text-brand-200 hover:underline" href={`${file("README.md")}#how-this-was-built`}>See the README</a>.
+        </p>
+        <nav className="mt-4 flex flex-wrap gap-2" aria-label="Evidence by role">
+          {paths.map(path => <a key={path.id} className="rounded-lg bg-white/10 px-3 py-2 font-semibold text-white hover:bg-white/20" href={`#${path.id}`}>{path.role} ↓</a>)}
+        </nav>
+      </aside>
+
+      <Section id="paths" title="Four ways to inspect the evidence"
+        lead={<>Each path pairs a design decision with a measured result and its limits. See the <Link className="font-semibold text-brand-700 hover:underline" href="/results/">full results</Link> or review the <Link className="font-semibold text-brand-700 hover:underline" href="/method/">method</Link>.</>}>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {paths.map((path) => (
+            <article id={path.id} key={path.id} data-testid={`path-${path.id}`} className="min-w-0 scroll-mt-24">
+              <Card className="flex h-full flex-col gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-700">{path.role}</p>
+                  <h3 className="mt-1 text-xl font-bold tracking-tight text-ink">{path.question}</h3>
+                </div>
+                <div className="rounded-xl bg-brand-50 p-4">
+                  <p className="text-2xl font-bold tracking-tight text-brand-700">{path.result}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-700">{path.caption}</p>
+                </div>
+                <p className="leading-relaxed text-slate-700">{path.decision}</p>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  <strong className="text-ink">Limit. </strong>{path.limit}
+                </p>
+                <div className="mt-auto border-t border-slate-200 pt-4">
+                  <Link className="font-semibold text-brand-700 hover:underline" href={path.demo}>
+                    {path.action} <span aria-hidden="true">→</span>
+                  </Link>
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-700">
+                    <a className="underline underline-offset-4 hover:text-brand-700" href={path.source}>Source</a>
+                    <a className="underline underline-offset-4 hover:text-brand-700" href={path.test}>Tests</a>
+                    <a className="underline underline-offset-4 hover:text-brand-700" href={path.report}>{path.id === "ml" ? "Study plan" : path.id === "backend" ? "Raw data" : "Report"}</a>
+                  </div>
+                </div>
+              </Card>
+            </article>
+          ))}
         </div>
       </Section>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {SECTIONS.map((s) => (
-          <Card key={s.title}>
-            <h2 className="text-lg font-bold text-ink">{s.title}</h2>
-            <ul className="mt-3 space-y-2">
-              {s.items.map((i) => (
-                <li key={i.path}>
-                  <a className="group block rounded-lg p-2 -mx-2 hover:bg-slate-50" href={file(i.path)}>
-                    <span className="block text-sm text-slate-700 group-hover:text-brand-700">{i.text}</span>
-                    <span className="block font-mono text-xs text-slate-400">{i.path}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        ))}
-      </div>
-
-      <Section title="Checks">
+      <Section title="Checks and further reading">
         <p data-testid="checks" className="max-w-3xl leading-relaxed text-slate-700">
-          The unit, property and simulation tests run in <code className="code-inline">make check</code> with no network. CI
-          runs {data.project.ci_jobs.length} jobs on every push: {data.project.ci_jobs.join(", ")}.
+          Run <code className="code-inline">make check</code> offline for unit, property and simulation tests.
+          The CI workflow defines {data.project.ci_jobs.length} jobs.
         </p>
+        <details className="rounded-xl border border-slate-200 bg-white">
+          <summary className="flex cursor-pointer items-center justify-between p-4 font-semibold text-ink">
+            Code, design notes and operations <span aria-hidden="true">↕</span>
+          </summary>
+          <ul className="grid gap-3 border-t border-slate-200 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {reading.map((item) => (
+              <li key={item.path}><a className="font-medium text-brand-700 hover:underline" href={file(item.path)}>{item.text}</a></li>
+            ))}
+          </ul>
+        </details>
       </Section>
     </Container>
   );

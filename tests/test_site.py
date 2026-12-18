@@ -84,3 +84,13 @@ def test_pages_address_follows_the_repository() -> None:
     )
     assert site.pages_address("https://gitlab.com/a/b") == ""
     assert site.build()["project"]["site"].endswith(".github.io/oncecall")
+
+
+def test_case_studies_match_the_published_replication_and_rephrase_tables() -> None:
+    cases = site.case_studies()
+    all_episodes = site.cube()["cells"]["*|*|*|*|*|*"]
+    assert cases["successes"] == all_episodes["success"] == 672
+    assert (cases["payment_misses"], cases["payments"]) == (88, 96)
+    assert (cases["checked"], cases["ambiguous"]) == (380, 381)
+    assert cases["identical"] == cases["retries"] == 255
+    assert (cases["exact_holds"], cases["false_holds"], cases["distinct"]) == (0, 24, 501)

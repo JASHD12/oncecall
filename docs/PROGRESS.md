@@ -1,9 +1,24 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** none ready. Open tasks wait for the owner (H7, H9, H12, H13, H17, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** no active development. Open tasks wait for the owner (H7, H9, H12, H13, H17, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2026-12-18 M20 (T201). The homepage compares two recorded retries before installation.
+  The trace inspector preserves the agent, proxy and service views, with links to individual
+  events and JSON downloads. The explorer now reaches all scored episodes. The results
+  and engineering pages link the stored decisions, experiments and tests. The guide
+  quotes paths containing spaces. The repository description, topics and site URL are set.
+  Local validation passed (620 Python tests, two Postgres skips, 33 online browser checks
+  and 13 offline checks). The live destinations remain https://jashd12.github.io/oncecall/
+  and https://jash700-oncecall.hf.space/. No paid inference or hosting changes.
+  The other H21 items and release approvals remain separate.
+
+- 2026-12-18 M19 published: pull request 12 merged (cd2b8b1, CI 12 jobs green); public
+  `JASHD12/oncecall` 13fd4c8 from an export that printed READY; public CI and `pages`
+  (run 50295278313) success. Live check: `web/e2e/layout.spec.ts` 4 passed against
+  https://jashd12.github.io/oncecall/; `og:image` resolves (200, image/png); the tour
+  played live runs from the Space (2, 1, 1 payments; none recorded).
 - 2026-12-18 M19 (T195 to T200), at the owner's request ("no hiring manager or visitor
   would use the site"): a landing page with an animated before/after from the recorded
   runs, results as bars, a framework matrix and a library grid, a demo that plays by
@@ -169,6 +184,12 @@
 
 ## Surprising
 
+- 2026-12-18 The export directory holds an empty `.git`. Copying it with `cp -a <export>/. .`
+  into the public clone overwrote that clone's `.git/config`: the remote and the
+  repository's own author identity were gone (history and refs were intact; `git fsck`
+  clean). Caught before the push: the remote and identity were restored and the unpushed
+  commit's author reset. Copy the export without its `.git` (for example
+  `rsync -a --exclude .git <export>/ .`).
 - 2026-12-18 Moving this session to a new cloud environment (for the site's and the
   Space's hosts) reset the checkout's `origin` to the public `JASHD12/oncecall`. A
   following `git checkout -B ... origin/main` put the public tree in the working copy;
@@ -272,3 +293,20 @@
   reports; names stay out of public text until its date), H13, H17 (Hugging Face),
   H18, H20 to H30 (repository settings, Pages, traffic token, trials, Zenodo, talks);
   the proposal on GitHub's workflow lockfile (`docs/DECISIONS.md`, Proposals).
+
+## Session report (2026-12-18, M19 site redesign)
+
+- Live addresses: https://jashd12.github.io/oncecall/ (new design, pages run
+  50295278313); public commit 13fd4c8; the Space `Jash700/oncecall` answers the site.
+- Private: pull request 12 (T195 to T200, merged as cd2b8b1), with a merge of `main`
+  that kept T131's dataset links (dddae25).
+- Checks: `make check` 619 passed, 2 skipped; browser runs online 12 passed, offline 7
+  passed, live-mode journey passed; CI 12 jobs green; `make public-export` READY (owner
+  parts open: 0); the layout gate passed against the live site.
+- Known limits: the tour-video spec was not run here (Playwright's ffmpeg is missing in
+  this environment); its assertions are those of the tour journey, which passed.
+  `web/public/og.png` is made by `web/scripts/og-image.mjs` from `site.json` and must be
+  remade when the headline numbers change.
+- Running costs: none.
+- Owner approvals still open: H33 (social preview of the public repository) and the
+  earlier open items.

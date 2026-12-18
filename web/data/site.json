@@ -1078,6 +1078,18 @@
   ],
   "adapters": 3
  },
+ "cases": {
+  "successes": 672,
+  "payments": 96,
+  "payment_misses": 88,
+  "checked": 380,
+  "ambiguous": 381,
+  "identical": 255,
+  "retries": 255,
+  "false_holds": 24,
+  "distinct": 501,
+  "exact_holds": 0
+ },
  "project": {
   "repository": "https://github.com/JASHD12/oncecall",
   "site": "https://jashd12.github.io/oncecall",
