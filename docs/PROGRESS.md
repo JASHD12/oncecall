@@ -4,6 +4,9 @@
 
 ## Done log
 
+- 2026-12-20 The tag push was refused by the session's GitHub proxy (403); `release.yml`
+  now tags and releases from Run workflow with "release" ticked, so the owner needs no
+  terminal.
 - 2026-12-20 Release rehearsal passed: `oncecall-mcp` 0.0.1 on TestPyPI, installed and
   run in a clean container (release run 50674901053). Version 0.1.0 prepared; the tag
   waits for the owner.

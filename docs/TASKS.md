@@ -619,8 +619,11 @@ the third issue).
   docs/DECISIONS.md). Rehearsal 2026-12-20 (run 50674901053, second attempt after the
   owner fixed the TestPyPI publisher): `oncecall-mcp` 0.0.1 on TestPyPI (wheel and
   sdist), installed from there in a clean container, `oncecall demo` printed 2 payments
-  without and 1 with oncecall. Action pins all current; version set to 0.1.0. Next: the
-  tag `v0.1.0` (owner's go-ahead), then the owner approves `testpypi` and `pypi`. `release.yml` in the public copy:
+  without and 1 with oncecall. Action pins all current; version set to 0.1.0. The
+  agent's push of the tag was refused by this session's GitHub proxy (403, a policy
+  denial; not retried, no other route). So `release.yml` gained a one-click release:
+  Run workflow with "release" ticked tags the version on main and dispatches the run on
+  the tag (actionlint 1.7.12 clean). Next: the owner starts it and approves `pypi`. `release.yml` in the public copy:
   build, publish with PyPI Trusted Publishing (no token), GitHub environment `pypi` so
   every release needs the owner's click; TestPyPI rehearsal first; one version source;
   checksums in the release notes; a job after the release installs from PyPI in a clean

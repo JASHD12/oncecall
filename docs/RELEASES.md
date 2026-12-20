@@ -17,7 +17,9 @@ upload waits for the owner's approval in the GitHub environments `testpypi` and 
    in `docs/SOURCES.md` with the date, and include it in the release branch.
 3. Set the version in `pyproject.toml` (first release: `0.1.0`) through the usual branch
    and pull request; `make check` passes.
-4. Push the tag `v<version>` on `main`. Approve `testpypi`, then `pypi`. The run makes a
+4. Actions, `release`, Run workflow on `main` with **release** ticked (or push the tag
+   `v<version>` on `main` yourself). The run tags the version and starts a second run on
+   the tag; continue in that second run. Approve `testpypi`, then `pypi`. The run makes a
    GitHub release with the SHA-256 of each file and runs `uvx oncecall-mcp@<version> demo`
    from PyPI in a clean container.
 5. When `pypi-install` passed, add a row below. Only then may the README show an install

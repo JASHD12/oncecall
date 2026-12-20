@@ -7,18 +7,50 @@ name: release
 #   Push a tag v<version>: build, TestPyPI, PyPI, a GitHub release with checksums, and
 #   `uvx oncecall-mcp@<version> demo` in a clean container. The version comes only from
 #   pyproject.toml (scripts/release_version.py). Steps for the owner: docs/RELEASES.md.
+#   Run workflow (main) with "release" ticked: job `tag` tags that version on main and
+#   starts this workflow on the tag, which then releases as if the tag had been pushed.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Release: tag the version in pyproject.toml and publish it (unticked: a TestPyPI rehearsal)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
   group: release
   cancel-in-progress: false
 jobs:
+  tag:
+    # A tag made with the workflow's token starts no run by itself, but a dispatch does.
+    if: >-
+      github.event.repository.private == false && github.event_name == 'workflow_dispatch' &&
+      inputs.release && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tag the version on main and start the release on that tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(python3 scripts/release_version.py)
+          if git ls-remote --exit-code --tags origin "refs/tags/v$v" > /dev/null; then
+            echo "v$v exists already; raise the version in pyproject.toml first." && exit 1
+          fi
+          git tag "v$v" "$GITHUB_SHA"
+          git push origin "refs/tags/v$v"
+          gh workflow run release.yml --ref "v$v"
+          echo "Started the release of v$v: see the next run of this workflow." >> "$GITHUB_STEP_SUMMARY"
   build:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && !(github.event_name == 'workflow_dispatch' && inputs.release)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:

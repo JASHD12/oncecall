@@ -68,6 +68,11 @@ def test_the_workflow_publishes_without_tokens_and_waits_for_the_owner() -> None
     jobs = _jobs(text)
     assert "\npermissions:\n  contents: read\n" in text.split("\njobs:\n", 1)[0]
     assert "github.event.repository.private == false" in jobs["build"]
+    # The one-click release: only the tag job may write, and it only tags and dispatches.
+    assert "contents: write" in jobs["tag"] and "inputs.release" in jobs["tag"]
+    assert "refs/heads/main" in jobs["tag"]
+    assert 'gh workflow run release.yml --ref "v$v"' in jobs["tag"]
+    assert "inputs.release" in jobs["build"]
     assert {n for n, j in jobs.items() if "id-token: write" in j} == {"testpypi", "pypi"}
     assert "environment:\n      name: testpypi\n" in jobs["testpypi"]
     assert "environment:\n      name: pypi\n" in jobs["pypi"]
