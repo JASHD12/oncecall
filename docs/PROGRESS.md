@@ -4,6 +4,9 @@
 
 ## Done log
 
+- 2026-12-20 PyPI refused the name `oncecall`; at the owner's choice the distribution is
+  `oncecall-mcp` (command, import package and every address unchanged): `pyproject.toml`,
+  `uv.lock`, `release.yml`, the wheel globs in the scripts, release notes and tests.
 - 2026-12-20 T086 recorded as done by T102. No other task is ready: the rest wait for
   owner items (H7, H8, H9, H12, H13, H18, H24, H26, H29), for a month of probes
   (T090, from 2027-01-18) or for the launch (T191, T192, T186).

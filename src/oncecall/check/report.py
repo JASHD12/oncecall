@@ -85,7 +85,7 @@ def preset_path(name: str) -> Path:
 
 def version() -> str:
     try:
-        return importlib.metadata.version("oncecall")
+        return importlib.metadata.version("oncecall-mcp")
     except importlib.metadata.PackageNotFoundError:  # pragma: no cover - source checkout
         return "unknown"
 

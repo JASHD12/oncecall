@@ -1,6 +1,6 @@
 """Postgres store (psycopg 3). Claim is ``INSERT ... ON CONFLICT DO NOTHING``; the
 compare-and-swap is ``UPDATE ... WHERE attempt = %s``; both run in autocommit, so
-each is one atomic statement. Install with ``pip install oncecall[postgres]``."""
+each is one atomic statement. Install with ``pip install oncecall-mcp[postgres]``."""
 
 from __future__ import annotations
 

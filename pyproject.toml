@@ -1,5 +1,5 @@
 [project]
-name = "oncecall"
+name = "oncecall-mcp"
 version = "0.0.1"
 description = "Tests whether a retried AI-agent tool call repeats its side effect"
 readme = "README.md"
@@ -39,6 +39,8 @@ Dataset = "https://huggingface.co/datasets/Jash700/oncecall-runs"
 
 [project.scripts]
 oncecall = "oncecall.cli:main"
+# The same command under the distribution's name, so `uvx oncecall-mcp demo` works.
+oncecall-mcp = "oncecall.cli:main"
 
 [project.optional-dependencies]
 postgres = [

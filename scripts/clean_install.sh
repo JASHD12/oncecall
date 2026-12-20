@@ -9,9 +9,9 @@ trap 'rm -rf "$T"' EXIT
 uv build --quiet --wheel --out-dir "$T/dist" "$REPO"
 uv venv --quiet --python 3.12 "$T/venv"
 if [ -n "${MCP_VERSION:-}" ]; then
-  uv pip install --quiet --python "$T/venv/bin/python" "$T"/dist/oncecall-*.whl "mcp==$MCP_VERSION"
+  uv pip install --quiet --python "$T/venv/bin/python" "$T"/dist/oncecall_mcp-*.whl "mcp==$MCP_VERSION"
 else
-  uv pip install --quiet --python "$T/venv/bin/python" --resolution highest "$T"/dist/oncecall-*.whl
+  uv pip install --quiet --python "$T/venv/bin/python" --resolution highest "$T"/dist/oncecall_mcp-*.whl
 fi
 echo "== mcp $("$T/venv/bin/python" -c 'import importlib.metadata as m; print(m.version("mcp"))')"
 cp "$REPO/docs/examples/check-payments.toml" "$T/check.toml"
@@ -44,7 +44,7 @@ echo "== package data and the checkout-only commands: ok"
 grep -q 'repeats (2 payments)      safe (1 payment)' demo.txt || { echo "FAIL: demo story"; exit 1; }
 # `uvx` from the wheel with an empty cache: what a first-time user waits for.
 start=$(date +%s)
-UV_CACHE_DIR="$T/uvx-cache" uvx --quiet --from "$(ls "$T"/dist/oncecall-*.whl)" oncecall demo > uvx.txt
+UV_CACHE_DIR="$T/uvx-cache" uvx --quiet --from "$(ls "$T"/dist/oncecall_mcp-*.whl)" oncecall demo > uvx.txt
 took=$(( $(date +%s) - start ))
 grep -q 'check --strict    fail' uvx.txt || { echo "FAIL: uvx oncecall demo"; exit 1; }
 echo "== uvx oncecall demo from the wheel, empty cache: ${took} s"

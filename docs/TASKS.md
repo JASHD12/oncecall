@@ -614,7 +614,9 @@ the third issue).
   `tests/test_demo.py` pins the table. `make clean-install` runs it from the installed
   wheel and as `uvx --from <wheel> oncecall demo` with an empty cache: 6 s locally
   (limit 30 s, enforced in CI job `package`).
-- [!] T171: Release pipeline (this carries out T085). `release.yml` in the public copy:
+- [!] T171: Release pipeline (this carries out T085). On PyPI the package is
+  `oncecall-mcp` since 2026-12-20 (PyPI refuses `oncecall`; command unchanged,
+  docs/DECISIONS.md). `release.yml` in the public copy:
   build, publish with PyPI Trusted Publishing (no token), GitHub environment `pypi` so
   every release needs the owner's click; TestPyPI rehearsal first; one version source;
   checksums in the release notes; a job after the release installs from PyPI in a clean

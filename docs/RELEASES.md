@@ -3,7 +3,9 @@
 The package is published by `.github/workflows/release.yml` (T171) from the public
 repository only, with PyPI Trusted Publishing: no token is stored anywhere. Every
 upload waits for the owner's approval in the GitHub environments `testpypi` and `pypi`
-(H7). The version lives only in `pyproject.toml`.
+(H7). The version lives only in `pyproject.toml`. On PyPI the package is `oncecall-mcp`
+(PyPI does not allow the name `oncecall`); the import package and the command stay
+`oncecall`.
 
 ## Steps (owner)
 
@@ -16,7 +18,7 @@ upload waits for the owner's approval in the GitHub environments `testpypi` and 
 3. Set the version in `pyproject.toml` (first release: `0.1.0`) through the usual branch
    and pull request; `make check` passes.
 4. Push the tag `v<version>` on `main`. Approve `testpypi`, then `pypi`. The run makes a
-   GitHub release with the SHA-256 of each file and runs `uvx oncecall@<version> demo`
+   GitHub release with the SHA-256 of each file and runs `uvx oncecall-mcp@<version> demo`
    from PyPI in a clean container.
 5. When `pypi-install` passed, add a row below. Only then may the README show an install
    line from PyPI (a test enforces it).

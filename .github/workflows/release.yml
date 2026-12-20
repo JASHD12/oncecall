@@ -5,7 +5,7 @@ name: release
 # only the two publishing jobs may ask GitHub for an identity token (docs/SOURCES.md).
 #   Run workflow (main): a rehearsal, build and TestPyPI only, then an install from it.
 #   Push a tag v<version>: build, TestPyPI, PyPI, a GitHub release with checksums, and
-#   `uvx oncecall@<version> demo` in a clean container. The version comes only from
+#   `uvx oncecall-mcp@<version> demo` in a clean container. The version comes only from
 #   pyproject.toml (scripts/release_version.py). Steps for the owner: docs/RELEASES.md.
 on:
   push:
@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: testpypi
-      url: https://test.pypi.org/p/oncecall
+      url: https://test.pypi.org/p/oncecall-mcp
     permissions:
       id-token: write
     steps:
@@ -77,10 +77,10 @@ jobs:
           docker run --rm -e V python:3.12-slim sh -c '
             set -e; pip install -q uv
             for i in 1 2 3 4 5 6 7 8 9 10; do
-              pip download -q --no-deps -d /w --index-url https://test.pypi.org/simple/ "oncecall==$V" && break
+              pip download -q --no-deps -d /w --index-url https://test.pypi.org/simple/ "oncecall-mcp==$V" && break
               sleep 30
             done
-            uvx --from /w/oncecall-$V-py3-none-any.whl oncecall demo'
+            uvx --from /w/oncecall_mcp-$V-py3-none-any.whl oncecall demo'
   pypi:
     if: github.ref_type == 'tag'
     needs: [build, testpypi-install]
@@ -88,7 +88,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: pypi
-      url: https://pypi.org/p/oncecall
+      url: https://pypi.org/p/oncecall-mcp
     permissions:
       id-token: write
     steps:
@@ -122,14 +122,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: uvx oncecall@<version> demo from PyPI in a clean container
+      - name: uvx oncecall-mcp@<version> demo from PyPI in a clean container
         env:
           V: ${{ needs.build.outputs.version }}
         run: |
           docker run --rm -e V python:3.12-slim sh -c '
             set -e; pip install -q uv
             for i in 1 2 3 4 5 6 7 8 9 10; do
-              uvx --refresh "oncecall@$V" demo && exit 0
+              uvx --refresh "oncecall-mcp@$V" demo && exit 0
               sleep 30
             done
             exit 1'

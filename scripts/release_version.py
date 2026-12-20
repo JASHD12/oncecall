@@ -46,7 +46,7 @@ def notes(dist: Path, root: Path = ROOT) -> str:
         f"oncecall {v}. Changes: see the commits since the previous tag.",
         "",
         "```bash",
-        f"uvx oncecall@{v} demo",
+        f"uvx oncecall-mcp@{v} demo",
         "```",
         "",
         "SHA-256 of the files on PyPI and attached here:",

@@ -685,7 +685,7 @@ wheels = [
 ]
 
 [[package]]
-name = "oncecall"
+name = "oncecall-mcp"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [

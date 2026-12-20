@@ -21,7 +21,8 @@ spec.loader.exec_module(rv)
 
 def _project(tmp_path: Path, version: str = "0.1.0", authors: str = "A. Owner") -> Path:
     (tmp_path / "pyproject.toml").write_text(
-        f'[project]\nname = "oncecall"\nversion = "{version}"\nauthors = [{{name = "{authors}"}}]\n'
+        f'[project]\nname = "oncecall-mcp"\nversion = "{version}"\n'
+        f'authors = [{{name = "{authors}"}}]\n'
     )
     return tmp_path
 
@@ -45,13 +46,13 @@ def test_notes_carry_a_checksum_per_file(tmp_path: Path) -> None:
     root = _project(tmp_path)
     dist = tmp_path / "dist"
     dist.mkdir()
-    (dist / "oncecall-0.1.0-py3-none-any.whl").write_bytes(b"wheel")
-    (dist / "oncecall-0.1.0.tar.gz").write_bytes(b"sdist")
+    (dist / "oncecall_mcp-0.1.0-py3-none-any.whl").write_bytes(b"wheel")
+    (dist / "oncecall_mcp-0.1.0.tar.gz").write_bytes(b"sdist")
     (dist / ".gitignore").write_text("*")
     text = rv.notes(dist, root)
-    assert "uvx oncecall@0.1.0 demo" in text
-    assert f"{hashlib.sha256(b'wheel').hexdigest()}  oncecall-0.1.0-py3-none-any.whl" in text
-    assert f"{hashlib.sha256(b'sdist').hexdigest()}  oncecall-0.1.0.tar.gz" in text
+    assert "uvx oncecall-mcp@0.1.0 demo" in text
+    assert f"{hashlib.sha256(b'wheel').hexdigest()}  oncecall_mcp-0.1.0-py3-none-any.whl" in text
+    assert f"{hashlib.sha256(b'sdist').hexdigest()}  oncecall_mcp-0.1.0.tar.gz" in text
     assert ".gitignore" not in text
 
 
@@ -84,7 +85,7 @@ def test_readme_shows_no_install_from_pypi_before_a_verified_release() -> None:
     table = (ROOT / "docs" / "RELEASES.md").read_text().split("## Verified releases", 1)[1]
     verified = re.findall(r"^\| (\d+\.\d+\.\d+) \|", table, re.M)
     readme = (ROOT / "README.md").read_text()
-    install = r"(?:pip install|uvx|uv tool install) (?:-U )?oncecall\b(?:@|==)?([\d.]*)"
+    install = r"(?:pip install|uvx|uv tool install) (?:-U )?oncecall(?:-mcp)?\b(?:@|==)?([\d.]*)"
     from_pypi = re.findall(install, readme)
     if not verified:
         assert not from_pypi, "README installs from PyPI before a verified release"

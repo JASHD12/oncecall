@@ -45,7 +45,7 @@ def main() -> int:
     commands = readme_commands()
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["uv", "build", "-q", "--wheel", "--out-dir", tmp, str(ROOT)], check=True)
-        wheel = next(Path(tmp).glob("oncecall-*.whl")).name
+        wheel = next(Path(tmp).glob("oncecall_mcp-*.whl")).name
         script = [c if not SOURCE.search(c) else SOURCE.sub(f"/w/{wheel}", c) for c in commands]
         shell = "set -e\npip install -q --root-user-action=ignore uv\n" + "\n".join(script)
         docker = ["docker", "run", "--rm", "-v", f"{tmp}:/w:ro"]
