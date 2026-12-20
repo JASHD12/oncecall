@@ -1,6 +1,6 @@
 [project]
 name = "oncecall-mcp"
-version = "0.0.1"
+version = "0.1.0"
 description = "Tests whether a retried AI-agent tool call repeats its side effect"
 readme = "README.md"
 requires-python = ">=3.12"

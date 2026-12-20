@@ -6,7 +6,7 @@ title: "oncecall: tests whether a retried AI-agent tool call repeats its side ef
 authors:
   - name: "JASHD12"
 license: MIT
-version: "0.0.1"
+version: "0.1.0"
 repository-code: "https://github.com/JASHD12/oncecall"
 abstract: >-
   A checker that makes an MCP tool server lose a response and retry, then counts the

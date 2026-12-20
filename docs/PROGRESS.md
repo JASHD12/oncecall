@@ -4,6 +4,9 @@
 
 ## Done log
 
+- 2026-12-20 Release rehearsal passed: `oncecall-mcp` 0.0.1 on TestPyPI, installed and
+  run in a clean container (release run 50674901053). Version 0.1.0 prepared; the tag
+  waits for the owner.
 - 2026-12-20 PyPI refused the name `oncecall`; at the owner's choice the distribution is
   `oncecall-mcp` (command, import package and every address unchanged): `pyproject.toml`,
   `uv.lock`, `release.yml`, the wheel globs in the scripts, release notes and tests.

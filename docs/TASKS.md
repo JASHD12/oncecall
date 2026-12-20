@@ -616,7 +616,11 @@ the third issue).
   (limit 30 s, enforced in CI job `package`).
 - [!] T171: Release pipeline (this carries out T085). On PyPI the package is
   `oncecall-mcp` since 2026-12-20 (PyPI refuses `oncecall`; command unchanged,
-  docs/DECISIONS.md). `release.yml` in the public copy:
+  docs/DECISIONS.md). Rehearsal 2026-12-20 (run 50674901053, second attempt after the
+  owner fixed the TestPyPI publisher): `oncecall-mcp` 0.0.1 on TestPyPI (wheel and
+  sdist), installed from there in a clean container, `oncecall demo` printed 2 payments
+  without and 1 with oncecall. Action pins all current; version set to 0.1.0. Next: the
+  tag `v0.1.0` (owner's go-ahead), then the owner approves `testpypi` and `pypi`. `release.yml` in the public copy:
   build, publish with PyPI Trusted Publishing (no token), GitHub environment `pypi` so
   every release needs the owner's click; TestPyPI rehearsal first; one version source;
   checksums in the release notes; a job after the release installs from PyPI in a clean
