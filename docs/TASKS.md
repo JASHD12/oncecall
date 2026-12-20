@@ -253,7 +253,10 @@ A task is ticked only when its "Done when" checks were run and passed.
   Result: `prep/oncecall-explain-back.md` (M0–M8, ten each), `prep/interview-30.md`,
   `prep/pitch.md` (only confirmed facts; gaps bracketed for QUESTIONS.md A2).
 - [!] T085: Publish to the package index. BLOCKED(needs H7)
-- [!] T086: Make the repository public. BLOCKED(needs H11)
+- [x] T086: Make the repository public.
+  Result (2026-12-18): done by T102 as a public copy (`JASHD12/oncecall`, M11) rather
+  than by opening this repository. What H11 still governs: the two libraries stay
+  unnamed (`ONCECALL_NAME_LIBRARIES` unset) until H12 + 14 days.
 - [!] T087: Launch. BLOCKED(needs H9)
 
 ## M9. Operation

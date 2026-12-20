@@ -4,6 +4,9 @@
 
 ## Done log
 
+- 2026-12-20 T086 recorded as done by T102. No other task is ready: the rest wait for
+  owner items (H7, H8, H9, H12, H13, H18, H24, H26, H29), for a month of probes
+  (T090, from 2027-01-18) or for the launch (T191, T192, T186).
 - 2026-12-18 T202. Release 44c4fc0 passed CI, deployed to Pages and the Space,
   and passed the Pages browser run. The Space returned the host page title after
   repeated navigations in the full suite. Isolated title and menu checks passed.
