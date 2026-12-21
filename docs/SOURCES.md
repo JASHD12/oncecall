@@ -2,6 +2,7 @@
 
 | Fact | Source | Read on |
 |---|---|---|
+| Pages Direct Upload uses a Pages edit token, account ID, project name and static output directory | [Cloudflare CI guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/) and [Wrangler action](https://github.com/cloudflare/wrangler-action/tree/953926a2e2182532811c01a25e53647d93bf07c0) | 2026-12-21 |
 | MCP 2026-07-28: stateless; broken stream loses the request, client re-issues with a new id | https://modelcontextprotocol.io/specification/2026-07-28/changelog.md | 2026-12-15 |
 | Cancellation: HTTP disconnect is cancellation; stdio sends `notifications/cancelled`; requests SHOULD have timeouts | https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation.md | 2026-12-15 |
 | Annotations untrusted unless from trusted servers; MRTR retry uses a different JSON-RPC id | https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md | 2026-12-15 |

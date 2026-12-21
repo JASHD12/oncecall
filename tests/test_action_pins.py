@@ -66,7 +66,8 @@ def _script():  # type: ignore[no-untyped-def]
 def test_the_refresh_script_reads_every_pin_once() -> None:
     """T194: with no Dependabot, scripts/action_pins.py refreshes the pins by hand."""
     found = _script().pins(_files())
-    assert len(found) == 8
+    assert len(found) == 9
+    assert "cloudflare/wrangler-action" in found
     assert all(len(sha) == 40 for sha, _ in found.values())
 
 

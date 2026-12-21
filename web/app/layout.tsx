@@ -10,10 +10,11 @@ const repo = data.project.repository;
 const DESCRIPTION =
   "When an AI agent's tool call fails and is retried, does the payment go out twice? oncecall tests MCP servers and agent frameworks for repeated side effects, and keeps retried calls to one effect.";
 
-// Link previews need absolute addresses: the canonical one is the Pages site of the
-// repository (site.json, `project.site`), wherever this copy is served from.
+// The root export has its own preview image. Keep the GitHub Pages subpath for
+// builds that use the published repository address.
+const site = process.env.NEXT_PUBLIC_SITE_URL || data.project.site;
 export const metadata: Metadata = {
-  metadataBase: data.project.site ? new URL(`${data.project.site}/`) : undefined,
+  metadataBase: site ? new URL(`${site.replace(/\/+$/, "")}/`) : undefined,
   title: { default: "oncecall: did your AI agent just do that twice?", template: "%s · oncecall" },
   description: DESCRIPTION,
   openGraph: {

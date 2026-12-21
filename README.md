@@ -8,7 +8,7 @@
 **Did your AI agent just run that action twice?** Test whether an interrupted tool call
 is safe to retry.
 
-[Replay the payment](https://jashd12.github.io/oncecall/) · [Inspect the benchmark](https://jashd12.github.io/oncecall/explore/) · [Engineering decisions](https://jashd12.github.io/oncecall/review/)
+[**Replay the simulated payment**](https://oncecall.pages.dev/) · [Try the playground](https://oncecall.pages.dev/playground/) · [Inspect the benchmark](https://oncecall.pages.dev/explore/) · [Engineering decisions](https://oncecall.pages.dev/review/)
 
 ![A terminal: oncecall demo shows a retried payment made twice, then once through the oncecall proxy; oncecall check prints a result table for a simulated payments server](docs/media/terminal.svg)
 
@@ -56,7 +56,7 @@ of guessing. Run `check` only against test instances: it really calls the write 
 More: the [audit of open-source MCP servers](docs/AUDIT.md), a field guide for
 server authors, [make a write tool safe to retry](docs/guide/README.md), the
 [method and its limits](docs/DESIGN.md), and a guided tour of the same story on the
-[demo site](https://jashd12.github.io/oncecall/tour/). Every number above is computed from
+[demo site](https://oncecall.pages.dev/tour/). Every number above is computed from
 the stored results by `uv run oncecall site-data`, and a test fails if this file and the
 results disagree. Status: research prototype, not yet on the package index (the
 recording above was made by `scripts/record_terminal.py` from a real run).
@@ -64,12 +64,10 @@ recording above was made by `scripts/record_terminal.py` from a real run).
 ## Try it
 
 - **In CI**, with the GitHub Action in `action.yml` (below, "Checking an MCP server").
-- **On the demo site**: a guided demo, the results explorer (`/explore`), the
-  playground and practice MCP servers to point the checker or your own agent at. The
-  site and the API run as one container (`docker/space.Dockerfile`, tested in CI) for
-  a Hugging Face Space, and the same pages on
-  [GitHub Pages](https://jashd12.github.io/oncecall/) play recorded runs while the
-  Space sleeps (docs/OPERATIONS.md).
+- **On the [live demo site](https://oncecall.pages.dev/)**, replay a recorded trace,
+  explore the results, or run a simulated scenario in the playground. Cloudflare
+  Pages serves the site and the playground calls the existing Hugging Face API.
+  Recorded examples work while the API warms up. [GitHub Pages mirror](https://jashd12.github.io/oncecall/) · [Deployment guide](docs/OPERATIONS.md)
 - **The data**: every result as JSON lines with a data card, in the
   [dataset on the Hugging Face Hub](https://huggingface.co/datasets/Jash700/oncecall-runs)
   (`make dataset` builds the same files; `make dataset-check` recomputes the numbers
