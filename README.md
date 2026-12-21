@@ -237,6 +237,15 @@ claims the operation in a store before it forwards the call, and settles it afte
 A retry of the same operation gets the stored result instead of a second effect. When
 it cannot tell whether a call ran, it holds the call and says so, rather than guess.
 
+> **Known problems in `0.1.0`, to be fixed in `0.1.1`.** A server may act and then answer
+> with an error, for example after a time-out of its own. By default the proxy takes an
+> error answer as "nothing happened", so a retry can repeat the effect. With
+> `offers = "read_back"` it can also misread the look-up: an answer in words such as "no
+> payment found" counts as found, and a look-up that fails counts as not found. Until
+> `0.1.1`, set `error_means = "ambiguous"` for every protected tool, and use
+> `offers = "keys"` or `"neither"`. Calls with an unclear outcome, ordinary refusals
+> included, are then held for a person.
+
 ```bash
 uv run oncecall world --service payments --mode keys --transport http --port 8000
 uv run oncecall proxy --config docs/examples/proxy-payments.toml \

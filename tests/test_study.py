@@ -13,7 +13,10 @@ def test_every_milestone_has_a_page_with_questions() -> None:
     tasks = (ROOT / "docs" / "TASKS.md").read_text(encoding="utf-8")
     # M9 (operation), M10 (owner extras, documented in their own files) and M17 (this
     # wrap-up) have no study page.
-    found = set(re.findall(r"^## (M\d+)\b", tasks, flags=re.M))
+    sections = re.split(r"^## (?=M\d+\b)", tasks, flags=re.M)[1:]
+    # A planned milestone without a finished task has nothing to study yet.
+    begun = [s for s in sections if re.search(r"^- \[x\] ", s, flags=re.M)]
+    found = {s.split(".", 1)[0] for s in begun}
     milestones = sorted(found - {"M9", "M10", "M17"})
     assert milestones, "no milestones found in TASKS.md"
     for m in milestones:

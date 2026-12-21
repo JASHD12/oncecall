@@ -18,8 +18,8 @@ The owner asked three things.
    for a Docker Space, 2 USD of inference credits a month for open models, dataset
    hosting and custom domains. That removes the need for a paid server (owner item H7,
    hosting part).
-3. **Features for live users**, so that a hiring manager for AI, ML, data science or
-   software roles can try it live in two minutes, and so that engineers can really use it.
+3. **Features for live users**, so that anyone can try it live in two minutes, and so that
+   engineers can really use it.
 
 Owner's decisions (2026-12-16):
 - **Public route: a clean copy now.** A new public repository from a cleaned snapshot

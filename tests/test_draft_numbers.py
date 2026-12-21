@@ -87,3 +87,13 @@ def test_overlapping_claims_cover_one_phrase(tmp_path: Path) -> None:
     claims = CLAIMS + claim.format("2 of", "audit.summary.repeats, no claim")
     claims += claim.format("of 3 servers", "audit.summary.targets")
     assert run(tmp_path, "In 2 of 3 servers, then 14 days.\n", claims=claims) == []
+
+
+def test_a_work_plan_is_no_draft_but_its_names_still_count(tmp_path: Path) -> None:
+    folder = make(tmp_path, "Of 3 servers.\n")
+    plan = folder / next(iter(un.WORK_PLANS))
+    plan.write_text("Run 5000 seeds.\n")
+    assert un.check(folder, SITE, tmp_path / "d.toml") == []
+    plan.write_text("Unlike hidden_lib.\n")
+    problems = un.check(folder, SITE, tmp_path / "d.toml")
+    assert any("may not be named" in p for p in problems)

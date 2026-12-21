@@ -1,9 +1,14 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** no active development. Open tasks wait for the owner (H7, H9, H12, H13, H17, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** nothing; the next session starts with M21 (T203). Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2026-12-21 Planned M21 to M26 at the owner's request (`docs/TASKS.md`,
+  `docs/DECISIONS.md`): a review of 0.1.0 found twelve defects in the proxy, the decorator
+  and the checker, reproduced in memory except one that was read in the code. The README
+  names the known problems and the settings that avoid them. No product code changed.
+- 2026-12-20 Release 0.1.0: `oncecall-mcp` on PyPI and a GitHub release (run 50678805154).
 - 2026-12-20 The tag push was refused by the session's GitHub proxy (403); `release.yml`
   now tags and releases from Run workflow with "release" ticked, so the owner needs no
   terminal.
@@ -39,8 +44,8 @@
   (run 50295278313) success. Live check: `web/e2e/layout.spec.ts` 4 passed against
   https://jashd12.github.io/oncecall/; `og:image` resolves (200, image/png); the tour
   played live runs from the Space (2, 1, 1 payments; none recorded).
-- 2026-12-18 M19 (T195 to T200), at the owner's request ("no hiring manager or visitor
-  would use the site"): a landing page with an animated before/after from the recorded
+- 2026-12-18 M19 (T195 to T200), at the owner's request (a site that
+  visitors would use): a landing page with an animated before/after from the recorded
   runs, results as bars, a framework matrix and a library grid, a demo that plays by
   itself, the other pages on shared components, a phone menu (the old header ran off a
   375 px screen), link previews (`web/public/og.png` from `web/scripts/og-image.mjs`),
@@ -182,8 +187,8 @@
   `bench run --adapter` and `--retry-errors`.
 - 2026-12-16 T083: write-up draft, launch pack and demo script in the private
   repository's `launch/`.
-- 2026-12-16 T084: explain-back questions, 30 interview questions and the pitch in the
-  private repository's `prep/`.
+- 2026-12-16 T084: question sets for each milestone in the private repository's
+  `prep/`.
 - 2026-12-16 T082: study pack in `docs/study/` (exercises, design walkthrough,
   alternatives, library comparison, one page per milestone).
 - 2026-12-16 T081: README opens with one sentence and three generated result lines;

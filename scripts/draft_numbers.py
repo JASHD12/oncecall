@@ -6,7 +6,8 @@ header naming the server, version and repeated cases; those must be exactly the
 audit's repeated cases, one note per server. Every other
 number in a draft's prose must sit inside a claim of `claims.toml`, whose value is read
 from site.json, or inside an `allow` entry (a number that is not a result, such as the
-14-day wait). Code, links, dates, versions and issue numbers are not results.
+14-day wait). Code, links, dates, versions and issue numbers are not results. A work plan
+(`WORK_PLANS`) is not a draft: only its names are checked.
 
 Prints OK, or one line per problem and exits 1. Without the folders (the public copy)
 there is nothing to check.
@@ -26,6 +27,10 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = [ROOT / "outreach" / "upstream", ROOT / "launch"]
 SITE = ROOT / "web" / "data" / "site.json"
 DISCLOSURE = ROOT / "audit" / "disclosure.toml"
+
+#: Work plans for the next session. They are kept in `launch/` because it is never exported
+#: and are never posted, so their numbers are not results. Hidden names still count.
+WORK_PLANS = {"HANDOVER_M21.md"}
 
 NOT_RESULTS = [
     r"```.*?```",  # code blocks
@@ -138,6 +143,8 @@ def check(folder: Path, site: dict[str, Any], disclosure: Path) -> list[str]:
         found = [n for n in hidden if n in text.lower()]
         if found:
             problems.append(f"{rel}: names {found[0]!r}, which may not be named yet (H12)")
+        if rel in WORK_PLANS:
+            continue
         fields, body = header(text)
         if "server" in fields:
             server = fields["server"]

@@ -1,7 +1,7 @@
 # System design: make agent actions safe to retry at scale
 
-The interview question, answered in the order an interviewer usually pushes. Each step
-points to where oncecall does it, so you can show code rather than only talk.
+The design question, answered in the order it usually unfolds. Each step points to where
+oncecall does it, so every answer can be checked in the code.
 
 ## 1. Pin down the problem
 

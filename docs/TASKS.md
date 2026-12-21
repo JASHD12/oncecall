@@ -250,8 +250,8 @@ A task is ticked only when its "Done when" checks were run and passed.
   gated on H11/H12, metrics sheet, two-minute demo script); the owner posts.
 - [x] T084: Explain-back questions per milestone in the private repository's `prep/`
   (D2). Done when: each milestone has ten questions with honest answers.
-  Result: `prep/oncecall-explain-back.md` (M0–M8, ten each), `prep/interview-30.md`,
-  `prep/pitch.md` (only confirmed facts; gaps bracketed for QUESTIONS.md A2).
+  Result: `prep/oncecall-explain-back.md` (M0–M8, ten each) and two further private
+  files (only confirmed facts).
 - [!] T085: Publish to the package index. BLOCKED(needs H7)
 - [x] T086: Make the repository public.
   Result (2026-12-18): done by T102 as a public copy (`JASHD12/oncecall`, M11) rather
@@ -981,3 +981,82 @@ dependency, the e2e test ids stay.
   the public export against the release inputs.
 - [x] T202: Check each layout at seven sizes without loading the same route seven times.
   Require the real product notice on every route, including the hosted Space.
+
+## M21. Right with real servers (version 0.1.1; found on 2026-12-21)
+
+A review of 0.1.0 in front of servers that answer the way common MCP servers do found twelve
+defects in the proxy, the decorator and the checker. Each one gets a failing test first and
+a line in `docs/BUGS_FOUND.md`. The settings that avoid them until 0.1.1 are in the README's
+proxy section.
+
+- [ ] T203: Conclude only what is known. An error answer is no longer proof that nothing
+  happened (`error_means` defaults to `ambiguous`; `rejected_text` names the errors that are
+  proof). A look-up says found, not found or unclear, and unclear is held. Arguments are
+  checked against the tool's schema before anything is sent. A refused call can be
+  corrected, in the proxy and in `@once`. Done when: none of these cases gives a second
+  effect or a false success, and 5,000 seeds per mode show no violation.
+- [ ] T204: The proxy in front of a whole server: resources, prompts, instructions and all
+  tool pages pass through; an error on one call no longer closes the shared connection; a
+  server that is down is waited for. Done when: a test restarts a stdio and an HTTP server
+  behind a running proxy.
+- [ ] T205: What an operator needs: `pending` lists held calls with their tool, `approve` and
+  `release` take a unique key prefix, approvals live in Postgres when the store does, old
+  finished records can be purged (`retention_days`). Done when: `scripts/proxy_e2e.sh` holds,
+  lists and releases a call with SQLite and with Postgres.
+- [ ] T206: The checker reads once more after the retry. If the answer changes with no call in
+  between, the verdict is `error`, not `repeats`. All pages of the tool list are read. Done
+  when: the audit has run again and every published row is confirmed or corrected.
+- [ ] T207: The audited cases with the proxy in front, plan written first
+  (`audit/PROXY_ROUND.md`). Done when: the result file is stored and shown with its limit (a
+  second identical call on purpose is treated as a retry).
+- [ ] T208: After the first release: the row for 0.1.0 in `docs/RELEASES.md`, install lines
+  from PyPI, the Action example pinned to a version, and 0.1.1 prepared with notes that say
+  what 0.1.0 got wrong (H34). Done when: `uvx oncecall-mcp@0.1.1 demo` works.
+
+## M22. A clearer site
+
+- [ ] T209: Colours that meet the contrast rule, dark mode, and the other accessibility
+  findings. Done when: an automatic check finds no violation on any page, on a phone and a
+  laptop screen, light and dark.
+- [ ] T210: A shorter menu with the current page marked, and one page, `/try/`, that lists
+  everything a visitor can try and says what works offline.
+- [ ] T211: A shorter home page (at most about 450 words), with a link to the builder's GitHub
+  profile.
+- [ ] T212: The results as charts with their 95% intervals; the tables stay, folded and
+  sortable.
+- [ ] T213: The other pages on phones, the practice command from PyPI, the logo in the preview
+  image, and a check that every internal link resolves.
+- [ ] T214: The demo server under visitors: compression, caching, limits that forget idle
+  clients, and a load test against a local container only.
+
+## M23. You are the agent
+
+- [ ] T215: Six short rounds in which the visitor plays the agent after a time-out. Every path
+  is played against the simulated services and stored by `oncecall site-data`. Done when: a
+  test compares a fresh build with the stored file.
+- [ ] T216: The page `/decide/`: the service's record appears after the last move, next to what
+  the recorded model did and what oncecall does. Done when: it works offline, by keyboard and
+  with a screen reader.
+- [ ] T217: Ready for the launch: the live checks pass, and the drafts name the new page.
+
+## M24. Code base (after the launch)
+
+- [ ] T218: The API in routers with typed answers, and TypeScript types generated from them.
+- [ ] T219: The command line in modules, behind a snapshot test of every `--help`.
+- [ ] T220: More gates in CI: complexity, coverage, ESLint, front-end unit tests, Python 3.13.
+
+## M25. More to try live (after the launch)
+
+- [ ] T221: Test your own agent: a practice bank that pays and then reports a time-out, with
+  its record shown live, first without and then with the proxy.
+- [ ] T222: Break the protocol: switch off one safety rule and watch the simulator find the
+  schedule that pays twice; the same seed replays on the command line.
+- [ ] T223: Check your own tools: paste a tool list and see which write tools can be retried
+  safely. No call to any other server, nothing stored; also offline with `oncecall init`.
+- [ ] T224: All recorded episodes of the replication, readable one by one in the explorer.
+- [ ] T225: The live model in the playground. BLOCKED(needs H18)
+
+## M26. Release 0.2.0
+
+- [ ] T226: Release 0.2.0 (H36), the README and the engineering page point to the new pages,
+  one study page per feature.
