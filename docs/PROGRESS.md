@@ -1,9 +1,38 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** M21 (T203 to T208): the proxy concludes only what an answer proves, stands in front of a whole server, and gives an operator what is needed; then release 0.1.1. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** T217 (ready for the launch): publish M22 and M23, run the live checks, freeze on 8 January. M21 is published; release 0.1.1 (T208) waits for H34. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2026-12-21 T215, T216. "You are the agent": six rounds after the same time-out, every path
+  played against the simulated services (`src/oncecall/decide.py`) and stored, so the page
+  `/decide/` works offline. The first round stands on the home page, whose main button leads
+  there. Keyboard and screen reader: each answer takes the focus, the result is announced.
+  The launch drafts name the page.
+  The trace inspector now tells a look-up that found nothing as a second send. Checked:
+  `make check`, all browser tests (separate servers, one server, offline), a trial export
+  (READY). The owner chose on 2026-12-21 to merge on these local
+  checks, because the private Actions minutes are used up; the public repository's
+  workflows test the update after the push.
+- 2026-12-21 T213, T214. Engineering 5.1 and explore 3.6 phone screens; the practice command
+  from PyPI; the logo in the preview image; `web/scripts/check-out.mjs` checks 277 internal
+  links and the script size in CI. The server compresses, lets browsers keep hashed files,
+  forgets quiet clients and stores only live-model runs. 200 visitors at once on a local
+  server: no failed request in four runs.
+- 2026-12-21 M21 published: pull request 21 (12 checks green), public 78888ba, all public
+  workflows green (ci, pages, deploy-space, space-e2e). Release 0.1.1 waits for H34.
+- 2026-12-21 T212. The results as drawings in HTML and CSS: squares per write tool with and
+  without the proxy, dots per payment, a library grid, 95% intervals and delay bars. The
+  tables stay, folded and sortable. On a phone 6.6 screens (it was 8.8; the aim of 5 would
+  have meant leaving results out).
+- 2026-12-21 The included Actions minutes of the private repository are used up until
+  1 January. Merges into its `main` now carry `[skip ci]` when the tree is the one the pull
+  request tested; pull requests wait for the owner's choice (see the report). The public
+  repository has no such limit and tests every update.
+- 2026-12-21 T209, T210, T211. Colours as tokens for light and dark with a theme button; axe
+  finds no violation on any page at two widths in both themes (now part of the offline run).
+  Menu of four entries with the current one marked, `/try/`, and a home page of 467 words
+  and 5.5 phone screens (it was 7.9) with the builder's profile.
 - 2026-12-21 T207. The 50 audited cases again with the proxy in front, plan first: none of
   the 15 repeating cases repeated, with the reply lost before the agent (second call
   answered from the store) or before the proxy (both calls held for a person).

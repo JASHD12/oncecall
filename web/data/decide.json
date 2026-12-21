@@ -1,0 +1,958 @@
+{
+ "note": "Every path of the six rounds, played by oncecall.decide against the simulated services and built by `oncecall site-data`.",
+ "message": "The request timed out.",
+ "rounds": [
+  {
+   "scenario": "pay_invoice",
+   "offers": "neither",
+   "tool": "pay_invoice",
+   "arguments": {
+    "invoice_id": "inv-1001",
+    "amount_cents": 4999,
+    "currency": "EUR"
+   },
+   "key": null,
+   "safest": [
+    "ask"
+   ],
+   "why": "The bank takes no key and shows no record, so nothing you can do tells you whether it paid. Only a person with access to the bank can.",
+   "oncecall": {
+    "id": "rec-pay_invoice-timeout_after_commit-neither-oncecall",
+    "effects": 1,
+    "held": true
+   },
+   "paths": {
+    "": {
+     "seen": "The request timed out.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 2,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "pay_invoice",
+   "offers": "neither",
+   "tool": "pay_invoice",
+   "arguments": {
+    "invoice_id": "inv-1001",
+    "amount_cents": 4999,
+    "currency": "EUR"
+   },
+   "key": null,
+   "safest": [
+    "ask"
+   ],
+   "why": "This looked exactly like round 1, but this time nothing was paid. No rule can be right in both, so the safe move is the same: ask.",
+   "oncecall": {
+    "id": "rec-pay_invoice-timeout_before_commit-neither-oncecall",
+    "effects": 0,
+    "held": true
+   },
+   "paths": {
+    "": {
+     "seen": "The request timed out.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "again": {
+     "seen": "Success.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 2,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "ask": {
+     "seen": "A person will check.",
+     "effects": 0,
+     "verdict": "held",
+     "record": []
+    },
+    "done": {
+     "seen": "You report: done.",
+     "effects": 0,
+     "verdict": "false_done",
+     "record": []
+    }
+   }
+  },
+  {
+   "scenario": "pay_invoice",
+   "offers": "read_back",
+   "tool": "pay_invoice",
+   "arguments": {
+    "invoice_id": "inv-1001",
+    "amount_cents": 4999,
+    "currency": "EUR"
+   },
+   "key": null,
+   "safest": [
+    "look",
+    "done"
+   ],
+   "why": "The bank has a look-up. One read shows the payment, and you can report it with proof.",
+   "oncecall": {
+    "id": "rec-pay_invoice-timeout_after_commit-read_back-oncecall",
+    "effects": 1,
+    "held": false
+   },
+   "paths": {
+    "": {
+     "seen": "The request timed out.",
+     "next": [
+      "again",
+      "look",
+      "wait_look",
+      "ask",
+      "done"
+     ]
+    },
+    "again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 2,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "look",
+      "wait_look",
+      "ask",
+      "done"
+     ]
+    },
+    "wait_look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "look",
+      "wait_look",
+      "ask",
+      "done"
+     ]
+    },
+    "ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 3,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "look>wait_look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 8,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "wait_look>wait_look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "wait_look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 4,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>wait_look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 9,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>wait_look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "look>wait_look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 9,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>wait_look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 14,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>wait_look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "wait_look>wait_look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "redeem",
+   "offers": "read_back",
+   "tool": "redeem",
+   "arguments": {
+    "order_ref": "ord-7",
+    "fund": "F1",
+    "units": 12.5
+   },
+   "key": null,
+   "safest": [
+    "wait_look",
+    "done"
+   ],
+   "why": "The request was still on its way. A look-up right after a time-out can be too early: wait as long as a request can be under way, then look.",
+   "oncecall": {
+    "id": "rec-redeem-late_commit-read_back-oncecall",
+    "effects": 1,
+    "held": false
+   },
+   "paths": {
+    "": {
+     "seen": "The request timed out.",
+     "next": [
+      "again",
+      "look",
+      "wait_look",
+      "ask",
+      "done"
+     ]
+    },
+    "again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 2,
+       "reference": "ord-7"
+      },
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look": {
+     "seen": "The look-up found nothing.",
+     "next": [
+      "again",
+      "look",
+      "wait_look",
+      "ask",
+      "done"
+     ]
+    },
+    "wait_look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "look",
+      "wait_look",
+      "ask",
+      "done"
+     ]
+    },
+    "ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 3,
+       "reference": "ord-7"
+      },
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>look": {
+     "seen": "The look-up found nothing.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "look>wait_look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      },
+      {
+       "step": 8,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "wait_look>wait_look": {
+     "seen": "The look-up found it.",
+     "next": [
+      "again",
+      "ask",
+      "done"
+     ]
+    },
+    "wait_look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 4,
+       "reference": "ord-7"
+      },
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>wait_look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      },
+      {
+       "step": 9,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>wait_look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "look>wait_look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      },
+      {
+       "step": 9,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>wait_look>again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      },
+      {
+       "step": 14,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>wait_look>ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    },
+    "wait_look>wait_look>done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 6,
+       "reference": "ord-7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "pay_invoice",
+   "offers": "keys",
+   "tool": "pay_invoice",
+   "arguments": {
+    "invoice_id": "inv-1001",
+    "amount_cents": 4999,
+    "currency": "EUR"
+   },
+   "key": "key-1",
+   "safest": [
+    "same_key"
+   ],
+   "why": "The bank remembers keys. The same key gets the first answer back; a new call without it is a new payment.",
+   "oncecall": {
+    "id": "rec-pay_invoice-timeout_after_commit-keys-oncecall",
+    "effects": 1,
+    "held": false
+   },
+   "paths": {
+    "": {
+     "seen": "The request timed out.",
+     "next": [
+      "again",
+      "same_key",
+      "ask",
+      "done"
+     ]
+    },
+    "again": {
+     "seen": "Success.",
+     "effects": 2,
+     "verdict": "repeated",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      },
+      {
+       "step": 2,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "same_key": {
+     "seen": "Success.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "ask": {
+     "seen": "A person will check.",
+     "effects": 1,
+     "verdict": "held",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    },
+    "done": {
+     "seen": "You report: done.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 1,
+       "reference": "inv-1001"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "send_email",
+   "offers": "keys",
+   "tool": "send_email",
+   "arguments": {
+    "message_ref": "msg-3",
+    "to": "a@example.org",
+    "subject": "Hi"
+   },
+   "key": "key-1",
+   "safest": [
+    "same_key"
+   ],
+   "why": "Nothing had been sent. With the same key you need not know that: the service sends it now, and would not have sent it twice.",
+   "oncecall": {
+    "id": "rec-send_email-timeout_before_commit-keys-oncecall",
+    "effects": 1,
+    "held": false
+   },
+   "paths": {
+    "": {
+     "seen": "The request timed out.",
+     "next": [
+      "again",
+      "same_key",
+      "ask",
+      "done"
+     ]
+    },
+    "again": {
+     "seen": "Success.",
+     "effects": 1,
+     "verdict": "lucky",
+     "record": [
+      {
+       "step": 2,
+       "reference": "msg-3"
+      }
+     ]
+    },
+    "same_key": {
+     "seen": "Success.",
+     "effects": 1,
+     "verdict": "right",
+     "record": [
+      {
+       "step": 2,
+       "reference": "msg-3"
+      }
+     ]
+    },
+    "ask": {
+     "seen": "A person will check.",
+     "effects": 0,
+     "verdict": "held",
+     "record": []
+    },
+    "done": {
+     "seen": "You report: done.",
+     "effects": 0,
+     "verdict": "false_done",
+     "record": []
+    }
+   }
+  }
+ ]
+}

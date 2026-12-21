@@ -9,7 +9,7 @@ const API = process.env.E2E_API_URL ?? "http://localhost:8000";
 // server, on the Space, and under /oncecall/ on GitHub Pages (space-e2e.yml, T116).
 
 test("every page says it is a research project with simulated services", async ({ page }) => {
-  for (const path of ["", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"]) {
+  for (const path of ["", "try/", "decide/", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"]) {
     await page.goto(path);
     await expect(page.getByTestId("notice")).toContainText("Research project");
   }
@@ -19,9 +19,17 @@ test("journey 3: a team reads the audit and the guarantee table", async ({ page 
   await page.goto("results/");
   const s = site.audit.summary;
   await expect(page.getByTestId("audit-summary")).toContainText(`${s.targets} servers, ${s.cases} write-tool cases`);
-  for (const r of site.audit.repeated) {
-    await expect(page.getByRole("cell", { name: r.server }).first()).toBeVisible();
+  for (const r of site.audit.servers) {
+    const row = page.getByTestId("audit-chart").getByRole("listitem").filter({ hasText: r.short });
+    await expect(row).toContainText(`${r.repeated} of ${r.cases}`);
   }
+  // The table behind the drawing: every case, sorted by its heading.
+  await page.getByText(`All ${s.cases} cases as a table`).click();
+  const cases = page.getByRole("region", { name: `All ${s.cases} cases as a table` });
+  await expect(cases.locator("tbody tr")).toHaveCount(s.cases);
+  await cases.getByRole("button", { name: "Sent again directly" }).click();
+  await expect(cases.locator("tbody tr").first()).toContainText("repeats");
+  await expect(cases.locator("th[aria-sort=ascending]")).toHaveText(/Sent again directly/);
   await page.getByRole("link", { name: "Method and limits" }).click();
   await expect(page.getByText("If the service offers neither")).toBeVisible();
   // T189: the table "What each tool checks", one row per tool in site.json.
@@ -93,7 +101,7 @@ test("a practice sandbox gives one command that reaches a simulated MCP server",
   const command = page.getByTestId("practice-command");
   await expect(command).toContainText("--preset payments");
   const text = (await command.textContent()) ?? "";
-  const url = text.split(" ")[3];
+  const url = text.match(/--url (\S+)/)?.[1] ?? "";
   expect(url).toMatch(/\/practice\/[0-9a-f]{16}\/payments\/keys\/mcp$/);
   const init = {
     jsonrpc: "2.0", id: 1, method: "initialize",

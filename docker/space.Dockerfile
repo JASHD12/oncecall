@@ -30,4 +30,4 @@ ENV ONCECALL_STATIC_DIR=/app/site \
     ONCECALL_CLIENT_HEADER=x-forwarded-for \
     ONCECALL_API_ORIGINS=https://jashd12.github.io
 EXPOSE 7860
-CMD [".venv/bin/uvicorn", "--factory", "oncecall.api.app:app_from_env", "--host", "0.0.0.0", "--port", "7860"]
+CMD [".venv/bin/uvicorn", "--factory", "oncecall.api.app:app_from_env", "--host", "0.0.0.0", "--port", "7860", "--timeout-keep-alive", "60"]

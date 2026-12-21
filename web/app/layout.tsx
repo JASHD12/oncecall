@@ -5,6 +5,8 @@ import { NOTICE } from "@/lib/notice";
 import { data } from "@/lib/data";
 import { Container, GitHubIcon } from "@/components/ui";
 import { MobileMenu } from "@/components/MobileMenu";
+import { NavLinks, type NavItem } from "@/components/NavLinks";
+import { ThemeToggle, THEME_SCRIPT } from "@/components/ThemeToggle";
 
 const repo = data.project.repository;
 const DESCRIPTION =
@@ -28,18 +30,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0b1020" };
 
-const NAV = [
-  { href: "/tour/", label: "Demo" },
+const NAV: NavItem[] = [
+  { href: "/try/", label: "Try it", also: ["/decide/", "/tour/", "/playground/", "/trace/", "/explore/"] },
   { href: "/results/", label: "Results" },
-  { href: "/playground/", label: "Playground" },
   { href: "/guide/", label: "Guide" },
-  { href: "/review/", label: "Engineering" },
+  { href: "/review/", label: "Engineering", also: ["/method/"] },
 ];
 
 const FOOTER = [
   {
     title: "Try it",
     links: [
+      { href: "/try/", label: "Everything to try" },
+      { href: "/decide/", label: "You are the agent" },
       { href: "/tour/", label: "60-second demo" },
       { href: "/playground/", label: "Playground" },
       { href: "/trace/", label: "Trace inspector" },
@@ -59,61 +62,63 @@ const FOOTER = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col bg-white text-slate-800">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="flex min-h-screen flex-col bg-page text-body">
         <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-ink focus:p-3 focus:text-white">Skip to content</a>
-        <p role="note" data-testid="notice" className="bg-ink px-4 py-1.5 text-center text-xs text-slate-300">
+        <aside aria-label="Notice" data-testid="notice" className="bg-ink px-4 py-1.5 text-center text-xs text-slate-300">
           {NOTICE}
-        </p>
-        <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
+        </aside>
+        <header className="sticky top-0 z-40 border-b border-line bg-card/85 backdrop-blur">
           <Container className="flex h-14 items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-2 font-bold tracking-tight text-ink">
+            <Link href="/" className="flex items-center gap-2 font-bold tracking-tight text-heading">
               <Logo />
               oncecall
             </Link>
-            <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-ink">
-                  {n.label}
-                </Link>
-              ))}
+            <nav aria-label="Main" className="ml-auto hidden items-center gap-1 md:flex">
+              <NavLinks nav={NAV} className="rounded-md px-3 py-1.5 text-sm font-medium text-muted hover:bg-subtle hover:text-heading" />
               <a
                 href={repo}
-                className="ml-2 inline-flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-800"
+                className="ml-2 inline-flex items-center gap-2 rounded-lg bg-heading px-3 py-1.5 text-sm font-semibold text-page hover:opacity-90"
               >
                 <GitHubIcon /> GitHub
               </a>
             </nav>
-            <MobileMenu nav={NAV} repo={repo} />
+            <div className="flex items-center gap-1">
+              <ThemeToggle />
+              <MobileMenu nav={NAV} repo={repo} />
+            </div>
           </Container>
         </header>
         <main id="content" tabIndex={-1} className="flex-1 scroll-mt-16 focus:outline-none">{children}</main>
-        <footer className="mt-16 border-t border-slate-200 bg-slate-50">
-          <Container className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="space-y-2 lg:col-span-2">
-              <p className="flex items-center gap-2 font-bold text-ink">
+        <footer className="mt-8 border-t sm:mt-16 border-line bg-subtle">
+          <Container className="grid grid-cols-2 gap-8 py-8 sm:py-10 lg:grid-cols-4">
+            <div className="col-span-2 space-y-2">
+              <p className="flex items-center gap-2 font-bold text-heading">
                 <Logo /> oncecall
               </p>
-              <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+              <p className="hidden max-w-sm text-sm leading-relaxed text-muted sm:block">
                 Tests whether an interrupted AI-agent tool call is safe to retry, and keeps retried calls to one
                 effect where the service makes that possible. Open source, MIT.
               </p>
-              <a href={repo} className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-brand-600">
+              <a href={repo} className="inline-flex items-center gap-2 text-sm font-semibold text-heading hover:text-link">
                 <GitHubIcon /> Source code on GitHub
               </a>
               {data.project.dataset && (
-                <a href={data.project.dataset} className="block text-sm font-semibold text-ink hover:text-brand-600">
+                <a href={data.project.dataset} className="block text-sm font-semibold text-heading hover:text-link">
                   Results dataset on Hugging Face
                 </a>
               )}
             </div>
             {FOOTER.map((col) => (
               <div key={col.title}>
-                <p className="text-sm font-semibold text-ink">{col.title}</p>
+                <p className="text-sm font-semibold text-heading">{col.title}</p>
                 <ul className="mt-2 space-y-1.5">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="text-sm text-slate-600 hover:text-brand-600">
+                      <Link href={l.href} className="text-sm text-muted hover:text-link">
                         {l.label}
                       </Link>
                     </li>
@@ -122,7 +127,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             ))}
           </Container>
-          <Container className="border-t border-slate-200 py-4 text-xs text-slate-500">{data.licence}</Container>
+          <Container className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line py-4 text-xs text-muted">
+            <p>{data.licence}</p>
+            <p>
+              Built by{" "}
+              <a data-testid="builder" href={data.project.builder.url} className="font-semibold text-heading underline underline-offset-2 hover:text-link">
+                {data.project.builder.name}
+              </a>
+            </p>
+          </Container>
         </footer>
       </body>
     </html>

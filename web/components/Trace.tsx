@@ -23,7 +23,7 @@ export type TraceData = {
 };
 
 const labels: Record<string, string> = data.labels;
-const action = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-brand-500 hover:text-brand-700 disabled:opacity-45 disabled:cursor-not-allowed";
+const action = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-line bg-card px-3 text-sm font-semibold text-body shadow-sm hover:border-accent hover:text-link disabled:opacity-45 disabled:cursor-not-allowed";
 const sectionLabel = "text-xs font-bold uppercase tracking-wider";
 
 function ExportTrace({ t, step }: { t: TraceData; step: number }) {
@@ -66,7 +66,7 @@ function ExportTrace({ t, step }: { t: TraceData; step: number }) {
         </button>
         <button type="button" className={action} onClick={download}>Download JSON</button>
       </div>
-      <p role="status" className="text-sm text-slate-700">{status}</p>
+      <p role="status" className="text-sm text-body">{status}</p>
       {fallback && <input readOnly aria-label="Share link" className="w-full rounded border p-1 text-sm" value={fallback} onFocus={e => e.currentTarget.select()} />}
     </div>
   );
@@ -95,10 +95,10 @@ function Timeline({ t, initialStep }: { t: TraceData; initialStep: number }) {
 
   return (
     <Card flush className="min-w-0">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4 sm:px-6">
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-ink">Event inspector</h3>
-          <p className="mt-1 text-xs text-slate-600">Select an event or play the sequence. Playback speed is illustrative.</p>
+          <h3 className="text-xl font-bold tracking-tight text-heading">Event inspector</h3>
+          <p className="mt-1 text-xs text-muted">Select an event or play the sequence. Playback speed is illustrative.</p>
         </div>
         <ExportTrace t={t} step={index + 1} />
       </header>
@@ -106,35 +106,35 @@ function Timeline({ t, initialStep }: { t: TraceData; initialStep: number }) {
         <div className="grid min-w-0 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
           <div className="min-w-0 px-3 py-4 sm:p-6">
             <div className="mb-5 flex flex-wrap items-center gap-2">
-              <button type="button" className="min-h-10 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+              <button type="button" className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-strong disabled:opacity-50"
                 onClick={() => { if (!playing && index === last) setIndex(0); setPlaying(!playing); }}
                 disabled={last === 0}>
                 <span aria-hidden="true">{playing ? "Ⅱ" : "▶"} </span>{playing ? "Pause" : "Play"}
               </button>
               <button type="button" className={action} disabled={index === last} onClick={() => jump(index + 1)}>Step <span aria-hidden="true">→</span></button>
               <button type="button" className={action} onClick={() => jump(0)}>Restart</button>
-              <span className="ml-auto font-mono text-xs font-medium text-slate-600" data-testid="position">{index + 1} / {list.length}</span>
+              <span className="ml-auto font-mono text-xs font-medium text-muted" data-testid="position">{index + 1} / {list.length}</span>
             </div>
             <div className="grid grid-cols-3 gap-x-1 pl-6 sm:pl-9">
-              {lanes.map(lane => <span key={lane} className={`${sectionLabel} text-center text-slate-600`}>{lane}</span>)}
+              {lanes.map(lane => <span key={lane} className={`${sectionLabel} text-center text-muted`}>{lane}</span>)}
             </div>
             <div className="relative mt-2">
               <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 left-6 grid grid-cols-3 gap-x-1 sm:left-9">
-                {lanes.map(lane => <div key={lane} className="mx-auto border-l border-dashed border-slate-300" />)}
+                {lanes.map(lane => <div key={lane} className="mx-auto border-l border-dashed border-line-strong" />)}
               </div>
               <ol className="relative space-y-1" aria-label="Trace events">
                 {list.map((event, i) => {
                   const active = i === index;
                   const lane = event.lane === "Agent" ? "col-start-1" : event.lane === "Proxy" ? "col-start-2" : "col-start-3";
-                  const tone = event.lane === "Proxy" ? "bg-brand-50 text-brand-700 border-brand-200" : "bg-white text-slate-800 border-slate-300";
+                  const tone = event.lane === "Proxy" ? "bg-accent-soft text-link border-accent-line" : "bg-card text-body border-line-strong";
                   return (
                     <li key={i}>
                       <button type="button" onClick={() => jump(i)} aria-current={active ? "step" : undefined}
-                        data-testid="trace-event" aria-label={`Step ${i + 1}, ${event.lane}, ${event.label}`}
-                        className={`flex min-h-10 w-full items-center rounded-lg text-left hover:bg-brand-50 ${active ? "bg-brand-50 ring-1 ring-brand-200" : ""}`}>
-                        <span className="w-6 shrink-0 text-center font-mono text-xs text-slate-600 sm:w-9">{i + 1}</span>
+                        data-testid="trace-event"
+                        className={`flex min-h-10 w-full items-center rounded-lg text-left hover:bg-accent-soft ${active ? "bg-accent-soft ring-1 ring-accent-line" : ""}`}>
+                        <span className="w-6 shrink-0 text-center font-mono text-xs text-muted sm:w-9">{i + 1}</span>
                         <span className="grid min-w-0 flex-1 grid-cols-3 gap-x-1">
-                          <span className={`${lane} mx-auto w-full max-w-36 rounded-lg border px-0.5 py-2 text-center text-xs font-semibold [overflow-wrap:anywhere] sm:text-sm ${active ? "border-brand-600 bg-brand-600 text-white" : tone}`}>{event.label}</span>
+                          <span className={`${lane} mx-auto w-full max-w-36 rounded-lg border px-0.5 py-2 text-center text-xs font-semibold [overflow-wrap:anywhere] sm:text-sm ${active ? "border-accent bg-accent text-on-accent" : tone}`}><span className="sr-only">{event.lane}: </span>{event.label}</span>
                         </span>
                       </button>
                     </li>
@@ -142,8 +142,8 @@ function Timeline({ t, initialStep }: { t: TraceData; initialStep: number }) {
                 })}
               </ol>
             </div>
-            {t.choice.protection === "none" && <p className="mt-3 text-sm text-slate-600">No proxy. The agent called the service directly.</p>}
-            {list.length > t.steps.length && <p className="mt-3 text-xs text-slate-600">Proxy log entries appear in protocol order alongside the recorded call steps.</p>}
+            {t.choice.protection === "none" && <p className="mt-3 text-sm text-muted">No proxy. The agent called the service directly.</p>}
+            {list.length > t.steps.length && <p className="mt-3 text-xs text-muted">Proxy log entries appear in protocol order alongside the recorded call steps.</p>}
           </div>
           <div className="m-2 mt-0 min-w-0 space-y-4 rounded-xl bg-ink p-4 text-slate-200 sm:p-6 lg:mt-2 lg:ml-0" data-testid="event-detail">
             <div aria-live="polite" aria-atomic="true" className="space-y-2">
@@ -183,29 +183,29 @@ export function Trace({ t, initialStep = 1 }: { t: TraceData; initialStep?: numb
         {t.recorded && <span data-testid="recorded"><Badge tone="brand">Recorded run</Badge></span>}
         {[choice.scenario, choice.fault, choice.offers].map((v, i) => <Badge key={i}>{labels[v] ?? v}</Badge>)}
         <Badge>{choice.protection === "oncecall" ? "With oncecall" : "Without oncecall"}</Badge>
-        <span className="text-xs text-slate-600">{t.live ? `Live model ${t.model ?? ""} · ${t.usd} USD · ${t.stopped ?? "Complete"}` : "Scripted agent"}</span>
+        <span className="text-xs text-muted">{t.live ? `Live model ${t.model ?? ""} · ${t.usd} USD · ${t.stopped ?? "Complete"}` : "Scripted agent"}</span>
       </div>
       <Timeline key={t.id} t={t} initialStep={initialStep} />
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="min-w-0">
-          <h3 className="font-semibold text-ink">What the agent saw</h3>
+          <h3 className="font-semibold text-heading">What the agent saw</h3>
           <ol className="mt-3 space-y-2">
-            {t.agent_saw.map((s, i) => <li key={i} className="rounded-lg bg-slate-50 p-3 font-mono text-sm">{s}</li>)}
+            {t.agent_saw.map((s, i) => <li key={i} className="rounded-lg bg-subtle p-3 font-mono text-sm">{s}</li>)}
           </ol>
           {!t.agent_saw.length && <p className="text-sm">No response recorded.</p>}
         </Card>
         <Card className="min-w-0">
-          <h3 className="font-semibold text-ink">Service record · Ground truth</h3>
-          <p className="mt-1 text-sm text-slate-600">Final effects include late commits. Service steps are simulator ticks.</p>
+          <h3 className="font-semibold text-heading">Service record · Ground truth</h3>
+          <p className="mt-1 text-sm text-muted">Final effects include late commits. Service steps are simulator ticks.</p>
           <ol className="mt-3 space-y-2">
-            {t.ground_truth.map(g => <li key={g.seq} className="flex flex-wrap justify-between gap-1 rounded-lg bg-slate-50 p-3 text-sm"><code>{g.tool} · {g.reference}</code><span>Service step {g.step}</span></li>)}
+            {t.ground_truth.map(g => <li key={g.seq} className="flex flex-wrap justify-between gap-1 rounded-lg bg-subtle p-3 text-sm"><code>{g.tool} · {g.reference}</code><span>Service step {g.step}</span></li>)}
           </ol>
           {!t.ground_truth.length && <p className="text-sm">No effect recorded.</p>}
         </Card>
       </div>
       {t.decisions.length > 0 && (
-        <details className="rounded-xl border border-slate-200 bg-white">
-          <summary className="cursor-pointer p-4 font-semibold text-ink">Proxy decision log · {t.decisions.map(d => String(d.event)).join(" → ")} <span aria-hidden="true">⌄</span></summary>
+        <details className="rounded-xl border border-line bg-card">
+          <summary className="cursor-pointer p-4 font-semibold text-heading">Proxy decision log · {t.decisions.map(d => String(d.event)).join(" → ")} <span aria-hidden="true">⌄</span></summary>
           <pre className="rounded-b-xl bg-ink p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-slate-100">{t.decisions.map(d => JSON.stringify(d, null, 2)).join("\n")}</pre>
         </details>
       )}

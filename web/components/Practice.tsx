@@ -34,13 +34,13 @@ export function Practice({ api }: { api: ApiState }) {
 
   const origin = API_URL || (typeof window === "undefined" ? "" : window.location.origin);
   const url = made ? origin + made.path.replace("{service}", service).replace("{mode}", mode) : "";
-  const command = made ? `oncecall check --url ${url} --preset ${made.services[service]}` : "";
-  const select = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal shadow-sm";
+  const command = made ? `uvx oncecall-mcp check --url ${url} --preset ${made.services[service]}` : "";
+  const select = "rounded-lg border border-line-strong bg-card px-3 py-2 text-sm font-normal shadow-sm";
 
   return (
     <Card className="space-y-3">
-      <h2 className="text-xl font-bold tracking-tight text-ink">Your own practice server</h2>
-      <p className="text-sm leading-relaxed text-slate-600">
+      <h2 className="text-xl font-bold tracking-tight text-heading">Your own practice server</h2>
+      <p className="text-sm leading-relaxed text-muted">
         Simulated services as MCP servers, yours for 30 minutes without use. Point <code className="code-inline">oncecall check</code>{" "}
         or your own agent at them. Every effect is simulated.
       </p>
@@ -49,15 +49,15 @@ export function Practice({ api }: { api: ApiState }) {
           {error}
         </p>
       )}
-      {!made && api !== "live" && <p className="text-sm text-slate-500">A sandbox needs the live demo; this button appears when it answers.</p>}
+      {!made && api !== "live" && <p className="text-sm text-muted">A sandbox needs the live demo; this button appears when it answers.</p>}
       {!made && api === "live" && (
-        <button data-testid="practice-new" onClick={create} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+        <button data-testid="practice-new" onClick={create} className="rounded-lg bg-heading px-4 py-2 text-sm font-semibold text-page hover:opacity-90">
           Make a practice sandbox
         </button>
       )}
       {made && (
         <div className="space-y-3">
-          <div className="flex flex-wrap gap-4 text-sm font-medium text-ink">
+          <div className="flex flex-wrap gap-4 text-sm font-medium text-heading">
             <label className="flex flex-col gap-1">
               service
               <select value={service} onChange={(e) => setService(e.target.value)} className={select}>
@@ -79,9 +79,9 @@ export function Practice({ api }: { api: ApiState }) {
               </select>
             </label>
           </div>
-          <p className="text-sm text-slate-600">Run this where oncecall is installed (see the README):</p>
+          <p className="text-sm text-muted">Run this in a terminal. It needs uv.</p>
           <CodeBlock code={command} testid="practice-command" wrap />
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted">
             Limits: {made.limits.requests} requests per sandbox; it ends after {made.limits.idle_minutes} minutes without a
             call, and on any restart of the demo.
           </p>

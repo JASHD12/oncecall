@@ -5,14 +5,14 @@ import site from "../data/site.json";
 const cells = cube.cells as Record<string, { n: number; low: number; high: number; success: number }>;
 const pct = (value: number) => `${Number((value * 100).toFixed(2))}%`;
 
-test("every scored episode can be reached in order, 25 per page", async ({ page }) => {
+test("every scored episode can be reached in order, 10 per page", async ({ page }) => {
   await page.goto("explore/");
   await expect(page.getByRole("button", { name: "Copy share link" })).toBeEnabled();
   const ids = page.getByTestId("episode").locator("code");
   const next = page.getByRole("button", { name: "Next", exact: true });
-  for (let start = 0; start < cube.episodes.length; start += 25) {
+  for (let start = 0; start < cube.episodes.length; start += 10) {
     if (start) await next.click();
-    await expect(ids).toHaveText(cube.episodes.slice(start, start + 25).map((e) => e.id));
+    await expect(ids).toHaveText(cube.episodes.slice(start, start + 10).map((e) => e.id));
   }
   await expect(next).toBeDisabled();
   await page.reload();
@@ -26,7 +26,7 @@ test("every scored episode can be reached in order, 25 per page", async ({ page 
 test("episode search and outcome filters leave all group statistics intact", async ({ page }) => {
   const sample = cube.episodes.find((e) => e.repeated && e.success)!;
   await page.goto("explore/?page=99");
-  await expect(page.getByLabel("Go to page")).toHaveValue(String(Math.ceil(cube.episodes.length / 25)));
+  await expect(page.getByLabel("Go to page")).toHaveValue(String(Math.ceil(cube.episodes.length / 10)));
   const results = page.getByTestId("episode");
   const search = page.getByRole("searchbox", { name: "Search episode ID" });
   await search.fill(sample.id.toUpperCase());
@@ -44,7 +44,7 @@ test("episode search and outcome filters leave all group statistics intact", asy
   await expect(page.getByText("No matching episodes")).toBeVisible();
   await expect(page.getByTestId("cell-n")).toHaveText(String(site.replication.scored));
   await page.getByRole("button", { name: "Clear list filters" }).click();
-  await expect(results).toHaveCount(25);
+  await expect(results).toHaveCount(10);
 });
 
 test("six dimensions, comparison and selected episode group survive sharing under the site base path", async ({ page }) => {

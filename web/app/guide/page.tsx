@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { data } from "@/lib/data";
-import { Badge, Card, CodeBlock, Container, PageHeader, Section } from "@/components/ui";
+import { Badge, ScrollCard, CodeBlock, Container, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Make a write tool safe to retry",
@@ -20,8 +20,8 @@ export default function Guide() {
         title="Make a write tool safe to retry"
         lead="A timeout can hide a completed action. Compare each failing MCP server with its fix, then reproduce the checks locally. CI runs both versions of each example."
       />
-      <aside data-testid="spec-box" className="rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm leading-relaxed text-slate-700">
-        <p className="font-semibold text-brand-700">What the MCP specification says (version 2026-07-28)</p>
+      <aside data-testid="spec-box" className="rounded-2xl border border-accent-line bg-accent-soft p-5 text-sm leading-relaxed text-body">
+        <p className="font-semibold text-link">What the MCP specification says (version 2026-07-28)</p>
         <p className="mt-1">
           A broken response stream loses the in-flight request, and the client must re-issue it as a new request. The
           specification defines no idempotency key, so whether that repeats the effect is up to the tool. Tool annotations
@@ -30,39 +30,39 @@ export default function Guide() {
         </p>
       </aside>
       <Section title="Compare the implementations" lead="Select a result to open the corresponding server code. The strict check also flags repeats when the tool makes no claim about retry safety.">
-        <Card flush className="overflow-x-auto">
+        <ScrollCard label="Implementations compared">
           <table data-testid="patterns" className="w-full table-fixed text-sm sm:table-auto">
-            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="bg-subtle text-left text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="w-[45%] px-1.5 py-3 sm:px-4">pattern</th>
                 <th className="px-1.5 py-3 sm:px-4">failing server</th>
                 <th className="px-1.5 py-3 sm:px-4">fixed server</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {data.guide.map((g) => (
                 <tr key={g.pattern}>
-                  <th scope="row" className="px-1.5 py-3 text-left font-medium text-ink sm:px-4 [overflow-wrap:anywhere]">{g.title}</th>
+                  <th scope="row" className="px-1.5 py-3 text-left font-medium text-heading sm:px-4 [overflow-wrap:anywhere]">{g.title}</th>
                   <td className="px-1.5 py-3 sm:px-4">
                     <a className="inline-flex min-h-9 items-center hover:underline" aria-label={`Open failing server for ${g.title}, result ${g.failing}`} href={file(`examples/guide/${g.pattern}/failing.py`)}>
                       <Badge tone="repeat">{g.failing}</Badge>
                     </a>
-                    {g.strict && <span className="block text-xs text-slate-600 sm:ml-1 sm:inline">(--strict)</span>}
+                    {g.strict && <span className="block text-xs text-muted sm:ml-1 sm:inline">(--strict)</span>}
                   </td>
                   <td className="px-1.5 py-3 sm:px-4">
                     <a className="inline-flex min-h-9 items-center hover:underline" aria-label={`Open fixed server for ${g.title}, result ${g.fixed}`} href={file(`examples/guide/${g.pattern}/fixed.py`)}>
                       <Badge tone="once">{g.fixed}</Badge>
                     </a>
-                    {g.strict && <span className="block text-xs text-slate-600 sm:ml-1 sm:inline">(--strict)</span>}
+                    {g.strict && <span className="block text-xs text-muted sm:ml-1 sm:inline">(--strict)</span>}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </Card>
-        <p className="text-sm text-slate-600">
+        </ScrollCard>
+        <p className="text-sm text-muted">
           Read the{" "}
-          <a className="font-semibold text-brand-600 hover:underline" href={file("docs/guide/README.md")}>
+          <a className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href={file("docs/guide/README.md")}>
             field guide and its limits
           </a>
           . Run all the examples from a local checkout.

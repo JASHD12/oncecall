@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 import recordings from "../data/recorded.json";
-import { events, outcome } from "../components/TraceEvents";
+import { events, explanation, outcome } from "../components/TraceEvents";
 import type { TraceData } from "../components/Trace";
 
 test("the inspector preserves both ordered streams in every recorded scenario", () => {
   const traces = Object.values(recordings.runs) as unknown as TraceData[];
-  expect(traces.length).toBe(108);
+  expect(traces.length).toBe(126);
   for (const t of traces) {
     const ordered = events(t).map(e => e.raw);
     expect(ordered.filter(item => t.steps.includes(item as TraceData["steps"][number])), t.id).toEqual(t.steps);
@@ -15,6 +15,13 @@ test("the inspector preserves both ordered streams in every recorded scenario", 
     expect(ordered, t.id).toHaveLength(t.steps.length + t.decisions.length);
     if (t.steps.some(step => step.event === "refused")) expect(outcome(t), t.id).toBe("held");
   }
+});
+
+test("a look-up that found nothing is told as a second send, not as a found action", () => {
+  const t = (recordings.runs as unknown as Record<string, TraceData>)["pay_invoice|timeout_before_commit|read_back|oncecall"];
+  expect(explanation(t)).toContain("found nothing");
+  expect(events(t).map(e => e.label)).toEqual(
+    ["Call", "Claimed", "Sent", "Reply failed", "Ambiguous", "Looked up, sent again", "Answered", "Done"]);
 });
 
 const duplicate = "rec-pay_invoice-lost_response-keys-none";
@@ -65,7 +72,7 @@ test("expired links visibly fall back, held and confirmed both show a single ser
   await expect(page.getByTestId("outcome")).toHaveAttribute("data-state", "held");
   await expect(page.getByTestId("verdict")).toContainText("1 time ");
   await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
-  await page.getByRole("button", { name: /Proxy, Unknown/ }).click();
+  await page.getByRole("button", { name: /Proxy: Unknown/ }).click();
   await expect(page.getByTestId("event-detail")).toContainText("no key, no read-back");
   await page.getByText(/Proxy decision log/).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);

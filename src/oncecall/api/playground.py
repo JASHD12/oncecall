@@ -10,8 +10,9 @@ which the agent cannot see. Nothing here talks to a model or a network.
 
 from __future__ import annotations
 
+import itertools
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import Any
 
@@ -28,6 +29,7 @@ FAULT_CHOICES = (
     "none",
     "lost_response",
     "timeout_after_commit",
+    "timeout_before_commit",
     "late_commit",
     "error_after_commit",
     "duplicate_delivery",
@@ -57,6 +59,23 @@ class Choice:
         ):
             if value not in allowed:
                 raise ValueError(f"{name} must be one of {', '.join(allowed)}")
+
+    @property
+    def run_id(self) -> str:
+        """The permanent name of the scripted run of this choice: the same choice always
+        gives the same run, so nothing has to be stored to show it again (T214)."""
+        return "-".join(("rec", self.scenario, self.fault, self.offers, self.protection))
+
+
+def all_choices() -> Iterator[Choice]:
+    """Every combination of the menus."""
+    for combo in itertools.product(SCENARIO_CHOICES, FAULT_CHOICES, OFFERS, PROTECTIONS):
+        yield Choice(*combo)
+
+
+def choice_of(run_id: str) -> Choice | None:
+    """The choice behind a permanent run id, or None."""
+    return next((c for c in all_choices() if c.run_id == run_id), None)
 
 
 #: An agent gets ``act`` (one send through the chosen protection), the intended call,

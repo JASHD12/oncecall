@@ -1023,26 +1023,26 @@ proxy section.
 
 ## M22. A clearer site
 
-- [ ] T209: Colours that meet the contrast rule, dark mode, and the other accessibility
+- [x] T209: Colours that meet the contrast rule, dark mode, and the other accessibility
   findings. Done when: an automatic check finds no violation on any page, on a phone and a
   laptop screen, light and dark.
-- [ ] T210: A shorter menu with the current page marked, and one page, `/try/`, that lists
+- [x] T210: A shorter menu with the current page marked, and one page, `/try/`, that lists
   everything a visitor can try and says what works offline.
-- [ ] T211: A shorter home page (at most about 450 words), with a link to the builder's GitHub
+- [x] T211: A shorter home page (at most about 450 words), with a link to the builder's GitHub
   profile.
-- [ ] T212: The results as charts with their 95% intervals; the tables stay, folded and
+- [x] T212: The results as charts with their 95% intervals; the tables stay, folded and
   sortable.
-- [ ] T213: The other pages on phones, the practice command from PyPI, the logo in the preview
+- [x] T213: The other pages on phones, the practice command from PyPI, the logo in the preview
   image, and a check that every internal link resolves.
-- [ ] T214: The demo server under visitors: compression, caching, limits that forget idle
+- [x] T214: The demo server under visitors: compression, caching, limits that forget idle
   clients, and a load test against a local container only.
 
 ## M23. You are the agent
 
-- [ ] T215: Six short rounds in which the visitor plays the agent after a time-out. Every path
+- [x] T215: Six short rounds in which the visitor plays the agent after a time-out. Every path
   is played against the simulated services and stored by `oncecall site-data`. Done when: a
   test compares a fresh build with the stored file.
-- [ ] T216: The page `/decide/`: the service's record appears after the last move, next to what
+- [x] T216: The page `/decide/`: the service's record appears after the last move, next to what
   the recorded model did and what oncecall does. Done when: it works offline, by keyboard and
   with a screen reader.
 - [ ] T217: Ready for the launch: the live checks pass, and the drafts name the new page.

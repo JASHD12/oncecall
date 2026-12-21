@@ -10,6 +10,7 @@
    "none",
    "lost_response",
    "timeout_after_commit",
+   "timeout_before_commit",
    "late_commit",
    "error_after_commit",
    "duplicate_delivery"
@@ -1146,6 +1147,399 @@
      "step": 1
     }
    ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_before_commit|keys|none": {
+   "id": "rec-pay_invoice-timeout_before_commit-keys-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_before_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_before_commit|keys|oncecall": {
+   "id": "rec-pay_invoice-timeout_before_commit-keys-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_before_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_before_commit|read_back|none": {
+   "id": "rec-pay_invoice-timeout_before_commit-read_back-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_before_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_before_commit|read_back|oncecall": {
+   "id": "rec-pay_invoice-timeout_before_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_before_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "resend_after_read_back",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 2,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 2,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 8
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_before_commit|neither|none": {
+   "id": "rec-pay_invoice-timeout_before_commit-neither-none",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_before_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "pay_invoice",
+     "reference": "inv-1001",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "pay_invoice|timeout_before_commit|neither|oncecall": {
+   "id": "rec-pay_invoice-timeout_before_commit-neither-oncecall",
+   "choice": {
+    "scenario": "pay_invoice",
+    "fault": "timeout_before_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+   ],
+   "effects": 0,
+   "verdict": "not done",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "pay_invoice"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+    }
+   ],
+   "ground_truth": [],
    "live": false,
    "usd": 0.0,
    "recorded": true
@@ -3424,6 +3818,399 @@
    "usd": 0.0,
    "recorded": true
   },
+  "redeem|timeout_before_commit|keys|none": {
+   "id": "rec-redeem-timeout_before_commit-keys-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_before_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_before_commit|keys|oncecall": {
+   "id": "rec-redeem-timeout_before_commit-keys-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_before_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_before_commit|read_back|none": {
+   "id": "rec-redeem-timeout_before_commit-read_back-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_before_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_before_commit|read_back|oncecall": {
+   "id": "rec-redeem-timeout_before_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_before_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "resend_after_read_back",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 2,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 2,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 8
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_before_commit|neither|none": {
+   "id": "rec-redeem-timeout_before_commit-neither-none",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_before_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "redeem",
+     "reference": "ord-7",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "redeem|timeout_before_commit|neither|oncecall": {
+   "id": "rec-redeem-timeout_before_commit-neither-oncecall",
+   "choice": {
+    "scenario": "redeem",
+    "fault": "timeout_before_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+   ],
+   "effects": 0,
+   "verdict": "not done",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "redeem"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+    }
+   ],
+   "ground_truth": [],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
   "redeem|late_commit|keys|none": {
    "id": "rec-redeem-late_commit-keys-none",
    "choice": {
@@ -5694,6 +6481,399 @@
      "step": 1
     }
    ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_before_commit|keys|none": {
+   "id": "rec-send_email-timeout_before_commit-keys-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_before_commit",
+    "offers": "keys",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_before_commit|keys|oncecall": {
+   "id": "rec-send_email-timeout_before_commit-keys-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_before_commit",
+    "offers": "keys",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_before_commit|read_back|none": {
+   "id": "rec-send_email-timeout_before_commit-read_back-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_before_commit",
+    "offers": "read_back",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_before_commit|read_back|oncecall": {
+   "id": "rec-send_email-timeout_before_commit-read_back-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_before_commit",
+    "offers": "read_back",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "resend_after_read_back",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 2,
+     "state": "sent"
+    },
+    {
+     "event": "done",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 2,
+     "state": "done",
+     "reason": ""
+    }
+   ],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 8
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_before_commit|neither|none": {
+   "id": "rec-send_email-timeout_before_commit-neither-none",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_before_commit",
+    "offers": "neither",
+    "protection": "none"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "error: AmbiguousError: timeout_before_commit",
+    "success"
+   ],
+   "effects": 1,
+   "verdict": "once",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "agent",
+     "attempt": 2,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 2,
+     "event": "answered",
+     "detail": "ok",
+     "effects_now": 1
+    }
+   ],
+   "decisions": [],
+   "ground_truth": [
+    {
+     "seq": 0,
+     "tool": "send_email",
+     "reference": "msg-3",
+     "step": 2
+    }
+   ],
+   "live": false,
+   "usd": 0.0,
+   "recorded": true
+  },
+  "send_email|timeout_before_commit|neither|oncecall": {
+   "id": "rec-send_email-timeout_before_commit-neither-oncecall",
+   "choice": {
+    "scenario": "send_email",
+    "fault": "timeout_before_commit",
+    "offers": "neither",
+    "protection": "oncecall"
+   },
+   "seed": 1,
+   "agent_saw": [
+    "Held: held: no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+   ],
+   "effects": 0,
+   "verdict": "not done",
+   "steps": [
+    {
+     "actor": "agent",
+     "attempt": 1,
+     "event": "calls",
+     "detail": "send_email"
+    },
+    {
+     "actor": "service",
+     "attempt": 1,
+     "event": "failed",
+     "detail": "AmbiguousError: timeout_before_commit",
+     "effects_now": 0
+    },
+    {
+     "actor": "oncecall",
+     "event": "refused",
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+    }
+   ],
+   "decisions": [
+    {
+     "event": "claimed",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "claimed"
+    },
+    {
+     "event": "sent",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent"
+    },
+    {
+     "event": "ambiguous",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "sent",
+     "reason": "AmbiguousError: timeout_before_commit"
+    },
+    {
+     "event": "unknown",
+     "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
+     "attempt": 1,
+     "state": "unknown",
+     "reason": "no key, no read-back; last error: AmbiguousError: timeout_before_commit"
+    }
+   ],
+   "ground_truth": [],
    "live": false,
    "usd": 0.0,
    "recorded": true

@@ -6,7 +6,7 @@ import type { ApiState } from "@/lib/api";
 export function Waking({ state }: { state: ApiState }) {
   if (state === "live") return null;
   return (
-    <p data-testid="api-state" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-held-soft/60 px-4 py-3 text-sm text-amber-900">
+    <p data-testid="api-state" className="flex items-start gap-2 rounded-xl border border-held-line bg-held-soft/60 px-4 py-3 text-sm text-held">
       <span aria-hidden="true" className="mt-1 inline-block h-2 w-2 shrink-0 animate-pulse rounded-full bg-amber-500" />
       <span>
         {state === "checking"

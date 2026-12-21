@@ -3,14 +3,22 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
-from oncecall.api.app import NOTICE, create_app
-from oncecall.api.playground import FAULT_CHOICES, OFFERS, Choice, play
+from oncecall.api.app import NOTICE, Limiter, Store, create_app
+from oncecall.api.playground import (
+    FAULT_CHOICES,
+    OFFERS,
+    Choice,
+    all_choices,
+    choice_of,
+    play,
+)
 
 AMBIGUOUS = ["lost_response", "timeout_after_commit", "late_commit", "error_after_commit"]
 
@@ -73,7 +81,7 @@ def test_results_and_notice(tmp_path: Path) -> None:
     assert c.get("/api/results/nothing").status_code == 404
 
 
-def test_playground_run_is_stored_with_its_trace(tmp_path: Path) -> None:
+def test_playground_run_has_a_permanent_link(tmp_path: Path) -> None:
     c = _client(tmp_path)
     r = c.post("/api/playground", json={"fault": "lost_response", "protection": "oncecall"})
     assert r.status_code == 200
@@ -81,6 +89,12 @@ def test_playground_run_is_stored_with_its_trace(tmp_path: Path) -> None:
     assert body["effects"] == 1 and body["notice"] == NOTICE and body["usd"] == 0.0
     again = c.get(f"/api/traces/{body['id']}").json()
     assert again == body
+    # The link names the choice, so it outlives the database, and nothing is stored (T214).
+    assert body["id"] == "rec-pay_invoice-lost_response-keys-oncecall"
+    fresh = TestClient(create_app(str(tmp_path / "other.db")))
+    assert fresh.get(f"/api/traces/{body['id']}").json() == body
+    db = sqlite3.connect(tmp_path / "api.db")
+    assert db.execute("SELECT count(*) FROM runs").fetchone() == (0,)
     assert c.get("/api/traces/unknown").status_code == 404
     assert c.post("/api/playground", json={"fault": "meteor"}).status_code == 422
 
@@ -176,3 +190,47 @@ def test_stats_count_runs_per_day_and_nothing_else(tmp_path: Path) -> None:
     assert day["scripted"] == 3 and day["live"] == 0 and day["usd"] == 0.0
     assert set(day) == {"day", "scripted", "live", "usd"}
     assert "203.0.113.9" not in json.dumps(s)
+
+
+def test_every_run_id_names_its_choice() -> None:
+    ids = [c.run_id for c in all_choices()]
+    assert len(set(ids)) == len(ids)
+    assert all(choice_of(i) == c for i, c in zip(ids, all_choices(), strict=True))
+    assert choice_of("rec-nothing") is None
+
+
+def test_only_the_newest_live_runs_are_kept(tmp_path: Path) -> None:
+    store = Store(str(tmp_path / "s.db"), keep_live=3)
+    for n in range(5):
+        store.save(f"run{n}", "2026-12-21", {"id": f"run{n}"})
+    assert [store.get(f"run{n}") is not None for n in range(5)] == [False, False, True, True, True]
+
+
+def test_the_limiter_forgets_quiet_clients_and_has_a_ceiling() -> None:
+    now = {"t": 0.0}
+    limit = Limiter(1, lambda: now["t"], max_clients=100)
+    for n in range(500):
+        assert limit.allow(f"client {n}")
+    assert len(limit.seen) == 100
+    assert not limit.allow("client 499")
+    now["t"] = 61.0
+    assert limit.allow("client 499")
+    assert list(limit.seen) == ["client 499"]
+
+
+def test_the_site_is_compressed_and_hashed_files_may_be_kept(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "out"
+    (out / "_next" / "static").mkdir(parents=True)
+    (out / "index.html").write_text("<p>home</p>" * 500)
+    (out / "_next" / "static" / "a1b2.js").write_text("let x = 1;\n" * 500)
+    c = _client(tmp_path, static_dir=out)
+    script = c.get("/_next/static/a1b2.js")
+    assert script.headers["content-encoding"] == "gzip"
+    assert script.headers["cache-control"] == "public, max-age=31536000, immutable"
+    home = c.get("/")
+    assert home.headers["content-encoding"] == "gzip"
+    assert home.headers["cache-control"] == "no-cache"
+    again = c.get("/", headers={"If-None-Match": home.headers["etag"]})
+    assert again.status_code == 304 and again.headers["cache-control"] == "no-cache"

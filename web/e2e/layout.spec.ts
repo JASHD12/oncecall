@@ -3,7 +3,7 @@
 // image the site serves. Paths are relative to E2E_SITE_URL (root, Space or /oncecall/).
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"];
+const PAGES = ["", "try/", "decide/", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"];
 const SIZES = [
   { name: "small phone", width: 320, height: 640 },
   { name: "large phone", width: 390, height: 844 },
@@ -56,15 +56,41 @@ test("every page has a title, a description and a preview image", async ({ page,
   expect(r.headers()["content-type"]).toContain("image/png");
 });
 
-test("the phone menu reaches every main page", async ({ page }) => {
+test("the phone menu reaches every main page and marks it", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("");
-  for (const label of ["Demo", "Results", "Playground", "Guide", "Engineering"]) {
+  const menu = page.getByRole("navigation", { name: "Mobile" });
+  for (const label of ["Try it", "Results", "Guide", "Engineering"]) {
     await page.getByText("Menu", { exact: true }).click();
-    await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: label, exact: true }).click();
+    const link = menu.getByRole("link", { name: label, exact: true });
+    await link.click();
     await expect(page.locator("h1")).toBeVisible();
+    await page.getByText("Menu", { exact: true }).click();
+    await expect(menu.locator("[aria-current]")).toHaveText(label);
     await page.goto("");
   }
+});
+
+test("every card of the try page opens a page, and its menu entry stays marked", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("try/");
+  const cards = page.getByTestId("try-cards").getByRole("link");
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(3);
+  for (let i = 0; i < count; i++) {
+    await cards.nth(i).click();
+    await expect(page).not.toHaveURL(/\/try\//);
+    await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main" }).locator("[aria-current]")).toHaveText("Try it");
+    await page.goBack();
+  }
+});
+
+test("the builder is named on the home page and in the footer of every page", async ({ page }) => {
+  await page.goto("");
+  await expect(page.getByRole("link", { name: "JASHD12" })).toHaveCount(2);
+  await page.goto("guide/");
+  await expect(page.getByTestId("builder")).toHaveAttribute("href", "https://github.com/JASHD12");
 });
 
 test("replay and both payment counts precede the install command on phones", async ({ page }) => {

@@ -8,7 +8,7 @@
 **Did your AI agent just run that action twice?** Test whether an interrupted tool call
 is safe to retry.
 
-[Replay the payment](https://jashd12.github.io/oncecall/) · [Inspect the benchmark](https://jashd12.github.io/oncecall/explore/) · [Engineering decisions](https://jashd12.github.io/oncecall/review/)
+[You are the agent: what now?](https://jashd12.github.io/oncecall/decide/) · [Replay the payment](https://jashd12.github.io/oncecall/) · [Inspect the benchmark](https://jashd12.github.io/oncecall/explore/) · [Engineering decisions](https://jashd12.github.io/oncecall/review/)
 
 ![A terminal: oncecall demo shows a retried payment made twice, then once through the oncecall proxy; oncecall check prints a result table for a simulated payments server](docs/media/terminal.svg)
 

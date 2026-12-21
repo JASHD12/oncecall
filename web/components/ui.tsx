@@ -13,10 +13,10 @@ export function Container({ children, className = "" }: Kids) {
 /** The title block at the top of an inner page. */
 export function PageHeader({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?: ReactNode }) {
   return (
-    <header className="space-y-3 pb-8 pt-10 sm:pt-14">
-      {eyebrow && <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">{eyebrow}</p>}
-      <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h1>
-      {lead && <div className="max-w-3xl text-lg leading-relaxed text-slate-600">{lead}</div>}
+    <header className="space-y-3 pb-5 pt-8 sm:pb-8 sm:pt-14">
+      {eyebrow && <p className="text-sm font-semibold uppercase tracking-wider text-link">{eyebrow}</p>}
+      <h1 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">{title}</h1>
+      {lead && <div className="max-w-3xl leading-relaxed text-muted sm:text-lg">{lead}</div>}
     </header>
   );
 }
@@ -29,27 +29,36 @@ export function Section({
   className = "",
 }: Kids & { id?: string; title?: ReactNode; lead?: ReactNode }) {
   return (
-    <section id={id} className={`scroll-mt-24 space-y-4 py-8 ${className}`}>
-      {title && <h2 className="text-2xl font-bold tracking-tight text-ink">{title}</h2>}
-      {lead && <div className="max-w-3xl leading-relaxed text-slate-600">{lead}</div>}
+    <section id={id} className={`scroll-mt-32 space-y-4 py-5 sm:py-8 ${className}`}>
+      {title && <h2 className="text-2xl font-bold tracking-tight text-heading">{title}</h2>}
+      {lead && <div className="max-w-3xl leading-relaxed text-muted">{lead}</div>}
       {children}
     </section>
   );
 }
 
 /** A white panel; `flush` drops the padding (for a table that runs to the edges). */
-export function Card({ children, className = "", flush }: Kids & { flush?: boolean }) {
-  return <div className={`rounded-2xl border border-slate-200 bg-white shadow-sm ${flush ? "" : "p-5"} ${className}`}>{children}</div>;
+/** A wide table that scrolls sideways; a keyboard user can focus it and scroll with the arrow keys. */
+export function ScrollCard({ children, label }: Kids & { label: string }) {
+  return (
+    <div role="region" aria-label={label} tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-card shadow-sm">
+      {children}
+    </div>
+  );
+}
+
+export function Card({ children, className = "", flush, "data-testid": testid }: Kids & { flush?: boolean; "data-testid"?: string }) {
+  return <div data-testid={testid} className={`rounded-2xl border border-line bg-card shadow-sm ${flush ? "" : "p-5"} ${className}`}>{children}</div>;
 }
 
 export type Tone = "repeat" | "once" | "held" | "brand" | "neutral";
 
 const BADGE: Record<Tone, string> = {
-  repeat: "bg-repeat-soft text-repeat ring-red-200",
-  once: "bg-once-soft text-once ring-emerald-200",
-  held: "bg-held-soft text-held ring-amber-200",
-  brand: "bg-brand-50 text-brand-700 ring-brand-200",
-  neutral: "bg-slate-100 text-slate-700 ring-slate-200",
+  repeat: "bg-repeat-soft text-repeat ring-repeat-line",
+  once: "bg-once-soft text-once ring-once-line",
+  held: "bg-held-soft text-held ring-held-line",
+  brand: "bg-accent-soft text-link ring-accent-line",
+  neutral: "bg-subtle text-body ring-line",
 };
 
 export function Badge({ tone = "neutral", children, className = "" }: Kids & { tone?: Tone }) {
@@ -82,18 +91,18 @@ export function Stat({
   href?: string;
   tone?: Tone;
 }) {
-  const colour = tone === "repeat" ? "text-repeat" : tone === "once" ? "text-once" : tone === "brand" ? "text-brand-600" : "text-ink";
+  const colour = tone === "repeat" ? "text-repeat" : tone === "once" ? "text-once" : tone === "brand" ? "text-link" : "text-heading";
   const body = (
     <>
       <p className={`text-3xl font-bold tracking-tight sm:text-4xl ${colour}`}>{value}</p>
-      <p className="mt-1 font-semibold text-ink">{label}</p>
-      {detail && <p className="mt-1 text-sm leading-relaxed text-slate-600">{detail}</p>}
-      {href && <p className="mt-3 text-sm font-semibold text-brand-600">See the evidence →</p>}
+      <p className="mt-1 font-semibold text-heading">{label}</p>
+      {detail && <p className="mt-1 text-sm leading-relaxed text-muted">{detail}</p>}
+      {href && <p className="mt-3 text-sm font-semibold text-link">See the evidence →</p>}
     </>
   );
-  const cls = "block h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
+  const cls = "block h-full rounded-2xl border border-line bg-card p-5 shadow-sm";
   return href ? (
-    <Link href={href} className={`${cls} transition hover:border-brand-200 hover:shadow-md`}>
+    <Link href={href} className={`${cls} transition hover:border-accent-line hover:shadow-md`}>
       {body}
     </Link>
   ) : (
@@ -111,6 +120,7 @@ export function CodeBlock({ code, label, testid, wrap }: { code: string; label?:
       </div>
       <pre
         data-testid={testid}
+        {...(wrap ? {} : { role: "region", "aria-label": `${label ?? "shell"} code`, tabIndex: 0 })}
         className={`px-4 py-3 font-mono text-[13px] leading-relaxed ${wrap ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "overflow-x-auto"}`}
       >
         {code}
@@ -122,8 +132,8 @@ export function CodeBlock({ code, label, testid, wrap }: { code: string; label?:
 type ButtonProps = { href: string; children: ReactNode; variant?: "primary" | "secondary" | "dark"; external?: boolean; testid?: string };
 
 const BUTTON = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
-  secondary: "bg-white text-ink ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
+  primary: "bg-accent text-on-accent hover:bg-accent-strong shadow-sm",
+  secondary: "bg-card text-heading ring-1 ring-inset ring-line-strong hover:bg-subtle",
   dark: "bg-white/10 text-white ring-1 ring-inset ring-white/20 hover:bg-white/15",
 };
 
@@ -137,16 +147,6 @@ export function ButtonLink({ href, children, variant = "primary", external, test
     <Link href={href} className={cls} data-testid={testid}>
       {children}
     </Link>
-  );
-}
-
-/** A horizontal bar; `share` is a percentage taken from site.json, never computed here. */
-export function Bar({ share, tone = "repeat", label }: { share: number; tone?: Tone; label: string }) {
-  const fill = tone === "repeat" ? "bg-repeat" : tone === "once" ? "bg-once" : "bg-brand-500";
-  return (
-    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label={label}>
-      <div className={`h-full rounded-full ${fill}`} style={{ width: `${share}%` }} />
-    </div>
   );
 }
 

@@ -4,13 +4,14 @@
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
+const logo = readFileSync(new URL("../app/icon.svg", import.meta.url), "utf-8").replace("<svg ", '<svg width="44" height="44" ');
 const site = JSON.parse(readFileSync(new URL("../data/site.json", import.meta.url), "utf-8"));
 const a = site.audit.summary;
 const f = site.frameworks;
 const html = `<!doctype html><html><body style="margin:0">
 <div style="width:1200px;height:630px;box-sizing:border-box;padding:64px 72px;background:radial-gradient(900px 420px at 0% 0%,rgba(99,102,241,.45),transparent),radial-gradient(600px 300px at 100% 0%,rgba(220,38,38,.22),transparent),#0b1020;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;justify-content:space-between">
   <div style="display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700">
-    <div style="width:44px;height:44px;border-radius:11px;background:#4f46e5"></div>oncecall
+    ${logo}oncecall
   </div>
   <div>
     <div style="font-size:64px;font-weight:800;line-height:1.08;letter-spacing:-1.5px">Your AI agent retried.<br><span style="color:#fca5a5">Did the customer pay twice?</span></div>
@@ -28,7 +29,7 @@ const html = `<!doctype html><html><body style="margin:0">
 </div></body></html>`;
 
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: "dark" });
 await page.setContent(html);
 await page.screenshot({ path: new URL("../public/og.png", import.meta.url).pathname });
 await browser.close();

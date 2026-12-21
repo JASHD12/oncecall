@@ -27,7 +27,7 @@ while True:
   python3 -m http.server 3000 --directory "$T/pages" > "$T/web.log" 2>&1 &
   for _ in $(seq 30); do curl -sf http://localhost:3000/oncecall/ > /dev/null && break; sleep 1; done
   export E2E_SITE_URL=http://localhost:3000/oncecall/
-  cd web && npx playwright test e2e/offline.spec.ts e2e/layout.spec.ts
+  cd web && npx playwright test e2e/offline.spec.ts e2e/layout.spec.ts e2e/a11y.spec.ts e2e/decide.spec.ts
   exit
 elif [ "${E2E_NO_SERVERS:-0}" != 1 ] && [ "${E2E_SINGLE:-0}" = 1 ]; then
   (cd web && NEXT_PUBLIC_API_URL="" npm run build > "$T/build.log")

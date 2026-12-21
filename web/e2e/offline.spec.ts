@@ -9,7 +9,7 @@ test.describe.configure({ timeout: 60_000 });
 const expect = base.configure({ timeout: 15_000 });
 
 test("with the API stopped every page loads", async ({ page }) => {
-  for (const path of ["", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"]) {
+  for (const path of ["", "try/", "decide/", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"]) {
     await page.goto(path);
     await expect(page.getByTestId("notice")).toContainText("Research project");
   }

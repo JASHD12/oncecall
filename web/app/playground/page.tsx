@@ -95,14 +95,14 @@ export default function Playground() {
               }}
             >
               {FIELDS.map((f) => (
-                <label key={f} className="flex min-w-0 flex-col gap-1.5 text-sm font-medium text-ink">
+                <label key={f} className="flex min-w-0 flex-col gap-1.5 text-sm font-medium text-heading">
                   {QUESTION[f]}
                   <select
                     name={f}
                     value={choice[f] ?? ""}
                     disabled={busy}
                     onChange={(e) => { clearResult(); setChoice({ ...choice, [f]: e.target.value }); }}
-                    className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-800 shadow-sm focus:border-brand-500"
+                    className="w-full min-w-0 rounded-lg border border-line-strong bg-card px-3 py-2 text-sm font-normal text-body shadow-sm focus:border-accent"
                   >
                     {opts[f].map((v) => (
                       <option key={v} value={v}>
@@ -112,7 +112,7 @@ export default function Playground() {
                   </select>
                 </label>
               ))}
-              <button type="submit" disabled={busy} className="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 disabled:opacity-60">
+              <button type="submit" disabled={busy} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent shadow-sm hover:bg-accent-strong disabled:opacity-60">
                 {busy ? "Running…" : "Run"}
               </button>
               {opts.live && api === "live" && (
@@ -122,7 +122,7 @@ export default function Playground() {
                 </label>
               )}
             </form>
-            <p className="mt-4 border-t border-slate-100 pt-3 text-sm text-slate-600">
+            <p className="mt-4 border-t border-line pt-3 text-sm text-muted">
               {useModel
                 ? "The model chooses whether to retry. Turn off live mode to compare the scripted recordings."
                 : "The scripted agent retries once after an error. Run shows the trace for your selected protection."}
@@ -134,16 +134,18 @@ export default function Playground() {
         )}
         {trace && (
           <div className="space-y-3">
-            <p className="text-sm text-slate-600 [overflow-wrap:anywhere]">
+            <p className="text-sm text-muted [overflow-wrap:anywhere]">
               Your trace ·{" "}
-              <Link className="font-semibold text-brand-600 hover:underline" href={`/trace/?id=${trace.id}`}>
+              <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href={`/trace/?id=${trace.id}`}>
                 /trace/?id={trace.id}
               </Link>
             </p>
             <Trace t={trace} />
           </div>
         )}
-        <Practice api={api} />
+        <div id="practice" className="scroll-mt-20">
+          <Practice api={api} />
+        </div>
       </div>
     </Container>
   );

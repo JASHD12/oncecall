@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { KeyboardEvent } from "react";
 import type { Site } from "@/lib/data";
+import { Tabs } from "@/components/Tabs";
 
 type Run = {
   id: string;
@@ -20,11 +20,10 @@ type Studies = {
   repository: string;
 };
 
-const tabs = ["Payment", "Replication", "Retry matching"];
-const heading = "text-xl font-bold tracking-tight text-ink sm:text-2xl";
-const link = "inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline";
+const heading = "text-xl font-bold tracking-tight text-heading sm:text-2xl";
+const link = "inline-flex items-center gap-1 text-sm font-semibold text-link hover:underline";
 const grid = "grid min-w-0 items-center gap-5 p-4 sm:p-6 lg:grid-cols-[1.15fr_1fr] lg:gap-9";
-const text = "min-w-0 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base";
+const text = "min-w-0 space-y-3 text-sm leading-relaxed text-body sm:text-base";
 const label = "text-xs font-bold uppercase tracking-wider";
 
 function Payment({ without, protectedRun }: Pick<Studies, "without" | "protectedRun">) {
@@ -33,7 +32,7 @@ function Payment({ without, protectedRun }: Pick<Studies, "without" | "protected
   return (
     <div className={grid}>
       <div className={text}>
-        <p className={`${label} text-brand-700`}>Recorded simulation</p>
+        <p className={`${label} text-link`}>Recorded simulation</p>
         <h3 className={heading}>{protectedMode
           ? "The bank recognized the retry."
           : "The agent saw success. The bank paid twice."}</h3>
@@ -47,13 +46,13 @@ function Payment({ without, protectedRun }: Pick<Studies, "without" | "protected
       <div className="min-w-0 rounded-xl bg-ink p-4 text-white sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className={`${label} text-slate-300`}>Simulated bank</span>
-          <button type="button" aria-pressed={protectedMode} aria-label="Use oncecall"
+          <button type="button" aria-pressed={protectedMode}
             className="flex min-h-10 items-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:bg-white/10"
             onClick={() => setProtectedMode(!protectedMode)}>
             <span aria-hidden="true" className={`flex h-5 w-9 items-center rounded-full p-1 ${protectedMode ? "justify-end bg-emerald-500" : "bg-slate-500"}`}>
               <span className="size-3 rounded-full bg-white" />
             </span>
-            oncecall {protectedMode ? "on" : "off"}
+            <span>Use oncecall<span aria-hidden="true">: {protectedMode ? "on" : "off"}</span></span>
           </button>
         </div>
         <div aria-live="polite" aria-atomic="true" data-testid="case-payment">
@@ -85,7 +84,7 @@ function Replication({ replication: run, cases, repository }: Pick<Studies, "rep
   return (
     <div className={grid}>
       <div className={text}>
-        <p className={`${label} text-brand-700`}>Pre-registered · IdempotencyBench</p>
+        <p className={`${label} text-link`}>Pre-registered · IdempotencyBench</p>
         <h3 className={heading}>Why did the model rarely repeat an action?</h3>
         <p>
           Claude Haiku 5.5 could check what had already happened. When the service ignored keys,
@@ -102,9 +101,9 @@ function Replication({ replication: run, cases, repository }: Pick<Studies, "rep
           <a className={link} href={`${repository}/blob/main/docs/REPLICATION.md`}>Replication report ↗</a>
         </div>
       </div>
-      <div className="min-w-0 rounded-xl bg-brand-50 p-4 sm:p-5">
-        <h4 className={`${label} text-brand-700`}>Real model · simulated services</h4>
-        <dl data-testid="case-replication" className="mt-3 divide-y divide-brand-200 text-sm text-slate-700">
+      <div className="min-w-0 rounded-xl bg-accent-soft p-4 sm:p-5">
+        <h4 className={`${label} text-link`}>Real model · simulated services</h4>
+        <dl data-testid="case-replication" className="mt-3 divide-y divide-accent-line text-sm text-body">
           {[
             ["Repeated effect", run.repeated, run.scored],
             ["Repeated without protection", run.repeated_without_protection, run.without_protection],
@@ -112,16 +111,16 @@ function Replication({ replication: run, cases, repository }: Pick<Studies, "rep
           ].map(([title, count, total]) => (
             <div key={title} className="flex flex-wrap items-center justify-between gap-1 py-2">
               <dt>{title}</dt>
-              <dd className="font-bold tabular-nums text-ink">{count} of {total}</dd>
+              <dd className="font-bold tabular-nums text-heading">{count} of {total}</dd>
             </div>
           ))}
         </dl>
-        <details className="group mt-3 rounded-lg bg-white p-3 text-sm">
-          <summary className="flex cursor-pointer items-center justify-between gap-2 font-semibold text-ink">
+        <details className="group mt-3 rounded-lg bg-card p-3 text-sm">
+          <summary className="flex cursor-pointer items-center justify-between gap-2 font-semibold text-heading">
             Why did payment tasks fail?
-            <span aria-hidden="true" className="text-brand-600 group-open:rotate-180">⌄</span>
+            <span aria-hidden="true" className="text-link group-open:rotate-180">⌄</span>
           </summary>
-          <p className="mt-2 leading-relaxed text-slate-700">
+          <p className="mt-2 leading-relaxed text-body">
             In {cases.payment_misses} of {cases.payments} payment tasks, the payment happened once but the
             memo failed the exact text check. The model added “Payment for” before the invoice ID.
           </p>
@@ -147,19 +146,19 @@ function Matching({ cases, repository }: Pick<Studies, "cases" | "repository">) 
         </p>
         <a className={link} href={`${repository}/blob/main/docs/REPHRASE.md`}>Read the experiment and decision ↗</a>
       </div>
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
-        <h4 className={`${label} text-amber-900`}>Incorrect holds on distinct test calls</h4>
+      <div className="rounded-xl border border-held-line bg-held-soft p-4 sm:p-5">
+        <h4 className={`${label} text-held`}>Incorrect holds on distinct test calls</h4>
         <dl data-testid="case-matching" className="mt-4 grid grid-cols-2 gap-3">
           {([["Exact arguments", cases.exact_holds], ["Fields + word overlap", cases.false_holds]] as const).map(([method, count]) => (
-            <div key={method} className="flex min-w-0 flex-col gap-3 rounded-lg bg-white p-3">
-              <dt className="flex-1 text-sm font-medium text-slate-700">{method}</dt>
-              <dd className="flex flex-wrap items-baseline gap-x-1 text-sm tabular-nums text-slate-600">
-                <strong className={`text-3xl ${count ? "text-held" : "text-ink"}`}>{count}</strong> of {cases.distinct}
+            <div key={method} className="flex min-w-0 flex-col gap-3 rounded-lg bg-card p-3">
+              <dt className="flex-1 text-sm font-medium text-body">{method}</dt>
+              <dd className="flex flex-wrap items-baseline gap-x-1 text-sm tabular-nums text-muted">
+                <strong className={`text-3xl ${count ? "text-held" : "text-heading"}`}>{count}</strong> of {cases.distinct}
               </dd>
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-sm leading-relaxed text-amber-950">
+        <p className="mt-3 text-sm leading-relaxed text-held">
           The test paired different tasks that could share a payee, calendar or much of a title.
         </p>
       </div>
@@ -169,36 +168,17 @@ function Matching({ cases, repository }: Pick<Studies, "cases" | "repository">) 
 
 /** Server-supplied evidence keeps the complete run archive out of this client component. */
 export function CaseStudies(studies: Studies) {
-  const [active, setActive] = useState(0);
-  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const next = {
-      ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      Home: 0, End: tabs.length - 1,
-    }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    setActive(next);
-    document.getElementById(`case-tab-${next}`)?.focus();
-  }
   return (
-    <section id="case-studies" aria-labelledby="case-heading" className="scroll-mt-24 pt-9">
-      <h2 id="case-heading" className="mb-4 text-2xl font-bold tracking-tight text-ink">Case studies</h2>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div role="tablist" aria-label="Case studies" className="flex border-b border-slate-200 bg-slate-50 p-1.5">
-          {tabs.map((tab, index) => (
-            <button type="button" role="tab" key={tab} id={`case-tab-${index}`}
-              aria-selected={index === active} aria-controls={`case-panel-${index}`} tabIndex={active === index ? 0 : -1}
-              onClick={() => setActive(index)} onKeyDown={(e) => navigate(e, index)}
-              className="min-h-11 min-w-0 flex-1 rounded-lg px-1 text-xs font-semibold text-slate-700 hover:bg-brand-100 aria-selected:hover:bg-brand-700 aria-selected:bg-brand-600 aria-selected:text-white sm:text-sm">
-              {tab}
-            </button>
-          ))}
-        </div>
-        {[<Payment key="payment" {...studies} />, <Replication key="replication" {...studies} />, <Matching key="matching" {...studies} />].map((panel, index) => (
-          <div role="tabpanel" key={panel.key} id={`case-panel-${index}`} aria-labelledby={`case-tab-${index}`}
-            hidden={active !== index} tabIndex={0} className="focus-visible:-outline-offset-2">{panel}</div>
-        ))}
-      </div>
+    <section id="case-studies" aria-labelledby="case-heading" className="scroll-mt-32 py-5 sm:py-8">
+      <h2 id="case-heading" className="mb-4 text-2xl font-bold tracking-tight text-heading">Case studies</h2>
+      <Tabs
+        name="Case studies"
+        tabs={[
+          { id: "payment", title: "Payment", body: <Payment {...studies} /> },
+          { id: "replication", title: "Replication", body: <Replication {...studies} /> },
+          { id: "matching", title: "Retry matching", body: <Matching {...studies} /> },
+        ]}
+      />
     </section>
   );
 }

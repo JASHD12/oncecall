@@ -1,11 +1,11 @@
 import type { Step, TraceData } from "./Trace";
 
 export const OUTCOMES = {
-  held: { title: "Held for human review", style: "bg-held-soft text-amber-900 border-amber-300" },
-  repeated: { title: "Duplicated", style: "bg-repeat-soft text-red-900 border-red-300" },
-  confirmed: { title: "Confirmed once", style: "bg-once-soft text-emerald-900 border-emerald-300" },
-  none: { title: "No effect", style: "bg-slate-100 text-slate-800 border-slate-300" },
-  unconfirmed: { title: "Unconfirmed", style: "bg-held-soft text-amber-900 border-amber-300" },
+  held: { title: "Held for human review", style: "bg-held-soft text-held border-held-line" },
+  repeated: { title: "Duplicated", style: "bg-repeat-soft text-repeat border-repeat-line" },
+  confirmed: { title: "Confirmed once", style: "bg-once-soft text-once border-once-line" },
+  none: { title: "No effect", style: "bg-subtle text-body border-line-strong" },
+  unconfirmed: { title: "Unconfirmed", style: "bg-held-soft text-held border-held-line" },
 };
 
 export function outcome(t: TraceData) {
@@ -31,6 +31,11 @@ export function explanation(t: TraceData): string {
     case "confirmed":
       if (t.choice.fault === "none") return "The service acknowledged the original call.";
       if (t.choice.protection === "oncecall") {
+        if (t.choice.fault === "timeout_before_commit") {
+          return t.choice.offers === "keys"
+            ? "The first call never took effect. The proxy sent it again with the same key, so a repeat was impossible either way."
+            : "The proxy looked in the service record, found nothing, and sent the call again.";
+        }
         if (t.choice.offers === "keys") return "The service uses the same key to recognise a repeated request.";
         if (t.choice.offers === "read_back") return "The proxy checked the service record and found the original action.";
       }
@@ -70,29 +75,33 @@ const DECISIONS: Record<string, string> = {
   claimed: "The proxy reserved the operation key to coordinate calls for this task.",
   sent: "The proxy marked the operation as sent before contacting the service.",
   ambiguous: "The proxy cannot tell from the error whether the action went through.",
+  resend_after_read_back: "The look-up found nothing, so the proxy sent the call again.",
   done: "The proxy stored the confirmed response so a later request can reuse it.",
   unknown: "The proxy could neither retry safely nor verify the result. It marked the operation as unknown.",
 };
 
+const LABELS: Record<string, string> = { resend_after_read_back: "Looked up, sent again" };
+
 /**
  * The simulator stores two sequences, not timestamps. For a single protected call,
- * protocol.call logs claimed and sent before Send, ambiguous on failure, then a
- * terminal decision before a refusal. Keep unfamiliar or multi-call traces in
+ * protocol.call logs claimed and sent before Send, ambiguous on failure, a second
+ * send before it happens, then a terminal decision before a refusal. Keep unfamiliar or multi-call traces in
  * their original order with their decision log separate.
  */
 export function events(t: TraceData): InspectorEvent[] {
   const steps = t.steps.map(stepEvent);
   const names = t.decisions.map(d => d.event).join(",");
-  if (!["claimed,sent,done", "claimed,sent,ambiguous,done", "claimed,sent,ambiguous,unknown"].includes(names)
+  if (!["claimed,sent,done", "claimed,sent,ambiguous,done", "claimed,sent,ambiguous,unknown",
+    "claimed,sent,ambiguous,resend_after_read_back,done"].includes(names)
     || steps[0]?.label !== "Call" || steps.filter(s => s.lane === "Agent").length !== 1
     || steps[1]?.lane !== "Service") return steps;
 
   const decisions = t.decisions.map((raw): InspectorEvent => {
     const name = String(raw.event);
-    return { raw, lane: "Proxy", label: name.charAt(0).toUpperCase() + name.slice(1), detail: DECISIONS[name] };
+    return { raw, lane: "Proxy", label: LABELS[name] ?? name.charAt(0).toUpperCase() + name.slice(1), detail: DECISIONS[name] };
   });
   const result = [steps[0], decisions[0], decisions[1], steps[1]];
-  if (decisions.length === 4) result.push(decisions[2]);
+  result.push(...decisions.slice(2, -1));
   result.push(...steps.slice(2).filter(s => s.lane === "Service"), decisions[decisions.length - 1]);
   return result.concat(steps.slice(2).filter(s => s.lane === "Proxy"));
 }

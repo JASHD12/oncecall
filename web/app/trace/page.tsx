@@ -43,24 +43,24 @@ function Run({ id, step }: { id: string; step: number }) {
   return (
     <div className="space-y-5">
       <nav aria-label="Recorded examples" className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 text-sm font-semibold text-slate-600">Recorded examples</span>
+        <span className="mr-2 text-sm font-semibold text-muted">Recorded examples</span>
         {examples.map(([key, title]) => (
           <Link key={key} href={`/trace/?id=${key}`} aria-current={trace?.id === key ? "page" : undefined}
-            className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand-500 aria-[current=page]:border-brand-600 aria-[current=page]:bg-brand-600 aria-[current=page]:text-white">
+            className="rounded-full border border-line-strong bg-card px-4 py-2 text-sm font-semibold text-body hover:border-accent aria-[current=page]:border-accent aria-[current=page]:bg-accent aria-[current=page]:text-on-accent">
             {title}
           </Link>
         ))}
       </nav>
       {fallback && (
-        <p role="alert" className="rounded-xl border border-amber-300 bg-held-soft p-4 text-sm text-amber-900">
+        <p role="alert" className="rounded-xl border border-held-line bg-held-soft p-4 text-sm text-held">
           That run is unavailable. It may have expired or the demo may be waking. Showing a recorded duplicate payment instead.
         </p>
       )}
       {error ? <p role="alert">Could not load a trace. Refresh to try again.</p>
         : trace ? <Trace t={trace} initialStep={fallback ? 1 : step} />
         : <p role="status">Loading trace…</p>}
-      <p className="text-sm text-slate-600">Live links can expire when the demo restarts. Download the JSON to keep a copy.{" "}
-        <Link href="/playground/" className="font-semibold text-brand-700 hover:underline">Try another failure →</Link>
+      <p className="text-sm text-muted">Links to runs of the live model can expire. Download the JSON to keep a copy.{" "}
+        <Link href="/playground/" className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current">Try another failure →</Link>
       </p>
     </div>
   );

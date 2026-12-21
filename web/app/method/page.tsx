@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { data } from "@/lib/data";
-import { Card, Container, PageHeader, Section } from "@/components/ui";
+import { ScrollCard, Container, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Method and limits",
@@ -23,17 +23,17 @@ export default function Method() {
           ["Retry once", "Send the request again with the same inputs."],
           ["Count the effects", "Read the service record independently. Two payments for one invoice reveal a duplicate."],
         ].map(([title, detail], i) => (
-          <li key={title} className="rounded-xl bg-brand-50 p-4">
-            <h2 className="font-bold text-ink"><span className="mr-2 text-brand-700">{i + 1}</span>{title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">{detail}</p>
+          <li key={title} className="rounded-xl bg-accent-soft p-4">
+            <h2 className="font-bold text-heading"><span className="mr-2 text-link">{i + 1}</span>{title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-body">{detail}</p>
           </li>
         ))}
       </ol>
-      <nav aria-label="Check the method" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-brand-700">
+      <nav aria-label="Check the method" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-link">
         <Link href="/trace/" className="hover:underline">Inspect a duplicate payment →</Link>
         <a href="#neighbours" className="hover:underline">Compare testing tools ↓</a>
       </nav>
-      <div className="prose-site max-w-3xl text-slate-700">
+      <div className="prose-site max-w-3xl text-body">
         <Section title="What oncecall can and cannot promise">
           <ul className="space-y-2">
             <Point tone="bg-once">If the service accepts an idempotency key, a retry reuses the key and the service does the action once.</Point>
@@ -60,9 +60,9 @@ export default function Method() {
           </p>
         }
       >
-        <Card flush className="overflow-x-auto">
+        <ScrollCard label="What each tool checks">
           <table className="w-full min-w-[900px] text-sm" data-testid="neighbours">
-            <thead className="bg-slate-50 text-left text-xs text-slate-500">
+            <thead className="bg-subtle text-left text-xs text-muted">
               <tr>
                 {data.neighbours.columns.map((c) => (
                   <th key={c} className="px-3 py-2.5 align-top font-semibold">
@@ -71,10 +71,10 @@ export default function Method() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {data.neighbours.rows.map((r) => (
-                <tr key={r.name} className={r.name === "oncecall" ? "bg-brand-50/60" : undefined}>
-                  <td className="sticky left-0 max-w-36 bg-white px-3 py-2 align-top font-semibold text-ink [overflow-wrap:anywhere]">
+                <tr key={r.name} className={r.name === "oncecall" ? "bg-accent-soft/60" : undefined}>
+                  <td className="sticky left-0 max-w-36 bg-card px-3 py-2 align-top font-semibold text-heading [overflow-wrap:anywhere]">
                     {r.link ? (
                       <a className="hover:underline" href={r.link}>
                         {r.name}
@@ -84,11 +84,11 @@ export default function Method() {
                     )}
                   </td>
                   {[r.tests, r.state, r.faults, r.ci, r.safe, r.licence].map((cell, i) => (
-                    <td key={i} className="px-3 py-2 align-top text-slate-600">
+                    <td key={i} className="px-3 py-2 align-top text-muted">
                       {cell.replace(/`/g, "")}
                     </td>
                   ))}
-                  <td className="px-3 py-2 align-top text-slate-600">
+                  <td className="px-3 py-2 align-top text-muted">
                     {r.release}
                     {r.release_date ? `, ${r.release_date}` : ""}
                   </td>
@@ -96,14 +96,14 @@ export default function Method() {
               ))}
             </tbody>
           </table>
-        </Card>
-        <p className="text-sm text-slate-600">
+        </ScrollCard>
+        <p className="text-sm text-muted">
           Related work and the full design:{" "}
-          <a className="font-semibold text-brand-600 hover:underline" href={file("docs/RELATED_WORK.md")}>
+          <a className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href={file("docs/RELATED_WORK.md")}>
             docs/RELATED_WORK.md
           </a>{" "}
           and{" "}
-          <a className="font-semibold text-brand-600 hover:underline" href={file("docs/DESIGN.md")}>
+          <a className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href={file("docs/DESIGN.md")}>
             docs/DESIGN.md
           </a>
           .

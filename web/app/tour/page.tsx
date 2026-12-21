@@ -95,10 +95,10 @@ export default function Tour() {
       <div className="space-y-4">
         <Waking state={api} />
         <div className="flex flex-wrap items-center gap-3">
-          <button onClick={runAll} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
+          <button onClick={runAll} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent shadow-sm hover:bg-accent-strong">
             Run all three
           </button>
-          <span className="text-sm text-slate-500">The runs play by themselves; run them again at any time.</span>
+          <span className="text-sm text-muted">The runs play by themselves; run them again at any time.</span>
         </div>
         <div className={`grid gap-4 ${steps.length > 3 ? "md:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {steps.map((s, i) => {
@@ -112,7 +112,7 @@ export default function Tour() {
                   </button>
                 </div>
                 <p className="text-sm leading-relaxed text-slate-300">{s.text}</p>
-                {!r && <p className="text-sm text-slate-500">Waiting to play…</p>}
+                {!r && <p className="text-sm text-slate-300">Waiting to play…</p>}
                 {r && "error" in r && (
                   <p role="alert" className="text-sm text-red-300">
                     {r.error}
@@ -156,17 +156,17 @@ export default function Tour() {
             );
           })}
         </div>
-        <p className="pt-4 text-sm text-slate-600">
+        <p className="pt-4 text-sm text-muted">
           Next:{" "}
-          <Link className="font-semibold text-brand-600 hover:underline" href="/playground/">
+          <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href="/playground/">
             try other failures
           </Link>
           ,{" "}
-          <Link className="font-semibold text-brand-600 hover:underline" href="/results/">
+          <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href="/results/">
             see the measured results
           </Link>
           , or take{" "}
-          <Link className="font-semibold text-brand-600 hover:underline" href="/review/">
+          <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href="/review/">
             the engineering tour
           </Link>
           .

@@ -16,7 +16,7 @@ API settings, all through the environment:
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `ONCECALL_API_DB` | path of the SQLite file (traces, daily spending) | `oncecall-api.db` |
+| `ONCECALL_API_DB` | path of the SQLite file (live-model runs, counts per day, daily spending) | `oncecall-api.db` |
 | `ONCECALL_API_ORIGINS` | comma list of site origins allowed by CORS | none (no browser calls from other origins) |
 | `ONCECALL_NAME_LIBRARIES` | `1` shows library names; only after the 14-day wait (H12) | off |
 
@@ -136,7 +136,7 @@ Pages is on with source "GitHub Actions" (H27) and the variable is set.
 
 While the API does not answer within 4 seconds (a sleeping Space takes longer to start),
 the tour and the playground say "the live demo is waking" and play recorded runs:
-`web/data/recorded.json`, every scripted run (108 choices, seed 1), built by
+`web/data/recorded.json`, every scripted run (126 choices, seed 1), built by
 `oncecall site-data` with the function the API runs and labelled "recorded". The page
 asks again every 10 seconds and switches to live runs when the API answers. Practice
 sandboxes and the live model need the API and stay hidden until then. Trace links of
@@ -167,6 +167,25 @@ The export leaves the workflow out of the public copy. To read the record:
 `git show origin/traffic:traffic.json`. A missed week loses nothing as long as the
 next run comes within 14 days.
 
+## Many visitors at once (T214)
+
+```bash
+uv run python scripts/load_check.py --url http://127.0.0.1:7860 --visitors 200
+```
+
+Each visitor opens the home page with its scripts, asks for the menus and runs three
+cases. The script refuses any address that is not this machine: the live demo is one small
+shared computer.
+
+Run locally on 2026-12-21 (4 cores shared by the server and the visitors, the server
+process with the settings of `docker/space.Dockerfile`, no container because the machine
+had no Docker daemon): 200 visitors at once, 2,800 requests in 10.4 to 10.7 seconds in four
+runs, none failed; the median playground run took 350 to 377 ms, a visitor received 206 KB.
+An earlier run lost one connection. The likely cause is the server closing connections that
+were quiet for 5 seconds; the container now waits 60. This was not reproduced on purpose.
+The free Space has fewer cores, so expect it to be slower; the site on GitHub Pages does
+not depend on it.
+
 ## Backup and restore
 
 ```bash
@@ -189,4 +208,6 @@ effects), backed up (`{"runs": 1, "spend": 0}`), stopped the API, deleted the da
 restored, restarted: the trace came back with two effects.
 
 The stored results the site shows are in git, so they need no backup; the database holds
-only playground traces and the spending totals.
+only runs of the live model (the newest 1,000), counts per day and the spending totals.
+Scripted runs are not stored since T214: their link names the choice, which makes the same
+run again.

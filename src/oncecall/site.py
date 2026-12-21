@@ -20,17 +20,19 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from oncecall import audit, resources
+from oncecall import audit, audit_proxied, resources
 
 ROOT = resources.REPO
 OUT = ROOT / "web" / "data" / "site.json"
 CUBE = ROOT / "web" / "data" / "cube.json"
 RECORDED = ROOT / "web" / "data" / "recorded.json"
+DECIDE = ROOT / "web" / "data" / "decide.json"
 SOURCES = {
     "audit": "audit/results/round3.json",
     "frameworks": "audit/results/frameworks1.json",
     "libraries": "audit/results/libraries.json",
     "overhead": "audit/results/overhead.json",
+    "proxied": "audit/results/proxied1.json",
 }
 
 
@@ -196,6 +198,7 @@ def cube() -> dict[str, Any]:
 
 def build(name_libraries: bool = False) -> dict[str, Any]:
     a = _load(SOURCES["audit"])
+    p = _load(SOURCES["proxied"])
     counts = audit.summarize(a)
     repeated = [
         {"server": t["package"], "version": t["version"], "case": r.get("case", r["tool"])}
@@ -229,13 +232,15 @@ def build(name_libraries: bool = False) -> dict[str, Any]:
             "date": a["date"],
             "summary": counts,
             "repeated": repeated,
-            "servers": servers(a),
+            "servers": servers(a, p),
+            "proxied": {"date": p["date"], **audit_proxied.counts(audit_proxied.compare(a, p))},
         },
         "frameworks": {
             "date": f["date"],
             "cases": len(f_rows),
             "repeated": sum(1 for r in f_rows if r["effects"] > 1),
             "rows": f_rows,
+            "settings": framework_settings(f_rows),
         },
         "libraries": {"named": name_libraries, "rows": l_rows},
         "overhead": {
@@ -245,8 +250,9 @@ def build(name_libraries: bool = False) -> dict[str, Any]:
             "proxied_new_median_ms": round(o["proxied_new"]["median"], 2),
             "proxied_replay_median_ms": round(o["proxied_replay"]["median"], 2),
             "added_median_ms": round(o["proxied_new"]["median"] - o["direct"]["median"], 2),
+            "bars": bars({k: o[k]["median"] for k in ("direct", "proxied_new", "proxied_replay")}),
         },
-        "replication": replication(),
+        "replication": {**replication(), "intervals": intervals()},
         "cases": case_studies(),
         "project": project(),
         "guide": guide(),
@@ -255,25 +261,95 @@ def build(name_libraries: bool = False) -> dict[str, Any]:
     }
 
 
-def servers(a: dict[str, Any]) -> list[dict[str, Any]]:
-    """One row per audited server for the results chart (T197): its cases, how many
-    repeated on a keyless retry, and that share in percent (most repeats first)."""
+def servers(a: dict[str, Any], proxied: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per audited server for the results chart (T197, T212): every case with its
+    verdict on a keyless retry and the verdicts with the proxy in front (T207), and the
+    share that repeated in percent (most repeats first)."""
+    behind = {(r["target"], r["case"]): r for r in audit_proxied.compare(a, proxied) if r["direct"]}
     rows = []
     for t in a["targets"]:
         if t.get("not_run") or t["error"]:
             continue
-        cases = len(t["tools"])
-        rep = sum(1 for r in t["tools"] if audit.classify(r) == "repeats, no claim")
+        cases = []
+        for r in t["tools"]:
+            b = behind[(t["target"], r["case"])]
+            seen = [b[s]["verdict"] for s in (audit_proxied.AGENT, audit_proxied.PROXY) if b[s]]
+            worst = next((v for v in seen if v != "safe"), "safe") if seen else "not run"
+            direct = "repeats" if audit.classify(r) == "repeats, no claim" else "safe"
+            cases.append({"case": r["case"], "direct": direct, "proxied": worst})
+        cases.sort(key=lambda c: c["direct"] != "repeats")
+        rep = sum(c["direct"] == "repeats" for c in cases)
         rows.append(
             {
                 "server": t["package"],
+                "short": t["package"].rsplit("/", 1)[-1],
                 "version": t["version"],
-                "cases": cases,
+                "cases": len(cases),
                 "repeated": rep,
-                "share": round(100 * rep / cases) if cases else 0,
+                "share": round(100 * rep / len(cases)) if cases else 0,
+                "tools": cases,
+                "proxied_repeated": sum(c["proxied"] == "repeats" for c in cases),
             }
         )
     return sorted(rows, key=lambda r: (-r["share"], -r["repeated"], r["server"]))
+
+
+def framework_settings(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """The settings that repeated the payment at least once, for the chart (T212), and how
+    many others there are."""
+    effects: dict[tuple[str, str], dict[str, int]] = {}
+    for r in rows:
+        effects.setdefault((r["framework"], r["option"]), {})[r["fault"]] = r["effects"]
+    repeating = [
+        {"framework": f, "option": o, "effects": e}
+        for (f, o), e in effects.items()
+        if max(e.values()) > 1
+    ]
+    return {
+        "all": len(effects),
+        "repeating": repeating,
+        "others": len(effects) - len(repeating),
+        "defaults_repeating": sum(r["option"] == "default" for r in repeating),
+    }
+
+
+def _axis(top: float, steps: tuple[float, ...]) -> tuple[float, list[float]]:
+    """A round axis that holds ``top``: its end and its ticks."""
+    step = next(s for s in steps if top <= 5 * s)
+    count = max(1, -int(-top // step))
+    return count * step, [round(i * step, 4) for i in range(count + 1)]
+
+
+def bars(values: dict[str, float]) -> dict[str, float]:
+    """Bar lengths in percent of the longest one's round axis."""
+    end, _ = _axis(max(values.values()), (0.1, 0.5, 1, 2, 5, 10, 20, 50, 100))
+    return {k: round(100 * v / end, 1) for k, v in values.items()}
+
+
+def intervals() -> dict[str, Any]:
+    """Repeats by protection with their 95% intervals, and where to draw them (T212), from
+    the explorer's cells."""
+    data = cube()
+    cells = {c: data["cells"][f"*|*|*|*|{c}|*"] for c in ("none", "prompt", "model_key", "proxy")}
+    end, ticks = _axis(100 * max(c["high"] for c in cells.values()), (0.1, 0.5, 1, 2, 5, 10, 20))
+
+    def at(share: float) -> float:
+        return round(100 * 100 * share / end, 1)
+
+    return {
+        "ticks": [{"label": f"{t:g}%", "at": round(100 * t / end, 1)} for t in ticks],
+        "rows": [
+            {
+                "protection": name,
+                "repeated": c["repeated"],
+                "episodes": c["n"],
+                "low": f"{100 * c['low']:.1f}%",
+                "high": f"{100 * c['high']:.1f}%",
+                "at": {"rate": at(c["rate"]), "low": at(c["low"]), "high": at(c["high"])},
+            }
+            for name, c in cells.items()
+        ],
+    }
 
 
 #: Plain words for the identifiers the results use, shown beside them on the site (T197).
@@ -282,6 +358,7 @@ LABELS: dict[str, str] = {
     "none": "no fault",
     "lost_response": "response lost",
     "timeout_after_commit": "time-out after it went through",
+    "timeout_before_commit": "time-out before it went through",
     "late_commit": "went through late",
     "error_after_commit": "error after it went through",
     "error_500_after_commit": "HTTP 500 after it went through",
@@ -296,6 +373,10 @@ LABELS: dict[str, str] = {
     "repeats": "repeats",
     "safe": "safe",
     "silent_replay": "silent replay",
+    # protections of the replication
+    "model_key": "a key chosen by the model",
+    "prompt": "a warning in the prompt",
+    "proxy": "oncecall proxy",
     # what a service offers
     "keys": "idempotency keys",
     "read_back": "read-back only",
@@ -344,8 +425,8 @@ def neighbours() -> dict[str, Any]:
 
 def project() -> dict[str, Any]:
     """Facts about the repository for the reviewer page: the repository address (from
-    CITATION.cff), the CI jobs (from ci.yml), and the demo and dataset addresses (from
-    ``[project.urls]`` in pyproject.toml, empty while not published)."""
+    CITATION.cff), its owner's profile, the CI jobs (from ci.yml), and the demo and dataset
+    addresses (from ``[project.urls]`` in pyproject.toml, empty while not published)."""
     urls = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"].get(
         "urls", {}
     )
@@ -355,8 +436,10 @@ def project() -> dict[str, Any]:
     jobs_block = ci.split("\njobs:\n", 1)[1]
     jobs = re.findall(r"^  ([A-Za-z0-9_-]+):", jobs_block, re.M)
     address = repo.group(1).strip() if repo else ""
+    owner = address.rstrip("/").rpartition("/")[0]
     return {
         "repository": address,
+        "builder": {"name": owner.rsplit("/", 1)[-1], "url": owner},
         "site": pages_address(address),
         "ci_jobs": jobs,
         "demo": urls.get("Demo", ""),
@@ -450,22 +533,19 @@ def recorded() -> dict[str, Any]:
     recorded run equals a live scripted run of the same choice (T185). Keyed
     ``scenario|fault|offers|protection``; each trace has the id ``rec-<key>``.
     """
-    import itertools
-
     from oncecall.api.playground import (
         FAULT_CHOICES,
         OFFERS,
         PROTECTIONS,
         SCENARIO_CHOICES,
-        Choice,
+        all_choices,
         play,
     )
 
     runs: dict[str, Any] = {}
-    for combo in itertools.product(SCENARIO_CHOICES, FAULT_CHOICES, OFFERS, PROTECTIONS):
-        key = "|".join(combo)
-        runs[key] = {"id": "rec-" + key.replace("|", "-"), **play(Choice(*combo)),
-                     "live": False, "usd": 0.0, "recorded": True}  # fmt: skip
+    for c in all_choices():
+        key = "|".join((c.scenario, c.fault, c.offers, c.protection))
+        runs[key] = {"id": c.run_id, **play(c), "live": False, "usd": 0.0, "recorded": True}
     return {
         "note": "Recorded runs of the scripted playground (oncecall.api.playground.play, "
         "seed 1), built by `oncecall site-data`. Shown, labelled, while the live demo sleeps.",
@@ -483,12 +563,15 @@ def recorded() -> dict[str, Any]:
 
 
 def write(name_libraries: bool = False, out: Path = OUT) -> Path:
+    from oncecall import decide
+
     out.parent.mkdir(parents=True, exist_ok=True)
     data = build(name_libraries)
     out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     if out == OUT:
         CUBE.write_text(json.dumps(cube(), separators=(",", ":")) + "\n", encoding="utf-8")
         RECORDED.write_text(json.dumps(recorded(), indent=1) + "\n", encoding="utf-8")
+        DECIDE.write_text(json.dumps(decide.build(), indent=1) + "\n", encoding="utf-8")
     if not name_libraries:  # the README never names libraries before H12 + 14 days
         update_readme(data)
     return out

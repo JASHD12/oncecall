@@ -104,17 +104,17 @@ export default function Review() {
         }
       />
 
-      <nav aria-label="Choose a tour length" className="grid gap-4 md:grid-cols-3">
+      <nav aria-label="Choose a tour length" className="grid gap-2 md:grid-cols-3 md:gap-4">
         {[
           { time: "2 minutes", href: "/tour/", title: "Watch a payment retry", text: "See the same failure produce a duplicate, a single payment or a hold." },
           { time: "10 minutes", href: "#architecture", title: "Follow the request", text: "Select a component to see how it handles uncertainty and where it is tested." },
           { time: "30 minutes", href: "#paths", title: "Check the evidence", text: "Choose an engineering question, inspect a run and read the code behind it." },
         ].map((tour) => (
           <Link key={tour.href} href={tour.href}
-            className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-500 hover:shadow-md">
-            <span className="text-sm font-bold text-brand-700">{tour.time}</span>
-            <span className="mt-1 block font-bold text-ink group-hover:text-brand-700">{tour.title} <span aria-hidden="true">→</span></span>
-            <span className="mt-2 block text-sm leading-relaxed text-slate-600">{tour.text}</span>
+            className="group rounded-2xl border border-line bg-card px-4 py-3 shadow-sm transition hover:border-accent hover:shadow-md md:p-5">
+            <span className="text-sm font-bold text-link">{tour.time}</span>
+            <span className="mt-1 block font-bold text-heading group-hover:text-link">{tour.title} <span aria-hidden="true">→</span></span>
+            <span className="mt-2 hidden text-sm leading-relaxed text-muted md:block">{tour.text}</span>
           </Link>
         ))}
       </nav>
@@ -136,31 +136,34 @@ export default function Review() {
       </aside>
 
       <Section id="paths" title="Four ways to inspect the evidence"
-        lead={<>Each path pairs a design decision with a measured result and its limits. See the <Link className="font-semibold text-brand-700 hover:underline" href="/results/">full results</Link> or review the <Link className="font-semibold text-brand-700 hover:underline" href="/method/">method</Link>.</>}>
-        <div className="grid gap-5 lg:grid-cols-2">
+        lead={<>Each path pairs a design decision with a measured result and its limits. See the <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href="/results/">full results</Link> or review the <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href="/method/">method</Link>.</>}>
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           {paths.map((path) => (
             <article id={path.id} key={path.id} data-testid={`path-${path.id}`} className="min-w-0 scroll-mt-24">
-              <Card className="flex h-full flex-col gap-4">
+              <Card className="flex h-full flex-col gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-brand-700">{path.role}</p>
-                  <h3 className="mt-1 text-xl font-bold tracking-tight text-ink">{path.question}</h3>
+                  <p className="text-xs font-bold uppercase tracking-wider text-link">{path.role}</p>
+                  <h3 className="mt-1 text-xl font-bold tracking-tight text-heading">{path.question}</h3>
                 </div>
-                <div className="rounded-xl bg-brand-50 p-4">
-                  <p className="text-2xl font-bold tracking-tight text-brand-700">{path.result}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-700">{path.caption}</p>
+                <div className="rounded-xl bg-accent-soft px-4 py-3">
+                  <p className="text-2xl font-bold tracking-tight text-link">{path.result}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-body">{path.caption}</p>
                 </div>
-                <p className="leading-relaxed text-slate-700">{path.decision}</p>
-                <p className="text-sm leading-relaxed text-slate-600">
-                  <strong className="text-ink">Limit. </strong>{path.limit}
-                </p>
-                <div className="mt-auto border-t border-slate-200 pt-4">
-                  <Link className="font-semibold text-brand-700 hover:underline" href={path.demo}>
+                <details className="group text-sm leading-relaxed">
+                  <summary className="cursor-pointer py-1 font-semibold text-heading">The decision and its limit <span aria-hidden="true" className="inline-block text-muted group-open:rotate-180">▾</span></summary>
+                  <p className="mt-2 text-body">{path.decision}</p>
+                  <p className="mt-2 text-muted">
+                    <strong className="text-heading">Limit. </strong>{path.limit}
+                  </p>
+                </details>
+                <div className="mt-auto border-t border-line pt-3">
+                  <Link className="font-semibold text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href={path.demo}>
                     {path.action} <span aria-hidden="true">→</span>
                   </Link>
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-700">
-                    <a className="underline underline-offset-4 hover:text-brand-700" href={path.source}>Source</a>
-                    <a className="underline underline-offset-4 hover:text-brand-700" href={path.test}>Tests</a>
-                    <a className="underline underline-offset-4 hover:text-brand-700" href={path.report}>{path.id === "ml" ? "Study plan" : path.id === "backend" ? "Raw data" : "Report"}</a>
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-body">
+                    <a className="underline underline-offset-4 hover:text-link" href={path.source}>Source</a>
+                    <a className="underline underline-offset-4 hover:text-link" href={path.test}>Tests</a>
+                    <a className="underline underline-offset-4 hover:text-link" href={path.report}>{path.id === "ml" ? "Study plan" : path.id === "backend" ? "Raw data" : "Report"}</a>
                   </div>
                 </div>
               </Card>
@@ -170,17 +173,17 @@ export default function Review() {
       </Section>
 
       <Section title="Checks and further reading">
-        <p data-testid="checks" className="max-w-3xl leading-relaxed text-slate-700">
+        <p data-testid="checks" className="max-w-3xl leading-relaxed text-body">
           Run <code className="code-inline">make check</code> offline for unit, property and simulation tests.
           The CI workflow defines {data.project.ci_jobs.length} jobs.
         </p>
-        <details className="rounded-xl border border-slate-200 bg-white">
-          <summary className="flex cursor-pointer items-center justify-between p-4 font-semibold text-ink">
+        <details className="rounded-xl border border-line bg-card">
+          <summary className="flex cursor-pointer items-center justify-between p-4 font-semibold text-heading">
             Code, design notes and operations <span aria-hidden="true">↕</span>
           </summary>
-          <ul className="grid gap-3 border-t border-slate-200 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-3 border-t border-line p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {reading.map((item) => (
-              <li key={item.path}><a className="font-medium text-brand-700 hover:underline" href={file(item.path)}>{item.text}</a></li>
+              <li key={item.path}><a className="font-medium text-link underline decoration-accent-line underline-offset-2 hover:decoration-current" href={file(item.path)}>{item.text}</a></li>
             ))}
           </ul>
         </details>

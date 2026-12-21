@@ -7,9 +7,10 @@ serves the site, so one container is the whole application (the Hugging Face Spa
 docs/OPERATIONS.md).
 
 Read-only results come from the committed result files; nothing is computed here
-that the repository's own commands do not compute. Playground runs are stored with
-their full trace. The optional live model is off unless the deployment provides
-one; when on, it is rate-limited per client and stops at a daily spending cap.
+that the repository's own commands do not compute. Scripted playground runs are
+counted per day and made again from their id; only live-model runs are stored. The
+optional live model is off unless the deployment provides one; when on, it is
+rate-limited per client and stops at a daily spending cap.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ import sqlite3
 import threading
 import time
 import uuid
-from collections import defaultdict, deque
+from collections import deque
 from collections.abc import AsyncIterator, Callable, Sequence
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -29,6 +30,8 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -39,6 +42,7 @@ from oncecall.api.playground import (
     PROTECTIONS,
     SCENARIO_CHOICES,
     Choice,
+    choice_of,
     play,
 )
 from oncecall.api.practice import PRESET_OF, Practice, PracticeError, practice_app
@@ -57,6 +61,7 @@ RESULTS = {
     "frameworks": ("audit/results/frameworks1.json", "which layer retries (docs/FRAMEWORKS.md)"),
     "libraries": ("audit/results/libraries.json", "protection libraries (docs/LIBRARIES.md)"),
     "overhead": ("audit/results/overhead.json", "latency added by the proxy (docs/OVERHEAD.md)"),
+    "proxied": ("audit/results/proxied1.json", "the audit behind the proxy (docs/AUDIT.md)"),
 }
 
 #: A live run: takes the choice, returns (trace, cost in USD).
@@ -72,30 +77,47 @@ class PlayRequest(BaseModel):
 
 
 class Limiter:
-    """At most ``per_minute`` requests per client in any 60-second window."""
+    """At most ``per_minute`` requests per client in any 60-second window. Clients that
+    were quiet for a minute are forgotten, and at most ``max_clients`` are remembered, so
+    a stream of new addresses cannot fill the memory (T214)."""
 
-    def __init__(self, per_minute: int, clock: Callable[[], float] = time.monotonic) -> None:
-        self.per_minute, self.clock = per_minute, clock
-        self.seen: dict[str, deque[float]] = defaultdict(deque)
+    def __init__(
+        self,
+        per_minute: int,
+        clock: Callable[[], float] = time.monotonic,
+        max_clients: int = 10_000,
+    ) -> None:
+        self.per_minute, self.clock, self.max_clients = per_minute, clock, max_clients
+        self.seen: dict[str, deque[float]] = {}
+        self.swept = clock()
         self.lock = threading.Lock()
 
     def allow(self, client: str) -> bool:
         now = self.clock()
         with self.lock:
-            q = self.seen[client]
+            if now - self.swept >= 60:
+                self.seen = {c: q for c, q in self.seen.items() if now - q[-1] < 60}
+                self.swept = now
+            q = self.seen.pop(client, None) or deque()
             while q and now - q[0] >= 60:
                 q.popleft()
-            if len(q) >= self.per_minute:
-                return False
-            q.append(now)
-            return True
+            allowed = len(q) < self.per_minute
+            if allowed:
+                q.append(now)
+            if q:
+                self.seen[client] = q  # last in the order: the first is quiet for longest
+            if len(self.seen) > self.max_clients:
+                del self.seen[next(iter(self.seen))]
+            return allowed
 
 
 class Store:
-    """Runs and daily spending in SQLite (one file; the deployment may use Postgres)."""
+    """Live-model runs, counts per day and daily spending in SQLite (one file). Scripted
+    runs are only counted: their choice makes them again (``Choice.run_id``)."""
 
-    def __init__(self, path: str) -> None:
+    def __init__(self, path: str, keep_live: int = 1000) -> None:
         self.db = sqlite3.connect(path, check_same_thread=False)
+        self.keep_live = keep_live
         self.lock = threading.Lock()
         with self.lock, self.db:
             self.db.execute(
@@ -103,12 +125,30 @@ class Store:
                 "created TEXT, live INTEGER, trace TEXT)"
             )
             self.db.execute("CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, usd REAL)")
+            self.db.execute(
+                "CREATE TABLE IF NOT EXISTS counts (day TEXT, live INTEGER, n INTEGER, "
+                "PRIMARY KEY (day, live))"
+            )
 
-    def save(self, run_id: str, created: str, live: bool, trace: dict[str, Any]) -> None:
+    def count(self, day: str, live: bool) -> None:
+        """Count one run of a UTC day."""
         with self.lock, self.db:
             self.db.execute(
-                "INSERT INTO runs VALUES (?, ?, ?, ?)",
-                (run_id, created, int(live), json.dumps(trace)),
+                "INSERT INTO counts VALUES (?, ?, 1) "
+                "ON CONFLICT(day, live) DO UPDATE SET n = n + 1",
+                (day, int(live)),
+            )
+
+    def save(self, run_id: str, created: str, trace: dict[str, Any]) -> None:
+        """Keep a live-model run; the oldest go when there are more than ``keep_live``."""
+        with self.lock, self.db:
+            self.db.execute(
+                "INSERT INTO runs VALUES (?, ?, 1, ?)", (run_id, created, json.dumps(trace))
+            )
+            self.db.execute(
+                "DELETE FROM runs WHERE rowid NOT IN "
+                "(SELECT rowid FROM runs ORDER BY rowid DESC LIMIT ?)",
+                (self.keep_live,),
             )
 
     def get(self, run_id: str) -> dict[str, Any] | None:
@@ -124,10 +164,7 @@ class Store:
     def stats(self) -> list[dict[str, Any]]:
         """Runs per UTC day and kind (scripted or live), with the day's spending."""
         with self.lock:
-            rows = self.db.execute(
-                "SELECT substr(created, 1, 10) AS day, live, count(*) FROM runs "
-                "GROUP BY day, live ORDER BY day"
-            ).fetchall()
+            rows = self.db.execute("SELECT day, live, n FROM counts ORDER BY day").fetchall()
             spend = dict(self.db.execute("SELECT day, usd FROM spend").fetchall())
         days: dict[str, dict[str, Any]] = {}
         for day, live, n in rows:
@@ -144,6 +181,19 @@ class Store:
                 "SET usd = usd + excluded.usd",
                 (day, usd),
             )
+
+
+class Site(StaticFiles):
+    """The built site. Files under ``_next/static`` carry a hash in their name, so a
+    browser may keep them; everything else is asked for again (T214)."""
+
+    def file_response(self, *args: Any, **kwargs: Any) -> Response:
+        response = super().file_response(*args, **kwargs)
+        path = str(args[0] if args else kwargs["full_path"]).replace("\\", "/")
+        response.headers["Cache-Control"] = (
+            "public, max-age=31536000, immutable" if "/_next/static/" in path else "no-cache"
+        )
+        return response
 
 
 def create_app(
@@ -188,6 +238,8 @@ def create_app(
             yield
 
     app = FastAPI(title="oncecall", description=NOTICE, lifespan=lifespan)
+    # Scripts and result files shrink to about a quarter; event streams are left alone.
+    app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
     if origins:
         # The static site calls the playground from another origin; only GET and POST.
         app.add_middleware(
@@ -283,16 +335,22 @@ def create_app(
                 )
             trace, usd = live_runner(choice)
             store.add_spend(day, usd)
-            trace = {**trace, "live": True, "usd": usd}
-        else:
-            trace = {**play(choice), "live": False, "usd": 0.0}
-        run_id = uuid.uuid4().hex[:12]
-        trace = {"id": run_id, "notice": NOTICE, **trace}
-        store.save(run_id, dt.datetime.now(dt.UTC).isoformat(), req.live, trace)
-        return trace
+            run_id = uuid.uuid4().hex[:12]
+            trace = {"id": run_id, "notice": NOTICE, **trace, "live": True, "usd": usd}
+            store.save(run_id, day, trace)
+            store.count(day, live=True)
+            return trace
+        store.count(today(), live=False)
+        return scripted(choice)
+
+    def scripted(choice: Choice) -> dict[str, Any]:
+        run = {"id": choice.run_id, "notice": NOTICE, **play(choice)}
+        return {**run, "live": False, "usd": 0.0}
 
     @app.get("/api/traces/{run_id}")
     def trace(run_id: str) -> dict[str, Any]:
+        if (choice := choice_of(run_id)) is not None:
+            return scripted(choice)
         found = store.get(run_id)
         if found is None:
             raise HTTPException(404, "no such run")
@@ -326,7 +384,7 @@ def create_app(
 
     if static_dir is not None:
         # Last, so that every /api route above wins.
-        app.mount("/", StaticFiles(directory=static_dir, html=True), name="site")
+        app.mount("/", Site(directory=static_dir, html=True), name="site")
     return app
 
 

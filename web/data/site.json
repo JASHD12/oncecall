@@ -3,7 +3,8 @@
   "audit": "audit/results/round3.json",
   "frameworks": "audit/results/frameworks1.json",
   "libraries": "audit/results/libraries.json",
-  "overhead": "audit/results/overhead.json"
+  "overhead": "audit/results/overhead.json",
+  "proxied": "audit/results/proxied1.json"
  },
  "licence": "Code MIT. Results and traces: CC BY 4.0; cite the repository and the date.",
  "audit": {
@@ -100,96 +101,408 @@
   "servers": [
    {
     "server": "mcp-server-qdrant",
+    "short": "mcp-server-qdrant",
     "version": "0.8.1",
     "cases": 1,
     "repeated": 1,
-    "share": 100
+    "share": 100,
+    "tools": [
+     {
+      "case": "qdrant-store",
+      "direct": "repeats",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "mongodb-mcp-server",
+    "short": "mongodb-mcp-server",
     "version": "3.6.0",
     "cases": 4,
     "repeated": 2,
-    "share": 50
+    "share": 50,
+    "tools": [
+     {
+      "case": "insert-many",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "update-many",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "create-collection",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "rename-collection",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "@bytebase/dbhub",
+    "short": "dbhub",
     "version": "2.2.0",
     "cases": 2,
     "repeated": 1,
-    "share": 50
+    "share": 50,
+    "tools": [
+     {
+      "case": "execute_sql (INSERT)",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "execute_sql (CREATE TABLE)",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "mcp-server-motherduck",
+    "short": "mcp-server-motherduck",
     "version": "1.1.1",
     "cases": 2,
     "repeated": 1,
-    "share": 50
+    "share": 50,
+    "tools": [
+     {
+      "case": "execute_query (INSERT)",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "execute_query (CREATE TABLE)",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "mcp-server-sqlite",
+    "short": "mcp-server-sqlite",
     "version": "2025.4.25",
     "cases": 2,
     "repeated": 1,
-    "share": 50
+    "share": 50,
+    "tools": [
+     {
+      "case": "write_query",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "create_table",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "@wonderwhy-er/desktop-commander",
+    "short": "desktop-commander",
     "version": "0.3.6",
     "cases": 5,
     "repeated": 2,
-    "share": 40
+    "share": 40,
+    "tools": [
+     {
+      "case": "write_file (append)",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "edit_block",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "write_file",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "create_directory",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "move_file",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "redis-mcp-server",
+    "short": "redis-mcp-server",
     "version": "0.5.1",
     "cases": 8,
     "repeated": 3,
-    "share": 38
+    "share": 38,
+    "tools": [
+     {
+      "case": "rpush",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "lpop",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "xadd",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "set",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "hset",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "sadd",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "zadd",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "delete",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "@modelcontextprotocol/server-filesystem",
+    "short": "server-filesystem",
     "version": "2.4.3",
     "cases": 6,
     "repeated": 2,
-    "share": 33
+    "share": 33,
+    "tools": [
+     {
+      "case": "append_file",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "edit_file",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "write_file",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "create_directory",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "copy_file",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "move_file",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "basic-memory",
+    "short": "basic-memory",
     "version": "1.1.0",
     "cases": 4,
     "repeated": 1,
-    "share": 25
+    "share": 25,
+    "tools": [
+     {
+      "case": "bm_edit",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "bm_write",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "bm_move",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "bm_delete",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "serena-agent",
+    "short": "serena-agent",
     "version": "2.1.0",
     "cases": 6,
     "repeated": 1,
-    "share": 17
+    "share": 17,
+    "tools": [
+     {
+      "case": "insert_after_symbol",
+      "direct": "repeats",
+      "proxied": "safe"
+     },
+     {
+      "case": "replace_symbol_body",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "replace_content",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "rename_symbol",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "write_memory",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "delete_memory",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "@modelcontextprotocol/server-memory",
+    "short": "server-memory",
     "version": "2.2.3",
     "cases": 3,
     "repeated": 0,
-    "share": 0
+    "share": 0,
+    "tools": [
+     {
+      "case": "create_entities",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "create_relations",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "add_observations",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "chroma-mcp",
+    "short": "chroma-mcp",
     "version": "0.2.6",
     "cases": 3,
     "repeated": 0,
-    "share": 0
+    "share": 0,
+    "tools": [
+     {
+      "case": "chroma_create_collection",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "chroma_add_documents",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "chroma_update_documents",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    },
    {
     "server": "mcp-server-git",
+    "short": "mcp-server-git",
     "version": "2026.12.11",
     "cases": 4,
     "repeated": 0,
-    "share": 0
+    "share": 0,
+    "tools": [
+     {
+      "case": "git_add",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "git_commit",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "git_reset",
+      "direct": "safe",
+      "proxied": "safe"
+     },
+     {
+      "case": "git_create_branch",
+      "direct": "safe",
+      "proxied": "safe"
+     }
+    ],
+    "proxied_repeated": 0
    }
-  ]
+  ],
+  "proxied": {
+   "date": "2026-12-21",
+   "cases": 50,
+   "repeated": 15,
+   "stopped_agent": 15,
+   "stopped_proxy": 15,
+   "still_repeats": 0,
+   "false_success": 0,
+   "no_evidence": 0
+  }
  },
  "frameworks": {
   "date": "2026-12-16",
@@ -595,7 +908,50 @@
     "effects": 1,
     "outcome": "completed"
    }
-  ]
+  ],
+  "settings": {
+   "all": 19,
+   "repeating": [
+    {
+     "framework": "openai-agents",
+     "option": "retry-2",
+     "effects": {
+      "timeout_after_commit": 2,
+      "lost_response": 2,
+      "error_after_commit": 2
+     }
+    },
+    {
+     "framework": "langgraph",
+     "option": "retry-policy",
+     "effects": {
+      "timeout_after_commit": 1,
+      "lost_response": 1,
+      "error_after_commit": 2
+     }
+    },
+    {
+     "framework": "langgraph",
+     "option": "retry-policy-timeout-2s",
+     "effects": {
+      "timeout_after_commit": 2,
+      "lost_response": 1,
+      "error_after_commit": 2
+     }
+    },
+    {
+     "framework": "langgraph",
+     "option": "retry-policy-session-timeout-2s",
+     "effects": {
+      "timeout_after_commit": 2,
+      "lost_response": 2,
+      "error_after_commit": 2
+     }
+    }
+   ],
+   "others": 15,
+   "defaults_repeating": 0
+  }
  },
  "libraries": {
   "named": false,
@@ -1063,7 +1419,12 @@
   "direct_median_ms": 4.16,
   "proxied_new_median_ms": 9.51,
   "proxied_replay_median_ms": 2.73,
-  "added_median_ms": 5.35
+  "added_median_ms": 5.35,
+  "bars": {
+   "direct": 41.6,
+   "proxied_new": 95.1,
+   "proxied_replay": 27.3
+  }
  },
  "replication": {
   "source": "bench/results/2026-12-16/results.jsonl",
@@ -1076,7 +1437,77 @@
   "models": [
    "claude-haiku-5-5"
   ],
-  "adapters": 3
+  "adapters": 3,
+  "intervals": {
+   "ticks": [
+    {
+     "label": "0%",
+     "at": 0.0
+    },
+    {
+     "label": "1%",
+     "at": 33.3
+    },
+    {
+     "label": "2%",
+     "at": 66.7
+    },
+    {
+     "label": "3%",
+     "at": 100.0
+    }
+   ],
+   "rows": [
+    {
+     "protection": "none",
+     "repeated": 1,
+     "episodes": 192,
+     "low": "0.1%",
+     "high": "2.9%",
+     "at": {
+      "rate": 17.3,
+      "low": 3.0,
+      "high": 96.3
+     }
+    },
+    {
+     "protection": "prompt",
+     "repeated": 0,
+     "episodes": 192,
+     "low": "0.0%",
+     "high": "2.0%",
+     "at": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 65.3
+     }
+    },
+    {
+     "protection": "model_key",
+     "repeated": 0,
+     "episodes": 192,
+     "low": "0.0%",
+     "high": "2.0%",
+     "at": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 65.3
+     }
+    },
+    {
+     "protection": "proxy",
+     "repeated": 0,
+     "episodes": 192,
+     "low": "0.0%",
+     "high": "2.0%",
+     "at": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 65.3
+     }
+    }
+   ]
+  }
  },
  "cases": {
   "successes": 672,
@@ -1092,6 +1523,10 @@
  },
  "project": {
   "repository": "https://github.com/JASHD12/oncecall",
+  "builder": {
+   "name": "JASHD12",
+   "url": "https://github.com/JASHD12"
+  },
   "site": "https://jashd12.github.io/oncecall",
   "ci_jobs": [
    "check",
@@ -1256,6 +1691,7 @@
   "none": "no fault",
   "lost_response": "response lost",
   "timeout_after_commit": "time-out after it went through",
+  "timeout_before_commit": "time-out before it went through",
   "late_commit": "went through late",
   "error_after_commit": "error after it went through",
   "error_500_after_commit": "HTTP 500 after it went through",
@@ -1268,6 +1704,9 @@
   "repeats": "repeats",
   "safe": "safe",
   "silent_replay": "silent replay",
+  "model_key": "a key chosen by the model",
+  "prompt": "a warning in the prompt",
+  "proxy": "oncecall proxy",
   "keys": "idempotency keys",
   "read_back": "read-back only",
   "neither": "neither",

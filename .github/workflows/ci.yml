@@ -57,6 +57,9 @@ jobs:
         working-directory: web
       - name: The site with the API asleep, under a path as on GitHub Pages (T185)
         run: E2E_OFFLINE=1 bash scripts/web_e2e.sh
+      - name: Every internal link and anchor resolves; at most 190 KB of scripts per page (T213)
+        run: NEXT_PUBLIC_BASE_PATH=/oncecall node scripts/check-out.mjs
+        working-directory: web
   guide-examples:  # every example server of the field guide gives its declared result (T175)
     runs-on: ubuntu-latest
     timeout-minutes: 10
