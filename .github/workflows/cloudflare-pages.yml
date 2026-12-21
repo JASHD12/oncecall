@@ -1,0 +1,94 @@
+name: Cloudflare Pages
+on:
+  workflow_run:
+    workflows: [ci]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+concurrency:
+  group: oncecall-cloudflare-production
+  cancel-in-progress: false
+
+env:
+  PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'oncecall' }}
+
+jobs:
+  access:
+    # Never run against PR code, forks, the private source tree or an older CI rerun.
+    if: >-
+      github.repository == 'JASHD12/oncecall' &&
+      github.event.repository.private == false &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_sha == github.sha &&
+      vars.ONCECALL_API_URL != '' &&
+      (vars.CLOUDFLARE_PAGES_PROJECT == '' || vars.CLOUDFLARE_PAGES_PROJECT == 'oncecall' || vars.CLOUDFLARE_PAGES_PROJECT == 'oncecall-playground')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ready: ${{ steps.credentials.outputs.ready }}
+    steps:
+      - name: Check credentials before building
+        id: credentials
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [[ -n "$ACCOUNT" && -n "$TOKEN" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Deploy skipped. Configure the Cloudflare account ID and Pages edit token.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    needs: access
+    if: needs.access.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SITE_URL: https://${{ vars.CLOUDFLARE_PAGES_PROJECT || 'oncecall' }}.pages.dev
+      NEXT_PUBLIC_BASE_PATH: ""
+      NEXT_PUBLIC_API_URL: ${{ vars.ONCECALL_API_URL }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Build the root export and exercise the recorded demo
+        working-directory: web
+        run: |
+          [[ "$NEXT_PUBLIC_API_URL" =~ ^https://[a-z0-9-]+\.hf\.space$ ]]
+          npm ci --ignore-scripts
+          npm run build -- --webpack
+          npx --no-install playwright install --with-deps chromium
+          export E2E_SITE_URL=http://127.0.0.1:4197/
+          export E2E_API_URL="$NEXT_PUBLIC_API_URL" E2E_PAGES_ORIGIN="$NEXT_PUBLIC_SITE_URL"
+          python3 -m http.server 4197 --directory out --bind 127.0.0.1 > /dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused "$E2E_SITE_URL" -o /dev/null
+          npx --no-install playwright test e2e/pages-root.spec.ts
+      - name: Upload the tested export
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.172.1"
+          command: pages deploy web/out --project-name=${{ env.PAGES_PROJECT }} --branch=main
+      - name: Check the published homepage and trace page against this build
+        run: |
+          for route in / /trace/; do
+            for attempt in {1..12}; do
+              if curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "$NEXT_PUBLIC_SITE_URL$route" -o "$RUNNER_TEMP/page" &&
+                 cmp -s "web/out${route}index.html" "$RUNNER_TEMP/page"; then break; fi
+              if [[ "$attempt" == 12 ]]; then echo "::error::Wrong release at $route"; exit 1; fi
+              sleep 5
+            done
+          done

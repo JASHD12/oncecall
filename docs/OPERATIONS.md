@@ -146,6 +146,27 @@ recorded runs (`rec-...`) are served from the site. Check it locally:
 E2E_OFFLINE=1 make web-e2e     # the export under /oncecall/, an API that never answers
 ```
 
+## Cloudflare Pages
+
+[oncecall.pages.dev](https://oncecall.pages.dev/) is the live Cloudflare Pages demo.
+`.github/workflows/cloudflare-pages.yml` publishes its root export. The workflow
+defaults to the `oncecall` Direct Upload project. Set `CLOUDFLARE_PAGES_PROJECT` if
+using the verified `oncecall-playground` fallback. Its production branch must be
+`main`. Keep `ONCECALL_API_URL`
+set to the Space's HTTPS origin without a trailing slash. Set the repository secrets
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` with Pages edit access for that account.
+When the Space uses a custom CORS allowlist, include the exact Pages origin alongside
+`https://jashd12.github.io` in `ONCECALL_API_ORIGINS`.
+
+The workflow requires successful push CI for the current public `main` commit.
+Missing settings skip publication. It builds with an empty `NEXT_PUBLIC_BASE_PATH`
+and sets `NEXT_PUBLIC_SITE_URL` to the project origin for link previews. Chromium
+checks all nine routes and the recorded demo with API calls blocked. It uploads
+the contents of `web/out` and compares the published homepage and trace page
+with the tested files. The GitHub Pages export uses a different asset path.
+If checks fail after a Pages update, select the last verified production deployment
+in Cloudflare and roll back. The GitHub Pages demo remains available during recovery.
+
 ## Private files pushed to the public repository (T187)
 
 The job `private-tree-guard` fails and opens an issue when a push to the public
