@@ -13,7 +13,8 @@ At the end a completer resolves what is left, and the invariants are checked:
 4. every replay equals the first response;
 5. different operations are never merged;
 6. no record is left ``claimed`` or ``sent``;
-7. the decision log's hash chain verifies.
+7. the decision log's hash chain verifies;
+8. no record becomes ``failed`` after its effect (read-back within its bound, neither).
 """
 
 from __future__ import annotations
@@ -47,6 +48,7 @@ from oncecall.core.protocol import (
     Status,
     StoreDown,
     ToolConfig,
+    Unclear,
     call,
 )
 from oncecall.core.store import MemoryStore
@@ -90,6 +92,10 @@ class SimConfig:
     pause_one_in: int = 8
     store_down_one_in: int = 0
     duplicate_one_in: int = 6
+    #: 1 in N chance that an ambiguous send is an error the service answered with (it
+    #: may have acted all the same), and that a look-up is unclear or fails.
+    answered_one_in: int = 3
+    unclear_one_in: int = 8
     #: Keep late commits and pauses under the bound (the guaranteed case).
     respect_bounds: bool = True
     #: Longest late commit, as a fraction of the in-flight bound, when bounds are kept.
@@ -207,6 +213,8 @@ class _Sim:
             op, dk = w.op, action.downstream_key
             self.at(self.t + delay, lambda: self._commit_late(op, dk))
             reply = Outcome(Kind.AMBIGUOUS, reason=fate)
+        if reply.kind is Kind.AMBIGUOUS and self.pick("answered", 1, self.cfg.answered_one_in):
+            reply = Outcome(Kind.AMBIGUOUS, reason=f"error answer, {fate}", answered=True)
         if dup:
             op, dk = w.op, action.downstream_key
             self.at(self.t + latency / 2, lambda: self._commit_late(op, dk))
@@ -218,6 +226,8 @@ class _Sim:
     def _read_back(self, w: _Worker) -> Any:
         if self.cfg.offers is not Offers.READ_BACK:
             raise RuntimeError("read-back used without the service offering it")
+        if self.pick("unclear", 1, self.cfg.unclear_one_in):
+            return Unclear("simulated", failed=self.ch.choose("look_failed", 2) == 0)
         found = [e.response for e in self.effects if e.op == w.op]
         return found[0] if found else None
 
@@ -282,7 +292,10 @@ class _Sim:
         elif isinstance(action, Get):
             self._step(w, self.store.get(action.key))
         elif isinstance(action, Cas):
-            self._step(w, self.store.cas(action.key, action.expected, action.record))
+            swapped = self.store.cas(action.key, action.expected, action.record)
+            if swapped and action.record.state is State.FAILED:
+                self._check_failed(w.op)
+            self._step(w, swapped)
         elif isinstance(action, Send):
             self._send(w, action)
         elif isinstance(action, ReadBack):
@@ -320,6 +333,8 @@ class _Sim:
                 "pause_one_in": 0,
                 "store_down_one_in": 0,
                 "duplicate_one_in": 0,
+                "answered_one_in": 0,
+                "unclear_one_in": 0,
                 "client_attempts": 1,
             }
         )
@@ -336,6 +351,15 @@ class _Sim:
         self.cfg = faulty
         self._check()
         return SimReport(self.violations, self.effects, self.results, self.steps, self.log.entries)
+
+    def _check_failed(self, op: int) -> None:
+        """I8, at the moment a record becomes ``failed``: nothing may have happened. With
+        keys the service answers a repeat itself, so the rule is for the other two."""
+        guaranteed = self.cfg.offers is Offers.NEITHER or (
+            self.cfg.offers is Offers.READ_BACK and self.cfg.respect_bounds
+        )
+        if guaranteed and any(e.op == op for e in self.effects):
+            self.violations.append(f"I8 operation {op} recorded as failed after an effect")
 
     def _check(self) -> None:
         v = self.violations

@@ -13,16 +13,15 @@ is safe to retry.
 ![A terminal: oncecall demo shows a retried payment made twice, then once through the oncecall proxy; oncecall check prints a result table for a simulated payments server](docs/media/terminal.svg)
 
 ```bash
-uvx --from git+https://github.com/JASHD12/oncecall oncecall demo
-uvx --from git+https://github.com/JASHD12/oncecall oncecall check --preset payments \
+uvx oncecall-mcp demo
+uvx oncecall-mcp check --preset payments \
   --stdio "oncecall world --service payments --mode keys"
 ```
 
-This needs [uv](https://docs.astral.sh/uv/), and git while the package still comes from
-this repository (until the first release on the package index). The first command tells the
-story offline in seconds. The second tests a practice server: a simulated payments
-service, served over MCP by oncecall itself. For your own server, install the command
-(`uv tool install git+https://github.com/JASHD12/oncecall`, then follow uv's hint if
+This needs [uv](https://docs.astral.sh/uv/). The package is `oncecall-mcp`; the command is
+`oncecall`. The first line tells the story offline in seconds. The second tests a practice
+server: a simulated payments service, served over MCP by oncecall itself. For your own
+server, install the command (`uv tool install oncecall-mcp`, then follow uv's hint if
 `oncecall` is not on your PATH); `init` drafts the config from the tool list (it calls
 no tool); fill in what it marks `TODO`, then check a test instance:
 
@@ -151,7 +150,7 @@ A run has one of four results, the highest that applies:
 |---|---|---|
 | `error` | `2` | the config is invalid or the run could not execute (e.g. the server is down) |
 | `fail` | `1` | a declared hint is false or a same-key retry repeats the effect; with `--strict` also a repeated keyless retry |
-| `inconclusive` | `3` | a required round gave no evidence: the probe saw no effect (`no_effect`), failed (`error`), or there is none (`no_probe`) |
+| `inconclusive` | `3` | a required round gave no evidence: the probe saw no effect (`no_effect`), failed or changed by itself (`error`), or there is none (`no_probe`) |
 | `pass` | `0` | every required round gave evidence and none failed |
 
 A run that observed nothing never passes. A tool marked `optional = true` in the config
@@ -194,7 +193,7 @@ As a GitHub Action (`action.yml` at the root of this repository):
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: JASHD12/oncecall@main     # pin a commit for real use
+- uses: JASHD12/oncecall@v0.1.0
   with:
     stdio: python -m my_mcp_server    # or url: http://127.0.0.1:8000/mcp
     config: oncecall.toml             # tools and probes, as in docs/examples/
@@ -237,14 +236,13 @@ claims the operation in a store before it forwards the call, and settles it afte
 A retry of the same operation gets the stored result instead of a second effect. When
 it cannot tell whether a call ran, it holds the call and says so, rather than guess.
 
-> **Known problems in `0.1.0`, to be fixed in `0.1.1`.** A server may act and then answer
-> with an error, for example after a time-out of its own. By default the proxy takes an
-> error answer as "nothing happened", so a retry can repeat the effect. With
-> `offers = "read_back"` it can also misread the look-up: an answer in words such as "no
-> payment found" counts as found, and a look-up that fails counts as not found. Until
-> `0.1.1`, set `error_means = "ambiguous"` for every protected tool, and use
-> `offers = "keys"` or `"neither"`. Calls with an unclear outcome, ordinary refusals
-> included, are then held for a person.
+> **Use `0.1.1` or later for the proxy** (published versions:
+> [docs/RELEASES.md](docs/RELEASES.md)). In `0.1.0` an error answer counts as "nothing
+> happened", although a server may act and then answer with an error, so a retry can repeat
+> the effect; a look-up can also be misread
+> ([what was wrong](docs/release-notes/0.1.1.md)). With `0.1.0`, set
+> `error_means = "ambiguous"` for every protected tool and use `offers = "keys"` or
+> `"neither"`; unclear calls are then held for a person.
 
 ```bash
 uv run oncecall world --service payments --mode keys --transport http --port 8000
@@ -254,11 +252,36 @@ uv run oncecall pending --config docs/examples/proxy-payments.toml
 ```
 
 Per tool, the config says what the service offers (`keys`, `read_back` or `neither`),
-which arguments name the operation, and whether the tool needs a human approval.
+which arguments name the operation, and whether the tool needs a human approval. An error
+answer proves nothing, because a server may act and then fail. So name a tool's ordinary
+refusals in `rejected_text`, for example `"*insufficient funds*"`: the agent then gets the
+refusal and may correct the call. Any other error is looked up, sent again with the same
+key, or held. If a look-up answers in words, `found_text` and `not_found_text` say what
+they mean. All settings are in
+[`proxy/config.py`](src/oncecall/proxy/config.py).
+
+If the server needs a key, name the environment variable that holds it, never the key
+itself. `check` and `init` take the same options:
+
+- `--header Authorization=API_AUTH` sends the value of `API_AUTH` as that HTTP header;
+- `--pass-env API_KEY` gives the variable `API_KEY` to a server that is started as a
+  command. Without it, a started server sees none of your variables.
+
+A login in the browser (OAuth) is not supported. The proxy also passes on the server's
+resources, prompts, completions and instructions, and reconnects when the server
+restarts. It does not pass on what the server asks of the client (such as sampling or
+questions to the user), subscriptions, progress and log messages.
 `mode = "observe"` forwards everything and only logs what it would have done.
-`oncecall release KEY --verified not-executed|completed` resolves a held call after a
-person has checked. `make proxy-e2e` runs the check below in CI: the same lookup-only
-payments service, called directly and through the proxy.
+
+`oncecall pending` lists what waits for a person: held calls and calls of an
+`irreversible` tool. The refusal that the agent gets contains the full command, either
+`oncecall release KEY --verified not-executed|completed` after a check of the service or
+`oncecall approve KEY --by NAME`; `12` characters from the start of a key are enough. The records
+and approvals are in a SQLite file or, with `store = "postgresql://..."`, in Postgres.
+`retention_days` deletes finished records after that time; without it all are kept.
+
+`make proxy-e2e` runs the check below in CI: the same lookup-only payments service, called
+directly and through the proxy.
 
 | delivery fault | direct | through the proxy |
 |---|---|---|
@@ -353,14 +376,14 @@ tool's own files or a run, noted in `docs/SOURCES.md`; more in
 <!-- neighbours:start -->
 | Tool | What it tests | Counts effects in the backend's own state | Faults | Runs in CI | Ever says "safe" | Licence | Last release |
 |---|---|---|---|---|---|---|---|
-| **oncecall** | MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks | Yes, through the server's own read tools, or a probe that reads the backend | Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery | Yes: a GitHub Action and exit codes 0 to 3 | Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says "safe"; tables call a retry that stayed at one effect "safe" | MIT | None yet (version 0.0.1, not published) |
+| **oncecall** | MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks | Yes, through the server's own read tools, or a probe that reads the backend | Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery | Yes: a GitHub Action and exit codes 0 to 3 | Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says "safe"; tables call a retry that stayed at one effect "safe" | MIT | 0.1.0, 2026-12-20 |
 | [SafeSink](https://github.com/virajsabhaya23/safesink) | MCP servers: whether observed effects match the declared annotations | Through observers it owns: a filesystem sandbox, a read-only SQLite query, an allowlisted HTTP JSON GET | A repeated identical call; a dropped first result followed by a second call (ambiguous-result mode) | Yes: exit codes 0, 2, 3, a GitHub Actions summary | No: `pass`, `fail` or `inconclusive` | Apache-2.0 | 0.4.3 (PyPI), 2026-11-21 |
 | [IdempotencyBench](https://github.com/gssanjana4/idempotencybench) | Agents and models, in a simulated tool world (also served over MCP) | Yes, in its own simulated world: a ground-truth effect ledger the agent cannot see | Time-out after or before the commit, HTTP 500 after the commit; five retry modes | No workflow; a benchmark run by hand | No | Code MIT; tasks and transcripts CC BY 4.0 | Tag v1.0.1 (not on PyPI), 2026-10-30 |
 | [mcp-retry-repro](https://github.com/brianhliou/mcp-retry-repro) | Four fixed reproductions: MCP SDK clients, a retrying harness, a LangGraph graph | A ledger file its own demo tools write to | Client time-out then cancel; server killed and restarted; Streamable HTTP time-out; an error raised after the tool returned | No | No | MIT | None (one commit), 2026-09-01 |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | MCP servers, by hand or from a script (web, CLI, terminal clients) | No | None found | Its CLI is meant for "automation, CI" smoke tests; "not a conformance suite" | No | Moving from MIT to Apache-2.0 | 2.19.0 (npm), 2026-12-11 |
 | [MCP conformance suite](https://github.com/modelcontextprotocol/conformance) | MCP servers and clients, against the specification | No | Protocol scenarios; no lost-response scenario found | Yes: a GitHub Action | No | Moving from MIT to Apache-2.0 (npm says MIT) | 0.1.16 (npm latest; 0.2.0-alpha.12 on 2026-10-01), 2026-03-30 |
 
-Read on 2026-12-17; sources in [docs/SOURCES.md](docs/SOURCES.md).
+Read on 2026-12-17, 2026-12-21; sources in [docs/SOURCES.md](docs/SOURCES.md).
 <!-- neighbours:end -->
 
 What the others do that oncecall does not: SafeSink checks whether a server's declared

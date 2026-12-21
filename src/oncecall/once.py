@@ -24,7 +24,7 @@ import time
 from collections.abc import Callable
 from typing import Any, TypeVar
 
-from oncecall.core.keys import operation_key, request_hash
+from oncecall.core.keys import about, operation_key, request_hash
 from oncecall.core.log import DecisionLog
 from oncecall.core.protocol import (
     Flags,
@@ -141,7 +141,8 @@ def once(
                 tool, arguments, task=tenant, effect=tool,
                 business_key=business_key, scope="tenant", tenant=tenant,
             )  # fmt: skip
-            return key, Operation(key, request_hash(tool, arguments), arguments)
+            what = about(tool, arguments, business_key)
+            return key, Operation(key, request_hash(tool, arguments), arguments, about=what)
 
         def payload(dk: str | None, a: dict[str, Any]) -> dict[str, Any]:
             return {**a, key_argument: dk} if key_argument and mode is Offers.KEYS else dict(a)

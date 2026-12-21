@@ -75,7 +75,7 @@ def test_stored_round_matches_the_committed_report() -> None:
     name = re.search(r"Round `([^`]+)`", committed)
     assert name is not None
     data = json.loads((audit.RESULTS / f"{name.group(1)}.json").read_text(encoding="utf-8"))
-    assert audit.render_markdown(data, audit.stored_contrib()) == committed
+    assert audit.document(data) == committed
 
 
 def test_target_needing_a_missing_service_is_not_run(monkeypatch) -> None:  # type: ignore[no-untyped-def]

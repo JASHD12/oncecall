@@ -20,15 +20,15 @@ columns = [
 name = "oncecall"
 link = ""
 source = "oncecall (this repository)"
-read = "2026-12-17"
+read = "2026-12-21"
 tests = "MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks"
 state = "Yes, through the server's own read tools, or a probe that reads the backend"
 faults = "Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery"
 ci = "Yes: a GitHub Action and exit codes 0 to 3"
 safe = "Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says \"safe\"; tables call a retry that stayed at one effect \"safe\""
 licence = "MIT"
-release = "None yet (version 0.0.1, not published)"
-release_date = ""
+release = "0.1.0"
+release_date = "2026-12-20"
 
 [[tool]]
 name = "SafeSink"

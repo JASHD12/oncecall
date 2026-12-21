@@ -19,7 +19,7 @@ export default function Home() {
   const f = data.frameworks;
   const r = data.replication;
   const o = data.overhead;
-  const install = `uvx --from git+${repo} oncecall demo`;
+  const install = "uvx oncecall-mcp demo";
 
   return (
     <>
@@ -142,7 +142,7 @@ export default function Home() {
               <p className="font-semibold text-ink">In CI</p>
               <CodeBlock
                 label="GitHub Actions"
-                code={`- uses: JASHD12/oncecall@main\n  with:\n    stdio: python -m my_mcp_server\n    config: oncecall.toml`}
+                code={`- uses: JASHD12/oncecall@v0.1.0\n  with:\n    stdio: python -m my_mcp_server\n    config: oncecall.toml`}
               />
             </div>
           </div>

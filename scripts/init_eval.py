@@ -29,7 +29,7 @@ from mcp import Client
 
 from oncecall import audit, init
 from oncecall.check.mcp_check import _substitute
-from oncecall.cli import _first_error
+from oncecall.target import first_error
 
 ROOT = Path(__file__).resolve().parent.parent
 STORED = ROOT / "audit" / "results" / "init-tools.json"
@@ -62,7 +62,7 @@ def record_target(target: audit.Target, timeout: float = 180.0) -> dict[str, Any
         except Exception as exc:
             err = backend / "server.err"
             tail = err.read_text(errors="replace").strip().splitlines()[-1:] if err.exists() else []
-            row["error"] = (_first_error(exc) + (f" (server: {tail[0][:120]})" if tail else ""))[
+            row["error"] = (first_error(exc) + (f" (server: {tail[0][:120]})" if tail else ""))[
                 :240
             ].replace(str(backend), "{backend}")
     return row

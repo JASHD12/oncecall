@@ -46,6 +46,9 @@ class Record:
     downstream_key: str | None = None
     response: Any = None
     sent_at: float | None = None
+    #: For a person: what a held call was and why it is held. The protocol never reads it
+    #: to decide.
+    note: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -68,6 +71,8 @@ class Operation:
     arguments: dict[str, Any]
     #: The caller waits for another worker's lease until this time, then gives up.
     deadline: float = 0.0
+    #: Tool name and identifying values; stored only if the call ends as held.
+    about: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -128,9 +133,19 @@ class Send:
 
 @dataclass(frozen=True)
 class ReadBack:
-    """Ask the service whether the effect happened. Reply: the response, or None."""
+    """Ask the service whether the effect happened. Reply: the response, None if the
+    service shows that there is none, or ``Unclear``."""
 
     arguments: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class Unclear:
+    """The reply of a look-up that proves neither the effect nor its absence.
+    ``failed``: the look-up itself failed, so it is worth asking again."""
+
+    reason: str = ""
+    failed: bool = False
 
 
 @dataclass(frozen=True)
@@ -164,6 +179,9 @@ class Outcome:
     kind: Kind
     response: Any = None
     reason: str = ""
+    #: An ambiguous outcome where the service did answer, with an error. It may still
+    #: have acted first; if a look-up finds nothing, its error is the result.
+    answered: bool = False
 
 
 # Results to the caller -----------------------------------------------------------
@@ -227,18 +245,30 @@ def call(cfg: ToolConfig, op: Operation, flags: Flags | None = None) -> Proto:
         return Result(Status.STORE_DOWN, detail="store unreachable during the call")
 
 
+_CALL_STATE = {
+    State.DONE: "done",
+    State.UNKNOWN: "held",
+    State.CLAIMED: "in progress",
+    State.SENT: "in progress",
+}
+
+
 def _loser(cfg: ToolConfig, op: Operation, rec: Record, flags: Flags) -> Proto:
     while True:
-        if rec.request_hash != op.request_hash:
-            return Result(Status.CONFLICT, detail="same key, different arguments")
+        # A failed record had no effect, so the caller may correct the arguments.
+        if rec.request_hash != op.request_hash and rec.state is not State.FAILED:
+            detail = f"same key, different arguments; the first call is {_CALL_STATE[rec.state]}"
+            return Result(Status.CONFLICT, detail=detail)
         if rec.state is State.DONE:
             return Result(Status.REPLAYED, rec.response)
         if rec.state is State.UNKNOWN:
-            return Result(Status.HELD, detail="outcome unknown; held for a human")
+            why = (rec.note or {}).get("reason")
+            return Result(Status.HELD, detail=why or "outcome unknown; held for a human")
         now = yield Now()
         if rec.state is State.FAILED:
             taken = dataclasses.replace(
                 rec,
+                request_hash=op.request_hash,
                 state=State.CLAIMED,
                 attempt=rec.attempt + 1,
                 lease_until=now + cfg.lease_seconds,
@@ -258,7 +288,7 @@ def _loser(cfg: ToolConfig, op: Operation, rec: Record, flags: Flags) -> Proto:
             if (yield Cas(op.key, rec.attempt, taken)):
                 yield _log("take_over", taken)
                 if taken.state is State.SENT and not flags.blind_retry_on_takeover:
-                    return (yield from _reconcile(cfg, op, taken, flags))
+                    return (yield from _reconcile(cfg, op, taken, flags, None))
                 return (yield from _execute(cfg, op, taken, flags))
         current = yield Get(op.key)
         if current is None:  # cannot happen with a correct store; refuse rather than guess
@@ -290,7 +320,7 @@ def _settle(cfg: ToolConfig, op: Operation, rec: Record, outcome: Outcome, flags
     if outcome.kind is Kind.NOT_EXECUTED:
         return (yield from _finish(op, rec, State.FAILED, outcome.response, outcome.reason))
     yield _log("ambiguous", rec, reason=outcome.reason)
-    return (yield from _reconcile(cfg, op, rec, flags))
+    return (yield from _reconcile(cfg, op, rec, flags, outcome))
 
 
 def _finish(op: Operation, rec: Record, state: State, response: Any, reason: str = "") -> Proto:
@@ -305,30 +335,53 @@ def _finish(op: Operation, rec: Record, state: State, response: Any, reason: str
     return Result(Status.HELD, detail=reason)
 
 
-def _reconcile(cfg: ToolConfig, op: Operation, rec: Record, flags: Flags) -> Proto:
+def _look(cfg: ToolConfig, op: Operation) -> Generator[Action, Any, Any]:
+    """Ask the service; a look-up that fails is asked again, an unclear answer is not."""
+    found: Any = Unclear("no look-up was made")
+    for i in range(max(cfg.read_back_attempts, 1)):
+        if i:
+            yield Sleep(cfg.poll_seconds * (2 ** (i - 1)))
+        found = yield ReadBack(op.arguments)
+        if not (isinstance(found, Unclear) and found.failed):
+            break
+    return found
+
+
+def _reconcile(
+    cfg: ToolConfig, op: Operation, rec: Record, flags: Flags, last: Outcome | None
+) -> Proto:
+    """Settle a sent call whose outcome is unknown. ``last`` is that outcome, or None
+    after a take-over."""
     if cfg.offers is Offers.KEYS:
         for i in range(cfg.resend_budget):
             dk = rec.downstream_key
             if flags.fresh_key_after_timeout:
                 dk = downstream_key(f"{op.key}/{rec.attempt}/{i}")
-            outcome = yield Send(op.key, dk, op.arguments)
-            if outcome.kind is Kind.SUCCESS:
-                return (yield from _finish(op, rec, State.DONE, outcome.response))
-            if outcome.kind is Kind.NOT_EXECUTED:
-                return (yield from _finish(op, rec, State.FAILED, outcome.response, outcome.reason))
+            last = yield Send(op.key, dk, op.arguments)
+            if last.kind is Kind.SUCCESS:
+                return (yield from _finish(op, rec, State.DONE, last.response))
+            if last.kind is Kind.NOT_EXECUTED:
+                return (yield from _finish(op, rec, State.FAILED, last.response, last.reason))
             yield Sleep(cfg.poll_seconds * (2**i))
-        return (yield from _finish(op, rec, State.UNKNOWN, None, "re-send budget spent"))
+        return (yield from _hold(op, rec, "re-send budget spent", last))
     if cfg.offers is Offers.READ_BACK:
-        for _ in range(cfg.read_back_attempts):
+        for sends_left in range(cfg.read_back_attempts, -1, -1):
             now = yield Now()
             sent_at = rec.sent_at if rec.sent_at is not None else now
             wait = sent_at + cfg.in_flight_bound - now
             if wait > 0:
                 yield Sleep(wait)
-            found = yield ReadBack(op.arguments)
+            found = yield from _look(cfg, op)
+            if isinstance(found, Unclear):
+                return (yield from _hold(op, rec, f"look-up unclear: {found.reason}", last))
             if found is not None:
                 return (yield from _finish(op, rec, State.DONE, found))
-            now = yield Now()  # not found within the bound: certainly not executed
+            # Not found within the bound: certainly not executed.
+            if last is not None and last.answered:
+                return (yield from _finish(op, rec, State.FAILED, last.response, last.reason))
+            if not sends_left:
+                break
+            now = yield Now()
             again = dataclasses.replace(
                 rec, attempt=rec.attempt + 1, sent_at=now, lease_until=now + cfg.lease_seconds
             )
@@ -336,13 +389,21 @@ def _reconcile(cfg: ToolConfig, op: Operation, rec: Record, flags: Flags) -> Pro
                 return Result(Status.LOST_LEASE)
             yield _log("resend_after_read_back", again)
             rec = again
-            outcome = yield Send(op.key, None, op.arguments)
-            if outcome.kind is Kind.SUCCESS:
-                return (yield from _finish(op, rec, State.DONE, outcome.response))
-            if outcome.kind is Kind.NOT_EXECUTED:
-                return (yield from _finish(op, rec, State.FAILED, outcome.response, outcome.reason))
-        return (yield from _finish(op, rec, State.UNKNOWN, None, "read-back attempts spent"))
-    return (yield from _finish(op, rec, State.UNKNOWN, None, "no key, no read-back"))
+            last = yield Send(op.key, None, op.arguments)
+            if last.kind is Kind.SUCCESS:
+                return (yield from _finish(op, rec, State.DONE, last.response))
+            if last.kind is Kind.NOT_EXECUTED:
+                return (yield from _finish(op, rec, State.FAILED, last.response, last.reason))
+        return (yield from _hold(op, rec, "read-back attempts spent", last))
+    return (yield from _hold(op, rec, "no key, no read-back", last))
+
+
+def _hold(op: Operation, rec: Record, why: str, last: Outcome | None) -> Proto:
+    """Leave the record for a person, with the last error as the reason."""
+    if last is not None and last.reason:
+        why = f"{why}; last error: {last.reason}"
+    noted = dataclasses.replace(rec, note={**(op.about or {}), "reason": why})
+    return (yield from _finish(op, noted, State.UNKNOWN, None, why))
 
 
 __all__ = [
@@ -367,5 +428,6 @@ __all__ = [
     "Status",
     "StoreDown",
     "ToolConfig",
+    "Unclear",
     "call",
 ]

@@ -72,7 +72,7 @@ them (CI job `guide-examples`).
 
 ### 5. Read back before a retry
 - Fact: a read tool that finds an action by the client's reference lets a careful
-  client (or the oncecall proxy, `offers = lookup`) look before it sends a retry.
+  client (or the oncecall proxy, `offers = "read_back"`) look before it sends a retry.
 - Failing: [`05-read-back/failing.py`](../../examples/guide/05-read-back/failing.py) has
   no read tool: neither a client nor the check can tell (`inconclusive`).
 - Fixed: [`fixed.py`](../../examples/guide/05-read-back/fixed.py) adds

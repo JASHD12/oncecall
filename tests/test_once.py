@@ -192,3 +192,40 @@ def test_bad_configs_are_refused() -> None:
         once(MemoryStore(), offers="keys")
     with pytest.raises(ValueError, match="read_back"):
         once(MemoryStore(), offers="read_back")
+
+
+def test_a_refused_call_can_be_corrected() -> None:
+    """A call that failed without effect may come back with other arguments."""
+    done: list[int] = []
+
+    @once(MemoryStore(), business_key=["invoice_id"])
+    def pay(invoice_id: str, amount: int) -> str:
+        if amount <= 0:
+            raise ValueError("amount must be positive")
+        done.append(amount)
+        return "paid"
+
+    with pytest.raises(ValueError, match="positive"):
+        pay("inv-1", -5)
+    assert pay("inv-1", 500) == "paid"
+    with pytest.raises(Conflict, match="the first call is done"):
+        pay("inv-1", 700)
+    assert done == [500]
+
+
+def test_a_failing_read_back_holds_the_call() -> None:
+    sent: list[str] = []
+
+    def look(_: dict[str, Any]) -> Any:
+        raise ConnectionError("look-up down")
+
+    cfg = ToolConfig(Offers.READ_BACK, in_flight_bound=0.0, poll_seconds=0.0)
+
+    @once(MemoryStore(), offers="read_back", read_back=look, config=cfg)
+    def pay(invoice_id: str) -> str:
+        sent.append(invoice_id)
+        raise TimeoutError("no answer")
+
+    with pytest.raises(Held, match="look-up down"):
+        pay("inv-1")
+    assert sent == ["inv-1"]

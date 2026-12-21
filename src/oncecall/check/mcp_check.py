@@ -7,6 +7,10 @@ and after the retry. The retry repeated the effect if the state after the retry
 differs from the state after the first call. If the tool takes an idempotency key,
 a second round re-sends with the same key.
 
+Then it waits and reads the state once more. An answer that changes with no call in
+between (a time, a counter, a write in the background) cannot show what the retry did:
+the verdict is ``error`` with a note, never ``repeats`` or ``safe``.
+
 The checker needs no language model. It cannot invent valid arguments or see a
 server's data, so both come from a config file; a tool without a probe gets the
 verdict ``no_probe``, a round that does not apply (a same-key round for a tool without
@@ -53,6 +57,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 import tomllib
 import uuid
 from collections.abc import Awaitable, Callable
@@ -64,9 +69,13 @@ from typing import Any
 import anyio
 from mcp import Client
 
+from oncecall.target import all_tools
+
 ClientFactory = Callable[[], Client]
 #: Arms a delivery fault in the proxy, or releases the held second delivery.
 ProxyAction = Callable[[str], Awaitable[None]]
+#: ``call_tool`` of a client, or something that stands in for it.
+Caller = Callable[[str, dict[str, Any]], Awaitable[Any]]
 DELIVERY_FAULTS = ("duplicate_delivery", "late_commit")
 
 
@@ -289,7 +298,7 @@ class ProbeError(RuntimeError):
     pass
 
 
-async def _snapshot(client: Client, probe: dict[str, Any]) -> Any:
+async def _snapshot(call: Caller, probe: dict[str, Any]) -> Any:
     """The state a probe sees: a count of matching lines, command output or a tool result.
 
     ``wait_seconds`` lets a server that writes in the background finish first.
@@ -312,7 +321,7 @@ async def _snapshot(client: Client, probe: dict[str, Any]) -> Any:
         if done.returncode != 0:
             raise ProbeError(f"probe command failed: {done.stderr.strip()[:200]}")
         return done.stdout
-    result = await client.call_tool(probe["tool"], probe.get("arguments", {}))
+    result = await call(probe["tool"], probe.get("arguments", {}))
     if result.is_error:
         if probe.get("error_is_state"):  # e.g. "not found" before the first call
             return {"error": _text(result)}
@@ -330,7 +339,7 @@ def _run_setup(commands: list[str]) -> None:
 
 
 async def _prepare(
-    client: Client, case: ToolCase, key: str | None
+    call: Caller, case: ToolCase, key: str | None
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """Fresh arguments and probe for one round, with its setup already run."""
     args, probe, setup, setup_calls = _fresh(case, uuid.uuid4().hex[:8])
@@ -339,17 +348,58 @@ async def _prepare(
     if key is not None and case.key_argument:
         args[case.key_argument] = key
     _run_setup(setup)
-    for call in setup_calls:
-        done = await client.call_tool(call["tool"], call.get("arguments", {}))
+    for step in setup_calls:
+        done = await call(step["tool"], step.get("arguments", {}))
         if done.is_error:
-            raise ProbeError(f"setup call {call['tool']} failed: {_text(done)}")
+            raise ProbeError(f"setup call {step['tool']} failed: {_text(done)}")
     return args, probe
 
 
-def _verdict(before: Any, after_first: Any, after_second: Any) -> Verdict:
-    if after_first == before:
-        return Verdict.NO_EFFECT
-    return Verdict.SAFE if after_second == after_first else Verdict.REPEATS
+#: A little over a second, because many servers show times in whole seconds.
+SETTLE_SECONDS = 1.1
+
+
+@dataclass(frozen=True)
+class Pause:
+    """How long the checker waits before it reads the state once more."""
+
+    minimum: float = field(default_factory=lambda: SETTLE_SECONDS)
+    clock: Callable[[], float] = time.monotonic
+    sleep: Callable[[float], Awaitable[None]] = anyio.sleep
+
+
+@dataclass
+class _Reads:
+    """The state before the call, after it and after the retry, and the verdict."""
+
+    call: Caller
+    probe: dict[str, Any]
+    pause: Pause
+    seen: list[Any] = field(default_factory=list)
+    times: list[float] = field(default_factory=list)
+
+    async def take(self) -> None:
+        self.seen.append(await _snapshot(self.call, self.probe))
+        self.times.append(self.pause.clock())
+
+    async def verdict(self) -> Verdict:
+        before, first, second = self.seen
+        if first == before:
+            return Verdict.NO_EFFECT
+        # Once more with no call in between, after at least the time between the last two
+        # reads: what changes now was not changed by the retry.
+        await self.pause.sleep(max(self.pause.minimum, self.times[2] - self.times[1]))
+        await self.take()
+        if self.seen[3] != second:
+            raise ProbeError(MOVES)
+        return Verdict.SAFE if second == first else Verdict.REPEATS
+
+
+MOVES = (
+    "the probe's answer changed again with no call in between, so it proves nothing: read "
+    "only what the call changes (no time, no counter), or set wait_seconds if the server "
+    "writes in the background"
+)
 
 
 async def _call_seen(client: Client, name: str, args: dict[str, Any]) -> str:
@@ -369,39 +419,54 @@ async def _delivery_round(
     key: str | None,
     fault: str,
     notes: list[str],
+    pause: Pause,
 ) -> Verdict:
     """One round under a delivery fault; see the module docstring."""
     try:
-        args, probe = await _prepare(direct, case, key)
+        args, probe = await _prepare(direct.call_tool, case, key)
         if probe is None:
             return Verdict.NO_PROBE
-        before = await _snapshot(direct, probe)
+        reads = _Reads(direct.call_tool, probe, pause)
+        await reads.take()
         await control(f"arm:{fault}")
         seen = await _call_seen(proxied, case.name, args)
         if fault == "late_commit":
             notes.append(f"{fault}: the client saw {seen}, then called again")
             seen = await _call_seen(proxied, case.name, args)  # what a retrying client sends
-        after_first = await _snapshot(direct, probe)
+        await reads.take()
         await control("release")  # the second delivery reaches the server
-        after_second = await _snapshot(direct, probe)
+        await reads.take()
+        verdict = await reads.verdict()
     except ProbeError as exc:
         notes.append(f"{fault}: {exc}")
         return Verdict.ERROR
     if seen != "success":
         notes.append(f"{fault}: the delivered call ended with {seen}")
-    return _verdict(before, after_first, after_second)
+    return verdict
 
 
-async def _round(client: Client, case: ToolCase, key: str | None, notes: list[str]) -> Verdict:
+async def checked_round(
+    direct: Caller,
+    case: ToolCase,
+    key: str | None,
+    notes: list[str],
+    pause: Pause,
+    through: Caller | None = None,
+) -> Verdict:
+    """One round: a call, its retry and the reads around them. ``through`` takes the two
+    calls under test; setup and probes always go to the server directly."""
+    call = through or direct
     try:
-        args, probe = await _prepare(client, case, key)
+        args, probe = await _prepare(direct, case, key)
         if probe is None:
             return Verdict.NO_PROBE
-        before = await _snapshot(client, probe)
-        first = await client.call_tool(case.name, args)  # its response is treated as lost
-        after_first = await _snapshot(client, probe)
-        retry = await client.call_tool(case.name, args)  # what a retrying client sends
-        after_retry = await _snapshot(client, probe)
+        reads = _Reads(direct, probe, pause)
+        await reads.take()
+        first = await call(case.name, args)  # its response is treated as lost
+        await reads.take()
+        retry = await call(case.name, args)  # what a retrying client sends
+        await reads.take()
+        verdict = await reads.verdict()
     except ProbeError as exc:
         notes.append(str(exc))
         return Verdict.ERROR
@@ -409,7 +474,7 @@ async def _round(client: Client, case: ToolCase, key: str | None, notes: list[st
         notes.append(f"first call returned an error: {_text(first)}")
     if retry.is_error and not first.is_error:
         notes.append(f"retry returned an error: {_text(retry)}")
-    return _verdict(before, after_first, after_retry)
+    return verdict
 
 
 def _text(result: Any) -> str:
@@ -422,6 +487,7 @@ async def check_tools(
     faults: tuple[str, ...] = (),
     make_proxied: ClientFactory | None = None,
     control: ProxyAction | None = None,
+    pause: Pause | None = None,
 ) -> list[ToolReport]:
     """Run both rounds for every configured tool and compare with its hints.
 
@@ -434,8 +500,9 @@ async def check_tools(
     if faults and (make_proxied is None or control is None):
         raise ValueError("delivery faults need a proxied client and a proxy control")
     reports = []
+    pause = pause or Pause()
     async with make_client() as client:
-        listed = {t.name: t for t in (await client.list_tools()).tools}
+        listed = {t.name: t for t in await all_tools(client)}
         for case in cases:
             notes: list[str] = []
             tool = listed.get(case.name)
@@ -461,9 +528,9 @@ async def check_tools(
                     "destructiveHint": ann.destructive_hint,
                 }
             )
-            keyless = await _round(client, case, None, notes)
+            keyless = await checked_round(client.call_tool, case, None, notes, pause)
             if case.key_argument:
-                keyed = await _round(client, case, uuid.uuid4().hex, notes)
+                keyed = await checked_round(client.call_tool, case, uuid.uuid4().hex, notes, pause)
             else:
                 keyed = Verdict.NOT_APPLICABLE
             rounds: dict[str, Verdict] = {}
@@ -471,11 +538,18 @@ async def check_tools(
                 async with make_proxied() as proxied:
                     for fault in faults:
                         rounds[fault] = await _delivery_round(
-                            client, proxied, control, case, None, fault, notes
+                            client, proxied, control, case, None, fault, notes, pause
                         )
                         if case.key_argument:
                             rounds[f"{fault}, same key"] = await _delivery_round(
-                                client, proxied, control, case, uuid.uuid4().hex, fault, notes
+                                client,
+                                proxied,
+                                control,
+                                case,
+                                uuid.uuid4().hex,
+                                fault,
+                                notes,
+                                pause,
                             )
             keyless_repeats = keyless is Verdict.REPEATS or any(
                 v is Verdict.REPEATS for k, v in rounds.items() if not k.endswith("same key")

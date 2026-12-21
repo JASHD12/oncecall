@@ -88,7 +88,8 @@ def test_same_seed_same_schedule() -> None:
 def test_read_back_bound_must_cover_pauses() -> None:
     """docs/BUGS_FOUND.md: late commits up to 0.9 of the bound plus pauses before the
     send break read-back (seed 1715)."""
-    report = simulate(SimConfig(offers=Offers.READ_BACK, late_commit_max=0.9), 1715)
+    report = simulate(SimConfig(offers=Offers.READ_BACK, late_commit_max=0.9, answered_one_in=0,
+                                unclear_one_in=0), 1715)  # fmt: skip
     assert any(v.startswith("I1") for v in report.violations)
 
 

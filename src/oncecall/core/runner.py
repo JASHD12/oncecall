@@ -23,6 +23,7 @@ from oncecall.core.protocol import (
     Sleep,
     StoreDown,
     ToolConfig,
+    Unclear,
     call,
 )
 from oncecall.core.store import Store
@@ -83,7 +84,10 @@ class Runner:
         if isinstance(action, ReadBack):
             if self.read_back is None:
                 raise RuntimeError("the tool config offers read-back, but none is set")
-            return self.read_back(action.arguments)
+            try:
+                return self.read_back(action.arguments)
+            except Exception as exc:  # a look-up that fails proves nothing
+                return _failed_look(exc)
         if isinstance(action, Sleep):
             self.sleep(action.seconds)
             return None
@@ -132,7 +136,10 @@ class AsyncRunner:
             elif isinstance(action, ReadBack):
                 if self.read_back is None:
                     raise RuntimeError("the tool config offers read-back, but none is set")
-                reply = await self.read_back(action.arguments)
+                try:
+                    reply = await self.read_back(action.arguments)
+                except Exception as exc:  # a look-up that fails proves nothing
+                    reply = _failed_look(exc)
             elif isinstance(action, Sleep):
                 await anyio.sleep(action.seconds)
             elif isinstance(action, Now):
@@ -144,6 +151,10 @@ class AsyncRunner:
                     reply = _store_action(self.store, action)
                 except Exception as exc:  # any store failure: fail closed
                     error = StoreDown(f"{type(exc).__name__}: {exc}")
+
+
+def _failed_look(exc: Exception) -> Unclear:
+    return Unclear(f"{type(exc).__name__}: {exc}"[:200], failed=True)
 
 
 def _store_action(store: Store, action: Any) -> Any:

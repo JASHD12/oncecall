@@ -6,8 +6,12 @@
 mode = "enforce"
 store = "oncecall-proxy.db"
 log = "oncecall-decisions.jsonl"
+retention_days = 90  # longer than any agent retries; leave it out to keep all records
 
 [tool.pay_invoice]
 offers = "keys"
 business_key = ["invoice_id"]
 key_argument = "idempotency_key"
+# Name the ordinary refusals here. Every other error is ambiguous: the service may have
+# acted before it failed, so the call is held for a person when re-sending does not help.
+rejected_text = ["*insufficient funds*", "*unknown invoice*"]

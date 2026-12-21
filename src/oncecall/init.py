@@ -29,6 +29,8 @@ from typing import Any
 
 from mcp import Client
 
+from oncecall.target import all_tools
+
 TODO = "TODO"
 READ_VERBS = frozenset(
     {"get", "read", "fetch", "find", "lookup", "show", "describe", "list", "search", "query",
@@ -339,5 +341,4 @@ def render(drafts: Sequence[Draft], source: str) -> str:
 async def list_tools(make_client: Callable[[], Client]) -> list[ToolInfo]:
     """``initialize`` and ``tools/list``; never a tool call."""
     async with make_client() as client:
-        listed = await client.list_tools()
-    return [ToolInfo.from_listed(t) for t in listed.tools]
+        return [ToolInfo.from_listed(t) for t in await all_tools(client)]

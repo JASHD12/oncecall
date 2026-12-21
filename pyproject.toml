@@ -1,6 +1,6 @@
 [project]
 name = "oncecall-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Tests whether a retried AI-agent tool call repeats its side effect"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,6 +26,7 @@ classifiers = [
 # 2.1.0 is the first release whose Client accepts StdioServerParameters (2.0.x fails
 # with a TypeError; tested 2026-12-17); 3.0 may break the public API (VERSIONING.md).
 dependencies = [
+    "jsonschema>=4.20.0,<5",
     "mcp>=2.1.0,<3",
 ]
 

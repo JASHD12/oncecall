@@ -51,6 +51,24 @@ def operation_key(
     return _h("arguments", task, tool, canonical(arguments))
 
 
+def about(tool: str, arguments: dict[str, Any], business_key: list[str] | None) -> dict[str, Any]:
+    """What a person needs to recognise a held call: the tool and the values of the
+    business key, or of all arguments without one. Long values are cut."""
+    shown = {k: arguments[k] for k in business_key or arguments if k in arguments}
+    return {"tool": tool, "arguments": {k: _short(v) for k, v in shown.items()}}
+
+
+def _short(value: Any, limit: int = 200) -> Any:
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return value if len(text) <= limit else text[:limit] + "..."
+
+
+def approval_key(key: str, request: str) -> str:
+    """The id of an approval. It covers the exact arguments (``request`` is their hash):
+    a yes to paying 5 euros is not a yes to paying 5,000 for the same invoice."""
+    return _h("approval", key, request)
+
+
 def downstream_key(key: str) -> str:
     """The idempotency key sent to a service: fixed per operation, never per attempt."""
     return "oc-" + _h("downstream", key)[:32]

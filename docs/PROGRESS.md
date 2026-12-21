@@ -1,9 +1,26 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** nothing; the next session starts with M21 (T203). Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** M21 (T203 to T208): the proxy concludes only what an answer proves, stands in front of a whole server, and gives an operator what is needed; then release 0.1.1. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2026-12-21 T207. The 50 audited cases again with the proxy in front, plan first: none of
+  the 15 repeating cases repeated, with the reply lost before the agent (second call
+  answered from the store) or before the proxy (both calls held for a person).
+- 2026-12-21 T208, prepared. Install lines use PyPI (`uvx oncecall-mcp`), 0.1.0 is in
+  `docs/RELEASES.md`, the Action example names a version, T171, T085 and H7 are closed.
+  Version 0.1.1 has written notes that say what 0.1.0 got wrong; the release waits for H34.
+- 2026-12-21 T206. The checker reads once more after a pause; an answer that moves by
+  itself gives `error`. The audit ran again with it: all 50 published rows confirmed.
+- 2026-12-21 T205. `pending` lists held calls with tool, business key and reason; the
+  refusal prints the whole command; approvals live in the store (Postgres too) and cover
+  the exact arguments; `retention_days`; stores made by 0.1.0 get the new column on opening.
+  Three further defects found on the way (15 to 17 in `docs/BUGS_FOUND.md`). `make proxy-e2e`
+  now holds, lists, releases and approves with SQLite and, in CI, Postgres.
+- 2026-12-21 T204. The proxy passes on resources, prompts, completions, instructions and
+  all pages, survives a restart of the server, and takes keys by variable name.
+- 2026-12-21 T203. An error answer proves nothing unless `rejected_text` names it; a
+  look-up can be unclear. Simulated: no violation in 5,000 seeds per service mode.
 - 2026-12-21 Planned M21 to M26 at the owner's request (`docs/TASKS.md`,
   `docs/DECISIONS.md`): a review of 0.1.0 found twelve defects in the proxy, the decorator
   and the checker, reproduced in memory except one that was read in the code. The README

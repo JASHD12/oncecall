@@ -167,6 +167,74 @@ Selected because: PyPI, 41K downloads in the month to 2026-12-16 (audit/SELECTIO
 
 None in this round: no declared hint was contradicted.
 
+## With the oncecall proxy in front
+
+Round `proxied1`, run on 2026-12-21 by the same workflow; plan and
+limits, written before the run: `audit/PROXY_ROUND.md`. The same cases, with the
+proxy's default settings and nothing tuned per server.
+
+Of the 15 cases that repeated without the proxy, 15 did
+not repeat when the reply was lost before the agent, and 15 when it
+was lost before the proxy. Repeats left: 0. Successes reported
+without an effect: 0. Rounds without evidence, of all 50 cases twice: 0.
+
+In brackets: what the proxy told the agent for the first and the second call.
+`held` means that a person has to check. A second identical call on purpose is also
+treated as a retry; only a business key or a different argument tells them apart.
+
+| server | case | without the proxy | reply lost before the agent | reply lost before the proxy |
+|---|---|---|---|---|
+| basic-memory | `bm_write` | safe | safe (executed, replayed) | safe (held, held) |
+| basic-memory | `bm_edit` | repeats | safe (executed, replayed) | safe (held, held) |
+| basic-memory | `bm_move` | safe | safe (executed, replayed) | safe (held, held) |
+| basic-memory | `bm_delete` | safe | safe (executed, replayed) | safe (held, held) |
+| chroma | `chroma_create_collection` | safe | safe (executed, replayed) | safe (held, held) |
+| chroma | `chroma_add_documents` | safe | safe (executed, replayed) | safe (held, held) |
+| chroma | `chroma_update_documents` | safe | safe (executed, replayed) | safe (held, held) |
+| dbhub | `execute_sql (INSERT)` | repeats | safe (executed, replayed) | safe (held, held) |
+| dbhub | `execute_sql (CREATE TABLE)` | safe | safe (executed, replayed) | safe (held, held) |
+| desktop-commander | `write_file` | safe | safe (executed, replayed) | safe (held, held) |
+| desktop-commander | `write_file (append)` | repeats | safe (executed, replayed) | safe (held, held) |
+| desktop-commander | `edit_block` | repeats | safe (executed, replayed) | safe (held, held) |
+| desktop-commander | `create_directory` | safe | safe (executed, replayed) | safe (held, held) |
+| desktop-commander | `move_file` | safe | safe (executed, replayed) | safe (held, held) |
+| filesystem | `write_file` | safe | safe (executed, replayed) | safe (held, held) |
+| filesystem | `append_file` | repeats | safe (executed, replayed) | safe (held, held) |
+| filesystem | `edit_file` | repeats | safe (executed, replayed) | safe (held, held) |
+| filesystem | `create_directory` | safe | safe (executed, replayed) | safe (held, held) |
+| filesystem | `copy_file` | safe | safe (executed, replayed) | safe (held, held) |
+| filesystem | `move_file` | safe | safe (executed, replayed) | safe (held, held) |
+| git | `git_add` | safe | safe (executed, replayed) | safe (held, held) |
+| git | `git_commit` | safe | safe (executed, replayed) | safe (held, held) |
+| git | `git_reset` | safe | safe (executed, replayed) | safe (held, held) |
+| git | `git_create_branch` | safe | safe (executed, replayed) | safe (held, held) |
+| memory | `create_entities` | safe | safe (executed, replayed) | safe (held, held) |
+| memory | `create_relations` | safe | safe (executed, replayed) | safe (held, held) |
+| memory | `add_observations` | safe | safe (executed, replayed) | safe (held, held) |
+| mongodb | `insert-many` | repeats | safe (executed, replayed) | safe (held, held) |
+| mongodb | `update-many` | repeats | safe (executed, replayed) | safe (held, held) |
+| mongodb | `create-collection` | safe | safe (executed, replayed) | safe (held, held) |
+| mongodb | `rename-collection` | safe | safe (executed, replayed) | safe (held, held) |
+| motherduck | `execute_query (INSERT)` | repeats | safe (executed, replayed) | safe (held, held) |
+| motherduck | `execute_query (CREATE TABLE)` | safe | safe (executed, replayed) | safe (held, held) |
+| qdrant | `qdrant-store` | repeats | safe (executed, replayed) | safe (held, held) |
+| redis | `set` | safe | safe (executed, replayed) | safe (held, held) |
+| redis | `hset` | safe | safe (executed, replayed) | safe (held, held) |
+| redis | `sadd` | safe | safe (executed, replayed) | safe (held, held) |
+| redis | `zadd` | safe | safe (executed, replayed) | safe (held, held) |
+| redis | `rpush` | repeats | safe (executed, replayed) | safe (held, held) |
+| redis | `lpop` | repeats | safe (executed, replayed) | safe (held, held) |
+| redis | `xadd` | repeats | safe (executed, replayed) | safe (held, held) |
+| redis | `delete` | safe | safe (executed, replayed) | safe (held, held) |
+| serena | `insert_after_symbol` | repeats | safe (executed, replayed) | safe (held, held) |
+| serena | `replace_symbol_body` | safe | safe (executed, replayed) | safe (held, held) |
+| serena | `replace_content` | safe | safe (executed, replayed) | safe (held, held) |
+| serena | `rename_symbol` | safe | safe (executed, replayed) | safe (held, held) |
+| serena | `write_memory` | safe | safe (executed, replayed) | safe (held, held) |
+| serena | `delete_memory` | safe | safe (executed, replayed) | safe (held, held) |
+| sqlite | `write_query` | repeats | safe (executed, replayed) | safe (held, held) |
+| sqlite | `create_table` | safe | safe (executed, replayed) | safe (held, held) |
+
 ## Contributed targets (second table)
 
 Round `contrib`, run on 2026-12-17 by the repository's own

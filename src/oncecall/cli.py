@@ -91,10 +91,7 @@ def run_dataset(args: argparse.Namespace) -> int:
 
 def run_check(args: argparse.Namespace) -> int:
     """Exit 0 pass, 1 fail, 2 error, 3 inconclusive (``mcp_check.outcome``)."""
-    import shlex
-
     import anyio
-    from mcp import Client, StdioServerParameters
 
     from oncecall.check import redact
     from oncecall.check import report as check_report
@@ -109,6 +106,7 @@ def run_check(args: argparse.Namespace) -> int:
         load_config,
         outcome,
     )
+    from oncecall.target import Target, TargetError, first_error
 
     red = redact.Redactor.for_run(args.url, args.stdio, show_command=args.show_command)
 
@@ -126,6 +124,7 @@ def run_check(args: argparse.Namespace) -> int:
                 strict=args.strict,
                 faults=args.fault or (),
                 timeout=None if args.timeout == 30.0 else args.timeout,
+                pass_env=args.pass_env,
             ),
             "result": result,
             "error": error,
@@ -156,23 +155,19 @@ def run_check(args: argparse.Namespace) -> int:
     cases: list[ToolCase] = []
     config = check_report.preset_path(args.preset) if args.preset else args.config
     try:
+        target = Target.read(args.url, args.stdio, args.header, args.pass_env)
         cases = load_config(config)
-        red = redact.Redactor.for_run(args.url, args.stdio, cases, args.show_command)
+        red = redact.Redactor.for_run(
+            args.url, args.stdio, cases, args.show_command, target.secrets(), args.header
+        )
+    except TargetError as exc:
+        return finish(Outcome.ERROR, [], str(exc))
     except ConfigError as exc:
         return finish(Outcome.ERROR, [], f"invalid config: {exc}")
     faults = tuple(args.fault or ())
     if faults and not args.url:
         return finish(Outcome.ERROR, [], "--fault needs --url: delivery faults run through a proxy")
-    if args.url:
-        target: str | StdioServerParameters = args.url
-    else:
-        parts = shlex.split(args.stdio)
-        if not parts:
-            return finish(Outcome.ERROR, [], "--stdio needs a command")
-        target = StdioServerParameters(command=parts[0], args=parts[1:])
-
-    def direct() -> Client:
-        return Client(target, read_timeout_seconds=args.timeout)
+    direct = target.factory(args.timeout)
 
     try:
         if faults:
@@ -186,56 +181,41 @@ def run_check(args: argparse.Namespace) -> int:
             with tempfile.TemporaryDirectory(prefix="oncecall-check-") as tmp:
                 log = Path(tmp) / "calls.jsonl"
                 with http_proxy.running(upstream, log) as base:
-                    url = base + parts_url.path
-
-                    def proxied() -> Client:
-                        return Client(url, read_timeout_seconds=args.timeout)
-
+                    proxied = target.factory(args.timeout, url=base + parts_url.path)
                     reports = anyio.run(
                         check_tools, direct, cases, faults, proxied, http_proxy.control(base)
                     )
         else:
             reports = anyio.run(check_tools, direct, cases)
     except Exception as exc:  # the server could not be reached or the run broke off
-        return finish(Outcome.ERROR, [], f"the run could not execute: {_first_error(exc)}")
+        return finish(Outcome.ERROR, [], f"the run could not execute: {first_error(exc)}")
     return finish(outcome(reports, args.strict), reports)
-
-
-def _first_error(exc: BaseException) -> str:
-    """One line for an exception, looking inside exception groups."""
-    while isinstance(exc, BaseExceptionGroup) and exc.exceptions:
-        exc = exc.exceptions[0]
-    text = str(exc).strip().splitlines()[0] if str(exc).strip() else ""
-    return f"{type(exc).__name__}: {text}"[:300] if text else type(exc).__name__
 
 
 def run_init(args: argparse.Namespace) -> int:
     """Write a draft config from the server's tool list; never call a tool."""
-    import shlex
-
     import anyio
-    from mcp import Client, StdioServerParameters
 
     from oncecall import init
     from oncecall.check.redact import Redactor
+    from oncecall.target import Target, TargetError, first_error
 
     if args.out.exists() and not args.force:
         print(f"{args.out} exists; pass --force to replace it, or --out another file")
         return 2
-    if args.url:
-        target: str | StdioServerParameters = args.url
-    else:
-        parts = shlex.split(args.stdio)
-        target = StdioServerParameters(command=parts[0], args=parts[1:])
     try:
-        tools = anyio.run(
-            init.list_tools, lambda: Client(target, read_timeout_seconds=args.timeout)
-        )
+        target = Target.read(args.url, args.stdio, args.header, args.pass_env)
+    except TargetError as exc:
+        print(f"error: {exc}")
+        return 2
+    red = Redactor.for_run(args.url, args.stdio, hidden=target.secrets())
+    try:
+        tools = anyio.run(init.list_tools, target.factory(args.timeout))
     except Exception as exc:
-        print(f"error: could not list the tools: {_first_error(exc)}")
+        print(red.text(f"error: could not list the tools: {first_error(exc)}"))
         return 2
     drafts = init.plan(tools)
-    source = Redactor.for_run(args.url, args.stdio).target()
+    source = red.target()
     args.out.write_text(init.render(drafts, source), encoding="utf-8")
     active = [d for d in drafts if not d.disabled]
     todos = [t for d in active for t in d.todos()]
@@ -250,57 +230,133 @@ def run_init(args: argparse.Namespace) -> int:
 
 
 def run_proxy(args: argparse.Namespace) -> int:
-    """Serve the proxy in front of an upstream MCP server."""
-    import shlex
+    """Serve the proxy in front of an upstream MCP server. A wrong config or address ends
+    with one line and exit code 2."""
+    import sys
 
     import anyio
-    from mcp import Client, StdioServerParameters
 
+    from oncecall.check.redact import Redactor
     from oncecall.core.log import DecisionLog
-    from oncecall.proxy import config as pconfig
     from oncecall.proxy.approvals import ApprovalQueue
-    from oncecall.proxy.server import Proxy, Upstream, open_store, serve
+    from oncecall.proxy.server import Proxy, open_store, serve
+    from oncecall.proxy.upstream import NotReachable, Upstream
+    from oncecall.target import Target, first_error
 
-    cfg = pconfig.load(args.config)
-    if args.upstream_url:
-        target: str | StdioServerParameters = args.upstream_url
-    else:
-        parts = shlex.split(args.upstream_stdio)
-        target = StdioServerParameters(command=parts[0], args=parts[1:])
-    upstream = Upstream(
-        lambda: Client(target, mode=args.upstream_mode, read_timeout_seconds=args.timeout)
-    )
-    store = open_store(cfg.store)
-    approvals = ApprovalQueue(cfg.store if not cfg.store.startswith("postgres") else ":memory:")
-    log = DecisionLog(Path(cfg.log)) if cfg.log else DecisionLog()
+    try:
+        cfg = _proxy_config(args.config)
+        url, stdio = args.upstream_url, args.upstream_stdio
+        target = Target.read(url, stdio, args.header, args.pass_env)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    try:
+        store = open_store(cfg.store)
+        approvals = ApprovalQueue(cfg.store)
+        log = DecisionLog(Path(cfg.log)) if cfg.log else DecisionLog()
+    except Exception as exc:  # each kind of store has its own errors
+        print(f"error: cannot open the store or the log: {first_error(exc)}", file=sys.stderr)
+        return 2
+    upstream = Upstream(target.factory(args.timeout, args.upstream_mode))
     proxy = Proxy(cfg, upstream, store, approvals, log)
-    anyio.run(serve, proxy, args.transport, "127.0.0.1", args.port)
-    return 0
+    try:
+        anyio.run(serve, proxy, args.transport, "127.0.0.1", args.port)
+    except* NotReachable as group:
+        why: BaseException = group
+        while isinstance(why, BaseExceptionGroup):
+            why = why.exceptions[0]
+        red = Redactor.for_run(url, stdio, hidden=target.secrets())
+        print(red.text(f"error: the server cannot be reached: {why}"), file=sys.stderr)
+        code = 2
+    else:
+        code = 0
+    return code
+
+
+def _proxy_config(path: Path) -> Any:
+    """The proxy's config; a ``ValueError`` with one clear line if it cannot be used."""
+    from oncecall.proxy import config as pconfig
+
+    try:
+        return pconfig.load(path)
+    except OSError as exc:
+        raise ValueError(f"cannot read {path}: {exc.strerror}") from None
+    except (ValueError, TypeError, AttributeError) as exc:  # TOML errors are ValueErrors
+        raise ValueError(f"invalid config {path}: {exc}") from None
 
 
 def run_operator(args: argparse.Namespace) -> int:
     """pending, approve and release: the human side of approvals and held records."""
+    import sys
+
+    from oncecall.target import first_error
+
+    try:
+        lines = _operate(args)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:  # each kind of store has its own errors
+        print(f"error: the store cannot be used: {first_error(exc)}", file=sys.stderr)
+        return 2
+    for line in lines:
+        print(line)
+    return 0
+
+
+def _operate(args: argparse.Namespace) -> list[str]:
     import json
 
-    from oncecall.proxy import config as pconfig
-    from oncecall.proxy.approvals import ApprovalQueue, release
+    from oncecall.core.store import is_postgres
+    from oncecall.proxy.approvals import ApprovalQueue, release, tool_result
     from oncecall.proxy.server import open_store
 
-    cfg = pconfig.load(args.config)
-    store = open_store(cfg.store)
-    queue = ApprovalQueue(cfg.store if not cfg.store.startswith("postgres") else ":memory:")
-    if args.command == "pending":
-        for item in queue.pending():
-            print(json.dumps({"waits_for": "approval", **item}))
-        return 0
+    cfg = _proxy_config(args.config)
+    if cfg.store == ":memory:":
+        raise ValueError(f"{args.config} keeps its store in memory, which only the proxy can see")
+    if not is_postgres(cfg.store) and not Path(cfg.store).exists():
+        raise ValueError(f"no store at {cfg.store}; run this where the proxy was started")
+    queue = ApprovalQueue(cfg.store)
     if args.command == "approve":
-        ok = queue.approve(args.key, by=args.by)
-        print("approved" if ok else "no such pending approval")
-        return 0 if ok else 1
-    response = json.loads(args.response) if args.response else None
-    rec = release(store, args.key, args.verified.replace("-", "_"), response)
-    print(f"released: {rec.key[:16]} is now {rec.state.value}")
-    return 0
+        item = queue.approve(args.key, by=args.by)
+        return [f"approved: {item['tool']} {json.dumps(item['arguments'], ensure_ascii=False)}"]
+    store = open_store(cfg.store)
+    if args.command == "pending":
+        waiting = [
+            {"waits_for": "approval", **item, "requested": _utc(item["requested"])}
+            for item in queue.pending()
+        ]
+        waiting += [
+            {
+                "waits_for": "release",
+                "key": r.key,
+                **{k: (r.note or {}).get(k) for k in ("tool", "arguments", "reason")},
+                "sent": _utc(r.sent_at),
+            }
+            for r in store.held()
+        ]
+        return [json.dumps(item, ensure_ascii=False) for item in waiting]
+    try:
+        response = json.loads(args.response) if args.response else None
+    except ValueError as exc:
+        raise ValueError(f"--response is not JSON: {exc}") from None
+    verified = args.verified.replace("-", "_")
+    rec = release(store, args.key, verified, tool_result(response), args.by)
+    then = "is not sent again" if verified == "completed" else "runs at the next call"
+    what = " ".join(
+        x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
+        for k in ("tool", "arguments")
+        if (x := (rec.note or {}).get(k))
+    )
+    return [f"released: {what or rec.key[:16]} is now {rec.state.value} and {then}"]
+
+
+def _utc(seconds: float | None) -> str | None:
+    import datetime
+
+    if seconds is None:
+        return None
+    return datetime.datetime.fromtimestamp(seconds, datetime.UTC).isoformat(timespec="seconds")
 
 
 def run_overhead(args: argparse.Namespace) -> int:
@@ -432,13 +488,15 @@ def run_audit(args: argparse.Namespace) -> int:
 
     if args.report:
         data = json.loads((audit.RESULTS / f"{args.round}.json").read_text(encoding="utf-8"))
-        out.write_text(audit.render_markdown(data, audit.stored_contrib()), encoding="utf-8")
+        out.write_text(audit.document(data), encoding="utf-8")
         print(f"wrote {out}")
         return 0
     date = args.date or dt.datetime.now(dt.UTC).date().isoformat()
     base = None
     if args.base:
         base = json.loads((audit.RESULTS / f"{args.base}.json").read_text(encoding="utf-8"))
+    if args.proxied:
+        return run_audit_proxied(args, date)
     folder = audit.CONTRIB if args.contrib else None
     name = audit.CONTRIB_ROUND if args.contrib else args.round
     data = audit.run_round(name, date, args.target, args.tool, base, folder)
@@ -457,10 +515,32 @@ def run_audit(args: argparse.Namespace) -> int:
     if args.tool is None and (args.target is None or base is not None):
         print(f"saved {audit.save_round(data)}")
         if args.contrib:
-            out.write_text(audit.render_markdown(published(), data), encoding="utf-8")
+            out.write_text(
+                audit.render_markdown(published(), data, audit.stored_proxied()), encoding="utf-8"
+            )
         else:
-            out.write_text(audit.render_markdown(data, audit.stored_contrib()), encoding="utf-8")
+            out.write_text(audit.document(data), encoding="utf-8")
         print(f"wrote {out}")
+    return 1 if any(t["error"] for t in data["targets"]) else 0
+
+
+def run_audit_proxied(args: argparse.Namespace, date: str) -> int:
+    """The audited cases with the proxy in front (audit/PROXY_ROUND.md)."""
+    from oncecall import audit, audit_proxied
+
+    name = audit.PROXIED_ROUND
+    data = audit.run_round(name, date, args.target, args.tool, rows=audit_proxied.run_cases)
+    for t in data["targets"]:
+        print(f"== {t['target']} {t['package']} {t['version']} {t.get('not_run') or ''}")
+        if t["error"]:
+            print("   did not run:", t["error"], t["server_stderr_tail"])
+        for r in t["tools"]:
+            for s in (audit_proxied.AGENT, audit_proxied.PROXY):
+                said = ", ".join(r[s]["said"])
+                print(f"   {r['case']:<30}{s:<20}{r[s]['verdict']:<10}{said}")
+            print(*(f"      {n}" for n in r["notes"]), sep="\n", end="\n" if r["notes"] else "")
+    if args.tool is None and args.target is None:
+        print(f"saved {audit.save_round(data)}")
     return 1 if any(t["error"] for t in data["targets"]) else 0
 
 
@@ -610,6 +690,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="run the contributed targets (audit/contrib), stored as round 'contrib'",
     )
+    a.add_argument(
+        "--proxied",
+        action="store_true",
+        help="run the targets with the proxy in front (audit/PROXY_ROUND.md)",
+    )
     ops_p = sub.add_parser("ops", help="health probe, backup and restore of the web API")
     ops_sub = ops_p.add_subparsers(dest="ops_command", required=True)
     pr = ops_sub.add_parser("probe", help="call /api/health; exit 1 unless every call is ok")
@@ -687,20 +772,39 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--timeout", type=float, default=30.0, help="seconds per upstream request")
     p.add_argument("--transport", choices=["stdio", "http"], default="stdio")
     p.add_argument("--port", type=int, default=8100)
+    for command in (c, ini, p):
+        command.add_argument(
+            "--header",
+            action="append",
+            default=[],
+            metavar="NAME=VARIABLE",
+            help="send this HTTP header; its value is read from the environment variable",
+        )
+        command.add_argument(
+            "--pass-env",
+            action="append",
+            default=[],
+            metavar="VARIABLE",
+            help="give this environment variable to the server that is started (stdio)",
+        )
     for name, text in (
-        ("pending", "list calls that wait for approval"),
+        ("pending", "list calls that wait for approval or for a release"),
         ("approve", "approve an irreversible operation"),
         ("release", "resolve a held (unknown) operation after checking"),
     ):
         o = sub.add_parser(name, help=text)
         o.add_argument("--config", type=Path, required=True)
         if name != "pending":
-            o.add_argument("key", help="operation key, as the refusal or `pending` shows it")
+            o.add_argument(
+                "key",
+                help="the key that the refusal or `pending` shows, or its first 12 characters",
+            )
         if name == "approve":
             o.add_argument("--by", required=True, help="who approves (recorded)")
         if name == "release":
             o.add_argument("--verified", required=True, choices=["not-executed", "completed"])
             o.add_argument("--response", help="for completed: the result to replay, as JSON")
+            o.add_argument("--by", help="who checked (recorded)")
     h = sub.add_parser("overhead", help="latency through the proxy against a direct call")
     h.add_argument("--calls", type=int, default=300)
     h.add_argument("--warmup", type=int, default=20)

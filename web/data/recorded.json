@@ -681,7 +681,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: lost_response"
    ],
    "effects": 1,
    "verdict": "once",
@@ -702,7 +702,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: lost_response"
     }
    ],
    "decisions": [
@@ -730,7 +730,7 @@
      "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: lost_response"
     }
    ],
    "ground_truth": [
@@ -1086,7 +1086,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: timeout_after_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -1107,7 +1107,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: timeout_after_commit"
     }
    ],
    "decisions": [
@@ -1135,7 +1135,7 @@
      "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: timeout_after_commit"
     }
    ],
    "ground_truth": [
@@ -1491,7 +1491,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: late_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -1512,7 +1512,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: late_commit"
     }
    ],
    "decisions": [
@@ -1540,7 +1540,7 @@
      "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: late_commit"
     }
    ],
    "ground_truth": [
@@ -1896,7 +1896,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: ServiceError: error_after_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -1917,7 +1917,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: ServiceError: error_after_commit"
     }
    ],
    "decisions": [
@@ -1945,7 +1945,7 @@
      "key": "b660c26022a7d9e0b5f550075f5a31c8cae15b029d81e8b2a0b194dbcc61a288",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: ServiceError: error_after_commit"
     }
    ],
    "ground_truth": [
@@ -2955,7 +2955,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: lost_response"
    ],
    "effects": 1,
    "verdict": "once",
@@ -2976,7 +2976,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: lost_response"
     }
    ],
    "decisions": [
@@ -3004,7 +3004,7 @@
      "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: lost_response"
     }
    ],
    "ground_truth": [
@@ -3360,7 +3360,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: timeout_after_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -3381,7 +3381,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: timeout_after_commit"
     }
    ],
    "decisions": [
@@ -3409,7 +3409,7 @@
      "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: timeout_after_commit"
     }
    ],
    "ground_truth": [
@@ -3765,7 +3765,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: late_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -3786,7 +3786,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: late_commit"
     }
    ],
    "decisions": [
@@ -3814,7 +3814,7 @@
      "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: late_commit"
     }
    ],
    "ground_truth": [
@@ -4170,7 +4170,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: ServiceError: error_after_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -4191,7 +4191,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: ServiceError: error_after_commit"
     }
    ],
    "decisions": [
@@ -4219,7 +4219,7 @@
      "key": "b566bae2b851b5141e2c6d5e67aff38fd8207e76e649556994fe3725197f962b",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: ServiceError: error_after_commit"
     }
    ],
    "ground_truth": [
@@ -5229,7 +5229,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: lost_response"
    ],
    "effects": 1,
    "verdict": "once",
@@ -5250,7 +5250,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: lost_response"
     }
    ],
    "decisions": [
@@ -5278,7 +5278,7 @@
      "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: lost_response"
     }
    ],
    "ground_truth": [
@@ -5634,7 +5634,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: timeout_after_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -5655,7 +5655,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: timeout_after_commit"
     }
    ],
    "decisions": [
@@ -5683,7 +5683,7 @@
      "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: timeout_after_commit"
     }
    ],
    "ground_truth": [
@@ -6039,7 +6039,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: AmbiguousError: late_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -6060,7 +6060,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: AmbiguousError: late_commit"
     }
    ],
    "decisions": [
@@ -6088,7 +6088,7 @@
      "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: AmbiguousError: late_commit"
     }
    ],
    "ground_truth": [
@@ -6444,7 +6444,7 @@
    },
    "seed": 1,
    "agent_saw": [
-    "Held: held: no key, no read-back"
+    "Held: held: no key, no read-back; last error: ServiceError: error_after_commit"
    ],
    "effects": 1,
    "verdict": "once",
@@ -6465,7 +6465,7 @@
     {
      "actor": "oncecall",
      "event": "refused",
-     "detail": "Held: held: no key, no read-back"
+     "detail": "Held: held: no key, no read-back; last error: ServiceError: error_after_commit"
     }
    ],
    "decisions": [
@@ -6493,7 +6493,7 @@
      "key": "33296c0e4cb3d012332782a3dd2b65680fc277a7e1ab854931b9ea956fd4c6fd",
      "attempt": 1,
      "state": "unknown",
-     "reason": "no key, no read-back"
+     "reason": "no key, no read-back; last error: ServiceError: error_after_commit"
     }
    ],
    "ground_truth": [

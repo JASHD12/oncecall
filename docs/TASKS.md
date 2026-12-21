@@ -252,7 +252,7 @@ A task is ticked only when its "Done when" checks were run and passed.
   (D2). Done when: each milestone has ten questions with honest answers.
   Result: `prep/oncecall-explain-back.md` (M0–M8, ten each) and two further private
   files (only confirmed facts).
-- [!] T085: Publish to the package index. BLOCKED(needs H7)
+- [x] T085: Publish to the package index. Done 2026-12-20 by T171 (0.1.0).
 - [x] T086: Make the repository public.
   Result (2026-12-18): done by T102 as a public copy (`JASHD12/oncecall`, M11) rather
   than by opening this repository. What H11 still governs: the two libraries stay
@@ -614,7 +614,7 @@ the third issue).
   `tests/test_demo.py` pins the table. `make clean-install` runs it from the installed
   wheel and as `uvx --from <wheel> oncecall demo` with an empty cache: 6 s locally
   (limit 30 s, enforced in CI job `package`).
-- [!] T171: Release pipeline (this carries out T085). On PyPI the package is
+- [x] T171: Release pipeline (this carries out T085). On PyPI the package is
   `oncecall-mcp` since 2026-12-20 (PyPI refuses `oncecall`; command unchanged,
   docs/DECISIONS.md). Rehearsal 2026-12-20 (run 50674901053, second attempt after the
   owner fixed the TestPyPI publisher): `oncecall-mcp` 0.0.1 on TestPyPI (wheel and
@@ -623,7 +623,8 @@ the third issue).
   agent's push of the tag was refused by this session's GitHub proxy (403, a policy
   denial; not retried, no other route). So `release.yml` gained a one-click release:
   Run workflow with "release" ticked tags the version on main and dispatches the run on
-  the tag (actionlint 1.7.12 clean). Next: the owner starts it and approves `pypi`. `release.yml` in the public copy:
+  the tag (actionlint 1.7.12 clean). Done 2026-12-20: 0.1.0 on PyPI and as a GitHub release (run 50678805154), installed from
+  PyPI in a clean container. `release.yml` in the public copy:
   build, publish with PyPI Trusted Publishing (no token), GitHub environment `pypi` so
   every release needs the owner's click; TestPyPI rehearsal first; one version source;
   checksums in the release notes; a job after the release installs from PyPI in a clean
@@ -989,26 +990,33 @@ defects in the proxy, the decorator and the checker. Each one gets a failing tes
 a line in `docs/BUGS_FOUND.md`. The settings that avoid them until 0.1.1 are in the README's
 proxy section.
 
-- [ ] T203: Conclude only what is known. An error answer is no longer proof that nothing
+- [x] T203: Conclude only what is known. An error answer is no longer proof that nothing
   happened (`error_means` defaults to `ambiguous`; `rejected_text` names the errors that are
   proof). A look-up says found, not found or unclear, and unclear is held. Arguments are
   checked against the tool's schema before anything is sent. A refused call can be
   corrected, in the proxy and in `@once`. Done when: none of these cases gives a second
   effect or a false success, and 5,000 seeds per mode show no violation.
-- [ ] T204: The proxy in front of a whole server: resources, prompts, instructions and all
+  Result (2026-12-21): defects 1 to 4, 11 and 13 have regression tests (`tests/test_answers.py`);
+  no violation in 5,000 seeds per mode with the new faults switched on.
+- [x] T204: The proxy in front of a whole server: resources, prompts, instructions and all
   tool pages pass through; an error on one call no longer closes the shared connection; a
   server that is down is waited for. Done when: a test restarts a stdio and an HTTP server
   behind a running proxy.
-- [ ] T205: What an operator needs: `pending` lists held calls with their tool, `approve` and
+  Result (2026-12-21): `tests/test_upstream.py`. Also: a server that needs a key can be used
+  (`--header`, `--pass-env`), and a wrong address or config ends `oncecall proxy` with one line.
+- [x] T205: What an operator needs: `pending` lists held calls with their tool, `approve` and
   `release` take a unique key prefix, approvals live in Postgres when the store does, old
   finished records can be purged (`retention_days`). Done when: `scripts/proxy_e2e.sh` holds,
   lists and releases a call with SQLite and with Postgres.
-- [ ] T206: The checker reads once more after the retry. If the answer changes with no call in
+- [x] T206: The checker reads once more after the retry. If the answer changes with no call in
   between, the verdict is `error`, not `repeats`. All pages of the tool list are read. Done
-  when: the audit has run again and every published row is confirmed or corrected.
-- [ ] T207: The audited cases with the proxy in front, plan written first
+  when: the audit has run again and every published row is confirmed or corrected. Result
+  (2026-12-21, private run 50906440763): all 50 rows gave the published verdict again.
+- [x] T207: The audited cases with the proxy in front, plan written first
   (`audit/PROXY_ROUND.md`). Done when: the result file is stored and shown with its limit (a
-  second identical call on purpose is treated as a retry).
+  second identical call on purpose is treated as a retry). Result (2026-12-21, private run
+  50907120862, `audit/results/proxied1.json`, shown in `docs/AUDIT.md`): no repeat and no
+  false success in 50 cases, each in two situations.
 - [ ] T208: After the first release: the row for 0.1.0 in `docs/RELEASES.md`, install lines
   from PyPI, the Action example pinned to a version, and 0.1.1 prepared with notes that say
   what 0.1.0 got wrong (H34). Done when: `uvx oncecall-mcp@0.1.1 demo` works.

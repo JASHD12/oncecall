@@ -19,10 +19,11 @@ import anyio
 from mcp import Client
 
 from oncecall.check import report
-from oncecall.check.mcp_check import ToolReport, Verdict, check_tools, load_config, outcome
+from oncecall.check.mcp_check import Pause, ToolReport, Verdict, check_tools, load_config, outcome
 from oncecall.core.store import MemoryStore
 from oncecall.proxy.config import parse
-from oncecall.proxy.server import Proxy, Upstream, build_server
+from oncecall.proxy.server import Proxy, build_server
+from oncecall.proxy.upstream import Upstream
 from oncecall.world.mcp_server import make_world_server
 from oncecall.world.services import GroundTruth, ServiceMode
 
@@ -64,16 +65,19 @@ async def _run() -> tuple[Column, Column]:
     cases = load_config(report.preset_path("payments"))
     truth = GroundTruth()
     server, _ = make_world_server("payments", ServiceMode.KEYS, truth)
+    still = Pause(minimum=0.0)  # this service's answers never change by themselves
 
     start = len(truth.effects)
-    direct = await check_tools(lambda: Client(server, mode="legacy"), cases)
+    direct = await check_tools(lambda: Client(server, mode="legacy"), cases, pause=still)
     plain = Column(direct[0], _payments(truth, start, ROUNDS), outcome(direct, strict=True).value)
 
     upstream = Upstream(lambda: Client(server, mode="legacy"))
     proxy = Proxy(parse(PROXY_CONFIG), upstream, MemoryStore())
     start = len(truth.effects)
     async with upstream.started():
-        proxied = await check_tools(lambda: Client(build_server(proxy), mode="legacy"), cases)
+        proxied = await check_tools(
+            lambda: Client(build_server(proxy), mode="legacy"), cases, pause=still
+        )
     guarded = Column(
         proxied[0], _payments(truth, start, ROUNDS), outcome(proxied, strict=True).value
     )

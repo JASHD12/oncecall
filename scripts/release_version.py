@@ -37,13 +37,18 @@ def check_tag(tag: str, root: Path = ROOT) -> str:
 
 
 def notes(dist: Path, root: Path = ROOT) -> str:
-    """Release notes: the version, how to install it, and a SHA-256 for every file."""
+    """Release notes: the version, what changed (docs/release-notes/), how to install it,
+    and a SHA-256 for every file."""
     v = version(root)
     files = sorted(p for p in dist.iterdir() if p.suffix in {".whl", ".gz"})
     if not files:
         raise SystemExit(f"no wheel or sdist in {dist}")
+    written = root / "docs" / "release-notes" / f"{v}.md"
+    changes = "Changes: see the commits since the previous tag."
+    if written.exists():
+        changes = "\n\n" + written.read_text(encoding="utf-8").strip()
     lines = [
-        f"oncecall {v}. Changes: see the commits since the previous tag.",
+        f"oncecall {v}. {changes}".replace(". \n", ".\n"),
         "",
         "```bash",
         f"uvx oncecall-mcp@{v} demo",

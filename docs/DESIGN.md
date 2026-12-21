@@ -57,6 +57,27 @@ Links are in `docs/RELATED_WORK.md`.
 | `read_back` | a read tool and arguments that show whether the effect happened |
 | `in_flight_bound` | longest time a sent request can still land (read-back case) |
 | `irreversible` | needs approval before the first attempt |
+| `rejected_text` | texts of answers that prove nothing happened, e.g. `*insufficient funds*` |
+| `error_means` | any other error answer: `ambiguous` (default) or `not_executed` |
+| `found_text`, `not_found_text` | how a look-up in words says yes or no |
+
+## What an answer proves
+
+| The service's answer | Conclusion |
+|---|---|
+| The arguments do not match the tool's `inputSchema` (checked before sending) | nothing sent, no record |
+| A result | done, unless its text matches `rejected_text` |
+| An error result or a JSON-RPC error | ambiguous, unless its text matches `rejected_text` |
+| No answer | ambiguous |
+
+An error proves nothing by itself: a server may act and then fail. The official TypeScript
+SDK, for example, runs the tool, then checks its output, and answers with an error if the
+output does not match the schema. Some servers also send an error as an ordinary result;
+`rejected_text` is compared with every answer.
+
+A look-up says found, not found or unclear. Without templates only a clear shape decides: a
+list, a number, null, true or false, or an object with one list or count. Everything else is
+unclear: a sentence, an error, a failed look-up. Unclear is held, never guessed.
 
 ## Identity
 
@@ -74,12 +95,11 @@ Canonical arguments are JSON with sorted keys and no insignificant whitespace.
 - Intended repeats (two instalments of the same amount) need business fields that
   tell them apart, such as an instalment number. Otherwise the second one is
   suppressed, and the world counts it as `suppressed` (T011a).
-- A caller may pass its own key in the call's metadata; it replaces the derived key.
 
 ## Record and states
 
 ```
-record = key, request_hash, state, attempt, lease_until, downstream_key, response, updated
+record = key, request_hash, state, attempt, lease_until, downstream_key, response, sent_at, note
 state  ∈ {claimed, sent, done, failed, unknown}
 ```
 
@@ -93,13 +113,13 @@ state  ∈ {claimed, sent, done, failed, unknown}
 | (none) | claim | `claimed` | atomic insert if absent; `attempt = 1`; lease set |
 | `claimed` | write-ahead | `sent` | durable before the downstream call; `downstream_key` fixed here |
 | `sent` | certain success | `done` | response stored |
-| `sent` | certainly not executed (validation error, connection refused) | `failed` | key reusable |
-| `sent` | ambiguous (time-out, reset, 5xx) | RECONCILE | |
+| `sent` | certainly not executed (`rejected_text`) | `failed` | key reusable |
+| `sent` | ambiguous (time-out, reset, any other error) | RECONCILE | |
 | `claimed` | lease expired | take-over | CAS `attempt + 1`; no downstream call had started, so the new holder goes on to write-ahead |
 | `sent` | lease expired | take-over, then RECONCILE | CAS `attempt + 1`; never a blind re-send |
-| `failed` | new claim with same key | `claimed` | CAS `attempt + 1` |
-| `unknown` | operator release "not executed" | `claimed` | one re-execution; logged with who and why |
-| `unknown` | operator release "completed" | `done` | the response is recorded as given by the operator |
+| `failed` | new claim with same key | `claimed` | CAS `attempt + 1`; the arguments may differ, because nothing happened |
+| `unknown` | operator release "not executed" | `failed` | CAS `attempt + 1`; the next call runs it once; `note` keeps who released it (`--by`) |
+| `unknown` | operator release "completed" | `done` | CAS `attempt + 1`; the response is recorded as given by the operator |
 | `done` | any | `done` | terminal; replays only |
 
 ### RECONCILE
@@ -107,7 +127,7 @@ state  ∈ {claimed, sent, done, failed, unknown}
 | Service offers | Action | Outcome |
 |---|---|---|
 | keys (`downstream_key`) | send again with the **same** downstream key | `done` on success; still ambiguous after the retry budget → `unknown` |
-| read-back only | wait until `sent_at + in_flight_bound`, then read | found → `done` (the response read back); not found → `failed`, then a new attempt |
+| read-back only | wait until `sent_at + in_flight_bound`, then read | found → `done` (the response read back); not found after an error answer → `failed` with that error; not found after no answer → a new attempt; unclear → `unknown` |
 | neither | none | `unknown`; held for a human; never retried automatically |
 
 ### A call, end to end
@@ -115,9 +135,11 @@ state  ∈ {claimed, sent, done, failed, unknown}
 ```
 1 claim = insert if absent. Winner goes to 3.
 2 loser: done, same request_hash      -> stored response, marked replayed
-         done, different request_hash -> conflict error, nothing executed
+         different request_hash       -> conflict error, nothing executed (unless failed)
          lease valid                  -> wait until the caller's deadline, else "in progress"
-         lease expired, or unknown    -> take over (CAS on attempt); RECONCILE if it was sent
+         lease expired                -> take over (CAS on attempt); RECONCILE if it was sent
+         failed                       -> take over and run
+         unknown                      -> held, until a person releases it
 3 write state=sent durably, then call downstream with a deadline and the key
 4 as in the transition table
 ```
@@ -140,12 +162,21 @@ deployment that cannot bound in-flight time should configure the service as
 "neither".
 
 Across all rows:
+- **Server down:** the proxy keeps running and reconnects with growing pauses. A call is
+  refused before its claim ("nothing was sent"); a finished one is still replayed. A
+  connection that was silent for a second is checked before a call uses it. An error or a
+  time-out on one call never closes the connection, because others may be in flight on it.
 - **Store down:** fail closed; the call is refused before anything is sent.
-- **Irreversible tools:** approval before the claim's first attempt, through the MCP
-  revision's request-for-input mechanism where there is one, otherwise a queue and a
-  command.
-- **Retention:** `done` and `failed` records are purged after a configured time,
-  counted from the end of their last lease; `unknown`, `claimed` and `sent` records
+- **Irreversible tools:** a person approves before the first claim, with a queue and a
+  command. The approval covers the exact arguments; a corrected call needs a new one.
+  (The MCP revision's request-for-input mechanism is not used: clients differ.)
+- **What a person sees:** a held record keeps a note with the tool, the values of the
+  business key (of all arguments without one) and the reason, for `oncecall pending`. Other
+  records have no note. Approvals live in the same store, so the commands work from another
+  process, with Postgres from another machine.
+- **Retention:** by default every record is kept. With `retention_days`, `done` and `failed`
+  records are purged after that time, counted from the end of their last lease, together
+  with the approvals of that age; `unknown`, `claimed` and `sent` records
   never expire on their own. A retry that arrives after its record was purged is a new
   operation to the caller. The simulator (`retry_after_expiry`) shows the
   consequence: with keys, the service still replays, as long as it keeps keys at
@@ -164,6 +195,7 @@ Across all rows:
 5. Different business keys are never merged.
 6. No record stays `claimed` forever (lease expiry and take-over).
 7. The log chain verifies.
+8. No record becomes `failed` after its effect (read-back within its bound, and neither).
 
 ## Alternatives rejected
 

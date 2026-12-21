@@ -15,8 +15,8 @@ upload waits for the owner's approval in the GitHub environments `testpypi` and 
 2. Refresh the action pins (no Dependabot, `docs/DECISIONS.md`): run
    `python3 scripts/action_pins.py`; if any pin is behind, `--write`, note each new pin
    in `docs/SOURCES.md` with the date, and include it in the release branch.
-3. Set the version in `pyproject.toml` (first release: `0.1.0`) through the usual branch
-   and pull request; `make check` passes.
+3. Set the version in `pyproject.toml` through the usual branch and pull request, and write
+   what changed in `docs/release-notes/<version>.md`; `make check` passes.
 4. Actions, `release`, Run workflow on `main` with **release** ticked (or push the tag
    `v<version>` on `main` yourself). The run tags the version and starts a second run on
    the tag; continue in that second run. Approve `testpypi`, then `pypi`. The run makes a
@@ -34,3 +34,4 @@ Rows are added only after `pypi-install` passed for that version.
 
 | Version | Date | Release run |
 |---|---|---|
+| 0.1.0 | 2026-12-20 | [50678805154](https://github.com/JASHD12/oncecall/actions/runs/50678805154) |

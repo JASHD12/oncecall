@@ -20,6 +20,7 @@ class Store(Protocol):
     def get(self, key: str) -> Record | None: ...
     def cas(self, key: str, expected: int, record: Record) -> bool: ...
     def purge(self, before: float) -> int: ...
+    def held(self) -> list[Record]: ...
 
 
 #: States a retention purge may delete; `unknown` records never expire on their own,
@@ -64,6 +65,19 @@ class MemoryStore:
             del self.records[k]
         return len(old)
 
+    def held(self) -> list[Record]:
+        """The records that wait for a person, oldest first."""
+        return sorted((r for r in self.records.values() if r.state is State.UNKNOWN), key=_age)
+
+
+def _age(r: Record) -> float:
+    return r.sent_at or 0.0
+
+
+def is_postgres(spec: str) -> bool:
+    """Whether a store setting is a Postgres address; anything else is a SQLite path."""
+    return spec.startswith(("postgresql://", "postgres://"))
+
 
 COLUMNS = (
     "key",
@@ -74,6 +88,7 @@ COLUMNS = (
     "downstream_key",
     "response",
     "sent_at",
+    "note",
 )
 
 
@@ -87,11 +102,12 @@ def to_row(r: Record) -> tuple[Any, ...]:
         r.downstream_key,
         json.dumps(r.response),
         r.sent_at,
+        json.dumps(r.note) if r.note is not None else None,
     )
 
 
 def from_row(row: Any) -> Record:
-    key, rh, state, attempt, lease, dk, response, sent_at = row
+    key, rh, state, attempt, lease, dk, response, sent_at, note = row
     return Record(
         key,
         rh,
@@ -101,6 +117,7 @@ def from_row(row: Any) -> Record:
         dk,
         json.loads(response) if response is not None else None,
         float(sent_at) if sent_at is not None else None,
+        json.loads(note) if note is not None else None,
     )
 
 
@@ -117,13 +134,24 @@ class SQLiteStore:
             "CREATE TABLE IF NOT EXISTS oncecall_records ("
             " key TEXT PRIMARY KEY, request_hash TEXT NOT NULL, state TEXT NOT NULL,"
             " attempt INTEGER NOT NULL, lease_until REAL NOT NULL, downstream_key TEXT,"
-            " response TEXT, sent_at REAL)"
+            " response TEXT, sent_at REAL, note TEXT)"
         )
+        self._add_note()
+
+    def _add_note(self) -> None:
+        """A store made by version 0.1.0 has no ``note`` column yet."""
+        have = {row[1] for row in self.db.execute("PRAGMA table_info(oncecall_records)")}
+        if "note" not in have:
+            try:
+                self.db.execute("ALTER TABLE oncecall_records ADD COLUMN note TEXT")
+            except sqlite3.OperationalError as exc:  # another process was faster
+                if "duplicate column" not in str(exc):
+                    raise
 
     def claim(self, record: Record) -> tuple[bool, Record]:
         with self._lock:
             cur = self.db.execute(
-                f"INSERT INTO oncecall_records ({', '.join(COLUMNS)}) VALUES (?,?,?,?,?,?,?,?)"
+                f"INSERT INTO oncecall_records ({', '.join(COLUMNS)}) VALUES (?,?,?,?,?,?,?,?,?)"
                 " ON CONFLICT(key) DO NOTHING",
                 to_row(record),
             )
@@ -138,7 +166,7 @@ class SQLiteStore:
         with self._lock:
             self.db.execute(
                 f"INSERT OR REPLACE INTO oncecall_records ({', '.join(COLUMNS)})"
-                " VALUES (?,?,?,?,?,?,?,?)",
+                " VALUES (?,?,?,?,?,?,?,?,?)",
                 to_row(record),
             )
 
@@ -152,7 +180,7 @@ class SQLiteStore:
         with self._lock:
             cur = self.db.execute(
                 "UPDATE oncecall_records SET request_hash=?, state=?, attempt=?, lease_until=?,"
-                " downstream_key=?, response=?, sent_at=? WHERE key=? AND attempt=?",
+                " downstream_key=?, response=?, sent_at=?, note=? WHERE key=? AND attempt=?",
                 (*to_row(record)[1:], key, expected),
             )
             return cur.rowcount == 1
@@ -165,3 +193,11 @@ class SQLiteStore:
                 (*PURGEABLE, before),
             )
             return int(cur.rowcount)
+
+    def held(self) -> list[Record]:
+        """The records that wait for a person, oldest first."""
+        rows = self.db.execute(
+            f"SELECT {', '.join(COLUMNS)} FROM oncecall_records WHERE state = ? ORDER BY sent_at",
+            (State.UNKNOWN.value,),
+        ).fetchall()
+        return [from_row(row) for row in rows]

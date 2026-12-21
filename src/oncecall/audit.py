@@ -22,7 +22,7 @@ import shlex
 import subprocess
 import tempfile
 import tomllib
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -31,7 +31,13 @@ import anyio
 from mcp import Client, StdioServerParameters
 
 from oncecall import resources
-from oncecall.check.mcp_check import ToolReport, _substitute, check_tools, parse_cases
+from oncecall.check.mcp_check import (
+    ClientFactory,
+    ToolCase,
+    _substitute,
+    check_tools,
+    parse_cases,
+)
 
 ROOT = resources.REPO
 TARGETS = resources.audit_targets()
@@ -39,6 +45,7 @@ TARGETS = resources.audit_targets()
 #: stays the rule for the main one. Results come only from the repository's audit.yml.
 CONTRIB = resources.REPO / "audit" / "contrib"
 CONTRIB_ROUND = "contrib"
+PROXIED_ROUND = "proxied1"
 DISCLOSURE = resources.REPO / "audit" / "disclosure.toml"
 EMBARGO_DAYS = 14
 RESULTS = ROOT / "audit" / "results"
@@ -144,7 +151,17 @@ def _launch(
     return StdioServerParameters(command="sh", args=["-c", line], env=env_pass)
 
 
-def run_target(target: Target, tool: str | None = None, timeout: float = 120.0) -> dict[str, Any]:
+#: Runs the cases of one target against its server; one result row per case.
+Rows = Callable[[ClientFactory, list[ToolCase]], Awaitable[list[dict[str, Any]]]]
+
+
+async def _direct(make_client: ClientFactory, cases: list[ToolCase]) -> list[dict[str, Any]]:
+    return [r.to_dict() for r in await check_tools(make_client, cases)]
+
+
+def run_target(
+    target: Target, tool: str | None = None, timeout: float = 120.0, rows: Rows = _direct
+) -> dict[str, Any]:
     """Run one target in a fresh temporary back end and return its result record."""
     srv = target.server
     mode = srv.get("mode", "auto")
@@ -193,22 +210,22 @@ def run_target(target: Target, tool: str | None = None, timeout: float = 120.0) 
         try:
             if setup_error:
                 raise RuntimeError(setup_error)
-            reports: list[ToolReport] = anyio.run(
-                check_tools,
+            results = anyio.run(
+                rows,
                 lambda: Client(params, read_timeout_seconds=timeout, mode=mode),
                 cases,
             )
             error = None
         except Exception as exc:  # the server failed to start or crashed
-            reports, error = [], f"{type(exc).__name__}: {exc}"[:300]
-        for r in reports:
-            r.notes = [
+            results, error = [], f"{type(exc).__name__}: {exc}"[:300]
+        for r in results:
+            r["notes"] = [
                 re.sub(
                     r"([-_])[0-9a-f]{8}\b",
                     r"\1{tag}",
                     n.replace(str(backend), "{backend}").replace(run, "{run}"),
                 )
-                for n in r.notes
+                for n in r["notes"]
             ]
         server_err = (
             (backend / "server.err").read_text(errors="replace")[-600:]
@@ -218,7 +235,7 @@ def run_target(target: Target, tool: str | None = None, timeout: float = 120.0) 
         server_err = server_err.replace(str(backend), "{backend}").replace(run, "{run}")
     record["error"] = error
     record["server_stderr_tail"] = server_err if error else ""
-    record["tools"] = [r.to_dict() for r in reports]
+    record["tools"] = results
     return record
 
 
@@ -229,6 +246,7 @@ def run_round(
     tool: str | None,
     base: dict[str, Any] | None = None,
     folder: Path | None = None,
+    rows: Rows = _direct,
 ) -> dict[str, Any]:
     """Run the named targets (all when None).
 
@@ -241,7 +259,11 @@ def run_round(
         if not targets
         else [t for n in targets for t in load_targets(n, folder)]
     )
-    data = {"round": round_name, "date": date, "targets": [run_target(t, tool) for t in chosen]}
+    data = {
+        "round": round_name,
+        "date": date,
+        "targets": [run_target(t, tool, rows=rows) for t in chosen],
+    }
     return merge_rounds(base, data) if base is not None else data
 
 
@@ -375,8 +397,12 @@ def render_contrib(contrib: dict[str, Any], disclosure: Path | None = None) -> l
     return lines
 
 
-def render_markdown(data: dict[str, Any], contrib: dict[str, Any] | None = None) -> str:
-    """docs/AUDIT.md from a stored round (and the contributed round, if any)."""
+def render_markdown(
+    data: dict[str, Any],
+    contrib: dict[str, Any] | None = None,
+    proxied: dict[str, Any] | None = None,
+) -> str:
+    """docs/AUDIT.md from a stored round (and the contributed and proxied ones, if any)."""
     c = summarize(data)
     lines = [
         "# Audit",
@@ -448,6 +474,10 @@ def render_markdown(data: dict[str, Any], contrib: dict[str, Any] | None = None)
             f"`{reproduce_command(t['target'], case)}`. "
             "Status: not yet reported to the maintainers."
         )
+    if proxied is not None:
+        from oncecall import audit_proxied
+
+        lines += ["", *audit_proxied.render(data, proxied)]
     if contrib is not None:
         lines += ["", *render_contrib(contrib)]
         while lines[-1] == "":
@@ -455,10 +485,25 @@ def render_markdown(data: dict[str, Any], contrib: dict[str, Any] | None = None)
     return "\n".join(lines) + "\n"
 
 
-def stored_contrib() -> dict[str, Any] | None:
-    """The contributed round computed by audit.yml, if one is committed."""
-    path = RESULTS / f"{CONTRIB_ROUND}.json"
+def document(data: dict[str, Any]) -> str:
+    """docs/AUDIT.md with every committed round."""
+    return render_markdown(data, stored_contrib(), stored_proxied())
+
+
+def stored_round(name: str) -> dict[str, Any] | None:
+    """A round computed by audit.yml, if it is committed."""
+    path = RESULTS / f"{name}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def stored_contrib() -> dict[str, Any] | None:
+    """The contributed round."""
+    return stored_round(CONTRIB_ROUND)
+
+
+def stored_proxied() -> dict[str, Any] | None:
+    """The audited cases with the proxy in front (T207)."""
+    return stored_round(PROXIED_ROUND)
 
 
 def save_round(data: dict[str, Any]) -> Path:

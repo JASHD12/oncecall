@@ -550,6 +550,22 @@ back three projects with nothing to report, with no date to wait for).
 - Dependencies these milestones may add: `jsonschema` (already installed through `mcp`); for
   development only `@axe-core/playwright`, ESLint with its React and accessibility rules,
   `openapi-typescript` and `pytest-cov`.
+- T203: `jsonschema` is now a direct dependency (it was already installed through `mcp`). The
+  proxy checks a call's arguments against the tool's schema before it sends them. References
+  to other addresses are never fetched.
+- T203: a look-up object with an error field, or with `ok` or `success` false, is unclear. A
+  bare number under any other name (`{"status": 404}`) is no count. Unclear costs a hold, a
+  wrong guess costs a payment.
+- T205: an approval is identified by the operation and the hash of its arguments. Requests
+  that waited under 0.1.0 are asked again.
+- T205: only a held record stores the tool and its identifying arguments, because only a
+  person needs them. A record that was purged, or an approval older than the retention, is
+  gone for good: the same call then counts as new and needs a new approval.
+- T206: the checker's last read comes after the retry and a pause as long as the time between
+  the two reads before it, at least 1.1 seconds. A wrong `repeats` accuses a server of a
+  fault it does not have, so an answer that moves by itself gives no verdict.
+- T205: `retention_days` is at least 1 and has no default. Deleting a record that an agent
+  may still retry would allow a second effect, so the user chooses.
 
 ## Proposals
 - Workflow dependency lockfile (T194 follow-up, for the owner): GitHub documents a

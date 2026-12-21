@@ -111,6 +111,8 @@ class Redactor:
     stdio: str | None = None
     show_command: bool = False
     secrets: set[str] = field(default_factory=set)
+    #: ``NAME=VARIABLE`` options: they look like an assigned secret, but only name one.
+    named: tuple[str, ...] = ()
 
     @classmethod
     def for_run(
@@ -119,8 +121,13 @@ class Redactor:
         stdio: str | None,
         cases: Iterable[ToolCase] = (),
         show_command: bool = False,
+        hidden: Iterable[str] = (),
+        headers: Iterable[str] = (),
     ) -> Redactor:
-        red = cls(url, stdio, show_command)
+        """``hidden``: values that were read from the environment for this run;
+        ``headers``: the options that named them."""
+        red = cls(url, stdio, show_command, named=tuple(headers))
+        red.secrets |= set(hidden)
         if url:
             red.secrets |= _url_secrets(url)
         if stdio and not show_command:
@@ -154,10 +161,15 @@ class Redactor:
         for secret in sorted(self.secrets, key=len, reverse=True):
             if len(secret) >= 3:
                 text = text.replace(secret, MASK)
+        for i, option in enumerate(self.named):
+            text = text.replace(option, f"\0{i}\0")
         text = _USERINFO.sub(r"\1", text)
         text = _KEY_SHAPES.sub(MASK, text)
         text = _BEARER.sub(lambda m: f"{m.group(1)} {MASK}", text)
-        return _ASSIGNED.sub(lambda m: m.group(1) + MASK, text)
+        text = _ASSIGNED.sub(lambda m: m.group(1) + MASK, text)
+        for i, option in enumerate(self.named):
+            text = text.replace(f"\0{i}\0", option)
+        return text
 
     def value(self, value: Any) -> Any:
         """Every string inside ``value`` passed through :meth:`text`."""
@@ -180,6 +192,7 @@ class Redactor:
         strict: bool = False,
         faults: Iterable[str] = (),
         timeout: float | None = None,
+        pass_env: Iterable[str] = (),
     ) -> str:
         """The command that reproduces the run, rebuilt from its options (never ``argv``)."""
         words = ["oncecall", "check"]
@@ -187,6 +200,10 @@ class Redactor:
             words += ["--url", self.target()]
         elif self.stdio:
             words += ["--stdio", self.program()]
+        for h in self.named:
+            words += ["--header", h]
+        for name in pass_env:
+            words += ["--pass-env", name]
         if preset:
             words += ["--preset", preset]
         elif config is not None:

@@ -46,11 +46,18 @@ jobs:
       - run: python -m pip install uv
       - run: uv sync --locked
       - run: uv run oncecall audit --round ci-round3 --date "$(date -u +%F)"
+      - if: always()  # the same cases with the proxy in front (audit/PROXY_ROUND.md)
+        run: uv run oncecall audit --proxied --date "$(date -u +%F)"
+      - name: Print the round (read back from the log when artifacts cannot be fetched)
+        if: always()
+        run: cat audit/results/proxied1.json
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: audit-results
-          path: audit/results/ci-round3.json
+          path: |
+            audit/results/ci-round3.json
+            audit/results/proxied1.json
   contrib:  # contributed targets (T177): results only from here, never from a pull request
     runs-on: ubuntu-latest
     timeout-minutes: 30

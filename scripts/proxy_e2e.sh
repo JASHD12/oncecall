@@ -38,4 +38,8 @@ fi
 if grep '^pay_invoice' "$T/proxied.txt" | grep -qv ' safe'; then
   echo "FAIL: proxied should be safe everywhere"; exit 1
 fi
+for store in "$T/operator.db" ${ONCECALL_TEST_POSTGRES_URL:+"$ONCECALL_TEST_POSTGRES_URL"}; do
+  echo "== a person decides ($(case "$store" in postgres*) echo Postgres ;; *) echo SQLite ;; esac))"
+  ${PYTHON:-uv run python} scripts/proxy_operator_e2e.py "$store"
+done
 echo "proxy e2e: ok"

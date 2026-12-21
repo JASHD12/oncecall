@@ -86,6 +86,22 @@ def test_the_workflow_publishes_without_tokens_and_waits_for_the_owner() -> None
         assert re.fullmatch(pattern, use.strip()), use
 
 
+def test_the_written_changes_go_into_the_notes(tmp_path: Path) -> None:
+    root = _project(tmp_path, "0.1.1")
+    folder = root / "docs" / "release-notes"
+    folder.mkdir(parents=True)
+    (folder / "0.1.1.md").write_text("What 0.1.0 got wrong.\n")
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "x.whl").write_bytes(b"wheel")
+    text = rv.notes(dist, root)
+    assert text.startswith("oncecall 0.1.1.\n\nWhat 0.1.0 got wrong.\n\n```bash\n")
+
+
+def test_the_version_in_pyproject_has_written_notes() -> None:
+    assert (ROOT / "docs" / "release-notes" / f"{rv.version(ROOT)}.md").exists()
+
+
 def test_readme_shows_no_install_from_pypi_before_a_verified_release() -> None:
     table = (ROOT / "docs" / "RELEASES.md").read_text().split("## Verified releases", 1)[1]
     verified = re.findall(r"^\| (\d+\.\d+\.\d+) \|", table, re.M)

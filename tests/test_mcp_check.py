@@ -102,10 +102,10 @@ def test_probe_error_is_state_only_when_asked() -> None:
     from oncecall.check.mcp_check import ProbeError, _snapshot
 
     client = _FakeClient()
-    state = anyio.run(_snapshot, client, {"tool": "read", "error_is_state": True})
+    state = anyio.run(_snapshot, client.call_tool, {"tool": "read", "error_is_state": True})
     assert state == {"error": "NOT_FOUND"}
     try:
-        anyio.run(_snapshot, client, {"tool": "read"})
+        anyio.run(_snapshot, client.call_tool, {"tool": "read"})
     except ProbeError:
         pass
     else:
@@ -122,7 +122,9 @@ def test_probe_waits_before_reading(monkeypatch) -> None:  # type: ignore[no-unt
 
     monkeypatch.setattr(mcp_check.anyio, "sleep", fake_sleep)
     anyio.run(
-        mcp_check._snapshot, _FakeClient(), {"tool": "r", "error_is_state": True, "wait_seconds": 2}
+        mcp_check._snapshot,
+        _FakeClient().call_tool,
+        {"tool": "r", "error_is_state": True, "wait_seconds": 2},
     )
     assert slept == [2.0]
 
