@@ -23,7 +23,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [space, pages]
+        include:
+          # Two machines for the Space: its host answers 429 to a long burst from one address.
+          - { site: space, shard: 1/2 }
+          - { site: space, shard: 2/2 }
+          - { site: pages, shard: 1/1 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,6 +50,7 @@ jobs:
         env:
           API: ${{ vars.ONCECALL_API_URL }}
           SITE: ${{ matrix.site }}
+          E2E_SHARD: ${{ matrix.shard }}
         run: |
           if [ "$SITE" = space ]; then url="$API/"; else
             url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"; fi

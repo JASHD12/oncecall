@@ -4,6 +4,11 @@
 
 ## Done log
 
+- 2026-12-22 T217, part 1. M22 and M23 are public (830ad93; ci, pages and deploy-space green).
+  `space-e2e` failed on the Space: its host answered 429 to a burst from one address. The
+  accessibility and layout tests now load each page once in one browser, and the workflow
+  splits the Space run over two machines: about 1,450 requests each, where the whole suite
+  made about 3,900 (counted on a local server). The phone menu test waits for the new page.
 - 2026-12-21 T215, T216. "You are the agent": six rounds after the same time-out, every path
   played against the simulated services (`src/oncecall/decide.py`) and stored, so the page
   `/decide/` works offline. The first round stands on the home page, whose main button leads

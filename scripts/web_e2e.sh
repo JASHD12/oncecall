@@ -6,6 +6,7 @@
 # the API's live model is the scripted stub (scripts/live_stub.py; no network, no cost).
 # With E2E_OFFLINE=1 only the static export runs, under /oncecall/ as on GitHub Pages,
 # and the API address accepts connections without ever answering (T185).
+# E2E_SHARD=1/2 runs the first half of the tests, 2/2 the second (space-e2e.yml).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 T="$(mktemp -d)"
@@ -42,4 +43,4 @@ elif [ "${E2E_NO_SERVERS:-0}" != 1 ]; then
   python3 -m http.server 3000 --directory web/out > "$T/web.log" 2>&1 &
   for _ in $(seq 30); do curl -sf http://localhost:8000/api/health > /dev/null && break; sleep 1; done
 fi
-cd web && npx playwright test ${E2E_GREP:+--grep "$E2E_GREP"}
+cd web && npx playwright test ${E2E_GREP:+--grep "$E2E_GREP"} ${E2E_SHARD:+--shard="$E2E_SHARD"}

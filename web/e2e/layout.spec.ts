@@ -1,7 +1,7 @@
 // T200: the site's quality gate. Every page fits a phone and a laptop screen without
 // sideways scrolling, has a title and a description, and points link previews at an
 // image the site serves. Paths are relative to E2E_SITE_URL (root, Space or /oncecall/).
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const PAGES = ["", "try/", "decide/", "tour/", "results/", "explore/", "playground/", "trace/", "method/", "review/", "guide/"];
 const SIZES = [
@@ -20,8 +20,15 @@ const base = () => {
 
 // A Space may return a host interstitial during a burst of navigations.
 // Load each route once, verify it really is oncecall, then reflow it at every width.
+let shared: Page; // one browser cache for all routes
+test.beforeAll(async ({ browser }) => {
+  shared = await browser.newPage();
+  await shared.route("**/*.txt", (r) => r.abort()); // link preloads; no link is followed on this page
+});
+test.afterAll(() => shared.close());
 for (const path of PAGES) {
-  test(`${path || "home"} fits every screen size`, async ({ page }) => {
+  test(`${path || "home"} fits every screen size`, async () => {
+    const page = shared;
     await page.setViewportSize({ width: 320, height: 640 });
     const response = await page.goto(path);
     expect(response?.ok(), `HTTP ${response?.status()} for ${path}`).toBe(true);
@@ -64,6 +71,8 @@ test("the phone menu reaches every main page and marks it", async ({ page }) => 
     await page.getByText("Menu", { exact: true }).click();
     const link = menu.getByRole("link", { name: label, exact: true });
     await link.click();
+    await expect(page.getByRole("heading", { level: 1, name: /Did you pay twice/ })).toHaveCount(0); // the home page is gone
+    await expect(menu).toBeHidden();
     await expect(page.locator("h1")).toBeVisible();
     await page.getByText("Menu", { exact: true }).click();
     await expect(menu.locator("[aria-current]")).toHaveText(label);
