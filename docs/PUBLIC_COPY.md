@@ -60,7 +60,8 @@ First run `python3 scripts/check_remote.py` in this repository: it refuses when 
 private tree's `origin` is not `oncecall-dev` (T187). After the rename (H14) GitHub no
 longer redirects the old address, so a clone made before it would push the private
 tree to the public repository. If the export prints `READY`, copy the tree into a clone
-of the public repository (delete everything there except `.git`, copy the export in,
+of the public repository (delete everything there except `.git`, copy the export in **without its own `.git`**, or
+the clone loses its remote address,
 commit as the private task's message, push). The first push, and any push after `audit/export.toml` or
 `audit/disclosure.toml` changed, waits for the owner's OK on the report.
 CI job `public-export` runs the export on every push and runs lint, types and tests

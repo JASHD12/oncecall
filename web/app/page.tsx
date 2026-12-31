@@ -168,7 +168,7 @@ export default function Home() {
                     <CodeBlock
                       wrap
                       label="GitHub Actions"
-                      code={`- uses: JASHD12/oncecall@v0.1.0\n  with:\n    stdio: python -m my_mcp_server\n    config: oncecall.toml`}
+                      code={`- uses: JASHD12/oncecall@v0.1.1\n  with:\n    stdio: python -m my_mcp_server\n    config: oncecall.toml`}
                     />
                   </Use>
                 ),

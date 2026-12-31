@@ -1017,9 +1017,10 @@ proxy section.
   second identical call on purpose is treated as a retry). Result (2026-12-21, private run
   50907120862, `audit/results/proxied1.json`, shown in `docs/AUDIT.md`): no repeat and no
   false success in 50 cases, each in two situations.
-- [ ] T208: After the first release: the row for 0.1.0 in `docs/RELEASES.md`, install lines
+- [x] T208: After the first release: the row for 0.1.0 in `docs/RELEASES.md`, install lines
   from PyPI, the Action example pinned to a version, and 0.1.1 prepared with notes that say
-  what 0.1.0 got wrong (H34). Done when: `uvx oncecall-mcp@0.1.1 demo` works.
+  what 0.1.0 got wrong (H34). Done when: `uvx oncecall-mcp@0.1.1 demo` works. Done
+  2026-12-31: release run 52875900065, and the demo ran from PyPI with an empty cache.
 
 ## M22. A clearer site
 

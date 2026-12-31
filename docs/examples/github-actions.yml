@@ -1,6 +1,6 @@
 # Example: run `oncecall check` in your MCP server's CI (GitHub Actions).
 # Copy into .github/workflows/ of your repository and adapt the start command,
-# the port and the config path. The package is `oncecall-mcp`; pin the version you tested.
+# the port and the config path. The package is `oncecall-mcp`; raise the version when you want.
 name: retry-safety
 on: [push, pull_request]
 permissions:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python -m pip install oncecall-mcp
+      - run: python -m pip install oncecall-mcp==0.1.1
       - run: pip install -e .   # your server
       - run: |
           your-server --port 8000 &          # start your MCP server (Streamable HTTP)

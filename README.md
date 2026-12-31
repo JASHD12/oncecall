@@ -196,7 +196,7 @@ As a GitHub Action (`action.yml` at the root of this repository):
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: JASHD12/oncecall@v0.1.0
+- uses: JASHD12/oncecall@v0.1.1
   with:
     stdio: python -m my_mcp_server    # or url: http://127.0.0.1:8000/mcp
     config: oncecall.toml             # tools and probes, as in docs/examples/
@@ -379,7 +379,7 @@ tool's own files or a run, noted in `docs/SOURCES.md`; more in
 <!-- neighbours:start -->
 | Tool | What it tests | Counts effects in the backend's own state | Faults | Runs in CI | Ever says "safe" | Licence | Last release |
 |---|---|---|---|---|---|---|---|
-| **oncecall** | MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks | Yes, through the server's own read tools, or a probe that reads the backend | Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery | Yes: a GitHub Action and exit codes 0 to 3 | Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says "safe"; tables call a retry that stayed at one effect "safe" | MIT | 0.1.0, 2026-12-20 |
+| **oncecall** | MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks | Yes, through the server's own read tools, or a probe that reads the backend | Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery | Yes: a GitHub Action and exit codes 0 to 3 | Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says "safe"; tables call a retry that stayed at one effect "safe" | MIT | 0.1.1, 2026-12-31 |
 | [SafeSink](https://github.com/virajsabhaya23/safesink) | MCP servers: whether observed effects match the declared annotations | Through observers it owns: a filesystem sandbox, a read-only SQLite query, an allowlisted HTTP JSON GET | A repeated identical call; a dropped first result followed by a second call (ambiguous-result mode) | Yes: exit codes 0, 2, 3, a GitHub Actions summary | No: `pass`, `fail` or `inconclusive` | Apache-2.0 | 0.4.3 (PyPI), 2026-11-21 |
 | [MCP Rig](https://github.com/gorkemgul/mcp-rig) | The tools of MCP servers, from test cases you write | If the case asks: `verify` steps call the server's own read tools and compare with the count you expect | Response dropped, or connection closed, after the server ran the call; first attempt only | Yes: a GitHub Action, JUnit output, exit codes 0 to 2 | No: assertions pass or fail; a lint warning names tools that look unsafe to retry | MIT | 0.4.1, 2026-10-06 |
 | [IdempotencyBench](https://github.com/gssanjana4/idempotencybench) | Agents and models, in a simulated tool world (also served over MCP) | Yes, in its own simulated world: a ground-truth effect ledger the agent cannot see | Time-out after or before the commit, HTTP 500 after the commit; five retry modes | No workflow; a benchmark run by hand | No | Code MIT; tasks and transcripts CC BY 4.0 | Tag v1.0.1 (not on PyPI), 2026-10-30 |
@@ -387,7 +387,7 @@ tool's own files or a run, noted in `docs/SOURCES.md`; more in
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | MCP servers, by hand or from a script (web, CLI, terminal clients) | No | None found | Its CLI is meant for "automation, CI" smoke tests; "not a conformance suite" | No | Moving from MIT to Apache-2.0 | 2.19.0 (npm), 2026-12-11 |
 | [MCP conformance suite](https://github.com/modelcontextprotocol/conformance) | MCP servers and clients, against the specification | No | Protocol scenarios; no lost-response scenario found | Yes: a GitHub Action | No | Moving from MIT to Apache-2.0 (npm says MIT) | 0.1.16 (npm latest; 0.2.0-alpha.12 on 2026-10-01), 2026-03-30 |
 
-Read on 2026-12-17, 2026-12-21, 2026-12-31; sources in [docs/SOURCES.md](docs/SOURCES.md).
+Read on 2026-12-17, 2026-12-31; sources in [docs/SOURCES.md](docs/SOURCES.md).
 <!-- neighbours:end -->
 
 What the others do that oncecall does not: SafeSink checks whether a server's declared

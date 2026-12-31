@@ -1,9 +1,12 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** T217 (ready for the launch): publish M22 and M23, run the live checks, freeze on 8 January. M21 is published; release 0.1.1 (T208) waits for H34. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** T217 (ready for the launch): publish M22 and M23, run the live checks, freeze on 8 January. M21 is published; release 0.1.1 (T208) is on PyPI. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2026-12-31 Release 0.1.1: `oncecall-mcp` 0.1.1 on PyPI and a GitHub release (run
+  52875900065). `uvx oncecall-mcp@0.1.1 demo` ran from PyPI with an empty cache. The Action
+  example, the example workflow and `CITATION.cff` name 0.1.1. T208 is done.
 - 2026-12-31 T217, part 2. The MCP specification changed on 2026-12-28 (commit 450c575): it now
   warns that a repeated `tools/call` can repeat its effects, and it no longer says that clients
   MUST re-issue a lost request. The guide page, the field guide, `docs/RELATED_WORK.md`, the ten
