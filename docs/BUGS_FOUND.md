@@ -44,4 +44,4 @@ unclear or failing look-ups, and two tests show that it catches both old mistake
 
 | Issue | What happened in 0.1.1 | Fix | Regression test |
 |---|---|---|---|
-| [2](https://github.com/JASHD12/oncecall/issues/2) | `check` stopped with "could not execute" when the retry was refused with a JSON-RPC error, although the effect had happened once | The refusal is noted and the probe decides; a lost connection or a time-out still ends the run | `test_a_retry_refused_with_a_json_rpc_error_is_judged_by_the_probe` |
+| [2](https://github.com/JASHD12/oncecall/issues/2) | `check` stopped with "could not execute" when the retry was refused with a JSON-RPC error, although the effect had happened once | The refusal is noted and the probe decides, if the server still answers; a lost connection or a time-out still ends the run | `test_a_guard_that_answers_a_repeat_with_a_json_rpc_error` |
