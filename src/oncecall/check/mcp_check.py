@@ -67,7 +67,8 @@ from pathlib import Path
 from typing import Any
 
 import anyio
-from mcp import Client
+from mcp import Client, types
+from mcp.shared.exceptions import MCPError
 
 from oncecall.target import all_tools
 
@@ -454,7 +455,10 @@ async def checked_round(
     through: Caller | None = None,
 ) -> Verdict:
     """One round: a call, its retry and the reads around them. ``through`` takes the two
-    calls under test; setup and probes always go to the server directly."""
+    calls under test; setup and probes always go to the server directly.
+
+    A retry that the server refuses with a JSON-RPC error is an answer like any other: the
+    probe decides. A lost connection or a time-out is not an answer and still ends the run."""
     call = through or direct
     try:
         args, probe = await _prepare(direct, case, key)
@@ -464,7 +468,13 @@ async def checked_round(
         await reads.take()
         first = await call(case.name, args)  # its response is treated as lost
         await reads.take()
-        retry = await call(case.name, args)  # what a retrying client sends
+        try:
+            retry = await call(case.name, args)  # what a retrying client sends
+            refused = _text(retry) if retry.is_error else None
+        except MCPError as exc:
+            if exc.code in (types.CONNECTION_CLOSED, types.REQUEST_TIMEOUT):
+                raise
+            refused = str(exc)[:160]
         await reads.take()
         verdict = await reads.verdict()
     except ProbeError as exc:
@@ -472,8 +482,8 @@ async def checked_round(
         return Verdict.ERROR
     if first.is_error:
         notes.append(f"first call returned an error: {_text(first)}")
-    if retry.is_error and not first.is_error:
-        notes.append(f"retry returned an error: {_text(retry)}")
+    if refused is not None and not first.is_error:
+        notes.append(f"retry returned an error: {refused}")
     return verdict
 
 

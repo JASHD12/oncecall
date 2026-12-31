@@ -39,3 +39,9 @@ unclear or failing look-ups, and two tests show that it catches both old mistake
 | 15 | An approval counted for the operation, not for its arguments: a yes to one amount also covered another | An approval covers the exact arguments | `test_an_approval_covers_only_the_arguments_it_was_given_for` |
 | 16 | Two people who released a held call at once could both succeed, and the later answer won | A release takes the next attempt number; the second one is refused | `test_of_two_people_who_release_at_once_one_wins` |
 | 17 | A call released as completed without a `--response` made every later call fail | The proxy answers that a person confirmed it | `test_an_operators_answer_becomes_a_tool_result` |
+
+## Reported by users
+
+| Issue | What happened in 0.1.1 | Fix | Regression test |
+|---|---|---|---|
+| [2](https://github.com/JASHD12/oncecall/issues/2) | `check` stopped with "could not execute" when the retry was refused with a JSON-RPC error, although the effect had happened once | The refusal is noted and the probe decides; a lost connection or a time-out still ends the run | `test_a_retry_refused_with_a_json_rpc_error_is_judged_by_the_probe` |

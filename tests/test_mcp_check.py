@@ -6,9 +6,18 @@ import sys
 from pathlib import Path
 
 import anyio
-from mcp import Client
+import pytest
+from mcp import Client, types
+from mcp.shared.exceptions import MCPError
 
-from oncecall.check.mcp_check import ToolCase, Verdict, check_tools, load_config
+from oncecall.check.mcp_check import (
+    Pause,
+    ToolCase,
+    Verdict,
+    check_tools,
+    checked_round,
+    load_config,
+)
 from oncecall.cli import main
 from oncecall.world.mcp_server import make_world_server
 from oncecall.world.services import ServiceMode
@@ -160,3 +169,49 @@ def test_failing_setup_call_is_an_error() -> None:
     r = _check(ServiceMode.LOOKUP_ONLY, cases=[case])
     assert r.keyless_retry is Verdict.ERROR
     assert any("setup call" in n for n in r.notes)
+
+
+class _Refusing:
+    """A read tool, and a write tool whose second call ends with a JSON-RPC error."""
+
+    def __init__(self, code: int, repeats: bool = False, first_too: bool = False) -> None:
+        self.code, self.repeats, self.first_too = code, repeats, first_too
+        self.writes = self.effects = 0
+
+    async def __call__(self, name: str, args: dict) -> _FakeResult:  # type: ignore[type-arg]
+        if name == "read":
+            return _FakeResult(False, str(self.effects))
+        self.writes += 1
+        if self.writes == 1 or self.repeats:
+            self.effects += 1
+        if self.writes > 1 or self.first_too:
+            raise MCPError(self.code, "Not sent: this request did not execute")
+        return _FakeResult(False, "paid")
+
+
+def _refused(server: _Refusing) -> tuple[Verdict, list[str]]:
+    notes: list[str] = []
+    case = ToolCase("write", {"ref": "{tag}"}, {"tool": "read"})
+    return anyio.run(checked_round, server, case, None, notes, Pause(0.0)), notes
+
+
+def test_a_retry_refused_with_a_json_rpc_error_is_judged_by_the_probe() -> None:
+    verdict, notes = _refused(_Refusing(types.INTERNAL_ERROR))
+    assert verdict is Verdict.SAFE
+    assert notes == ["retry returned an error: Not sent: this request did not execute"]
+    # The refusal alone proves nothing: the effect may have happened again all the same.
+    assert _refused(_Refusing(types.INTERNAL_ERROR, repeats=True))[0] is Verdict.REPEATS
+
+
+@pytest.mark.parametrize(
+    "server",
+    [
+        _Refusing(types.CONNECTION_CLOSED),
+        _Refusing(types.REQUEST_TIMEOUT),
+        _Refusing(types.INTERNAL_ERROR, first_too=True),
+    ],
+    ids=["connection closed", "time-out", "first call refused"],
+)
+def test_a_lost_server_or_a_refused_first_call_still_ends_the_run(server: _Refusing) -> None:
+    with pytest.raises(MCPError):
+        _refused(server)
