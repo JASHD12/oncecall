@@ -20,10 +20,12 @@ uvx oncecall-mcp check --preset payments \
 
 This needs [uv](https://docs.astral.sh/uv/). The package is `oncecall-mcp`; the command is
 `oncecall`. The first line tells the story offline in seconds. The second tests a practice
-server: a simulated payments service, served over MCP by oncecall itself. For your own
-server, install the command (`uv tool install oncecall-mcp`, then follow uv's hint if
-`oncecall` is not on your PATH); `init` drafts the config from the tool list (it calls
-no tool); fill in what it marks `TODO`, then check a test instance:
+server: a simulated payments service, served over MCP by oncecall itself. It prints
+`repeats` for a retry without a key and still ends in `result: pass`, because a retry with
+the same key is safe. Add `--strict` if a retry without a key must be safe too; this check
+then fails. For your own server, install the command (`uv tool install oncecall-mcp`, then
+follow uv's hint if `oncecall` is not on your PATH); `init` drafts the config from the tool
+list (it calls no tool); fill in what it marks `TODO`, then check a test instance:
 
 ```bash
 oncecall init --url http://127.0.0.1:8000/mcp        # writes oncecall.toml
@@ -57,8 +59,9 @@ server authors, [make a write tool safe to retry](docs/guide/README.md), the
 [method and its limits](docs/DESIGN.md), and a guided tour of the same story on the
 [demo site](https://jashd12.github.io/oncecall/tour/). Every number above is computed from
 the stored results by `uv run oncecall site-data`, and a test fails if this file and the
-results disagree. Status: research prototype, not yet on the package index (the
-recording above was made by `scripts/record_terminal.py` from a real run).
+results disagree. Status: research prototype, on PyPI as
+[`oncecall-mcp`](https://pypi.org/project/oncecall-mcp/) (the recording above was made by
+`scripts/record_terminal.py` from a real run).
 
 ## Try it
 
@@ -378,16 +381,18 @@ tool's own files or a run, noted in `docs/SOURCES.md`; more in
 |---|---|---|---|---|---|---|---|
 | **oncecall** | MCP servers (yours, or pinned open-source ones); also key, read-back and proxy protections, and agent frameworks | Yes, through the server's own read tools, or a probe that reads the backend | Lost response; time-out before or after the commit; late commit; error after the commit; duplicate delivery | Yes: a GitHub Action and exit codes 0 to 3 | Not as a verdict: a check says `pass`, `fail`, `error` or `inconclusive`, the badge never says "safe"; tables call a retry that stayed at one effect "safe" | MIT | 0.1.0, 2026-12-20 |
 | [SafeSink](https://github.com/virajsabhaya23/safesink) | MCP servers: whether observed effects match the declared annotations | Through observers it owns: a filesystem sandbox, a read-only SQLite query, an allowlisted HTTP JSON GET | A repeated identical call; a dropped first result followed by a second call (ambiguous-result mode) | Yes: exit codes 0, 2, 3, a GitHub Actions summary | No: `pass`, `fail` or `inconclusive` | Apache-2.0 | 0.4.3 (PyPI), 2026-11-21 |
+| [MCP Rig](https://github.com/gorkemgul/mcp-rig) | The tools of MCP servers, from test cases you write | If the case asks: `verify` steps call the server's own read tools and compare with the count you expect | Response dropped, or connection closed, after the server ran the call; first attempt only | Yes: a GitHub Action, JUnit output, exit codes 0 to 2 | No: assertions pass or fail; a lint warning names tools that look unsafe to retry | MIT | 0.4.1, 2026-10-06 |
 | [IdempotencyBench](https://github.com/gssanjana4/idempotencybench) | Agents and models, in a simulated tool world (also served over MCP) | Yes, in its own simulated world: a ground-truth effect ledger the agent cannot see | Time-out after or before the commit, HTTP 500 after the commit; five retry modes | No workflow; a benchmark run by hand | No | Code MIT; tasks and transcripts CC BY 4.0 | Tag v1.0.1 (not on PyPI), 2026-10-30 |
 | [mcp-retry-repro](https://github.com/brianhliou/mcp-retry-repro) | Four fixed reproductions: MCP SDK clients, a retrying harness, a LangGraph graph | A ledger file its own demo tools write to | Client time-out then cancel; server killed and restarted; Streamable HTTP time-out; an error raised after the tool returned | No | No | MIT | None (one commit), 2026-09-01 |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | MCP servers, by hand or from a script (web, CLI, terminal clients) | No | None found | Its CLI is meant for "automation, CI" smoke tests; "not a conformance suite" | No | Moving from MIT to Apache-2.0 | 2.19.0 (npm), 2026-12-11 |
 | [MCP conformance suite](https://github.com/modelcontextprotocol/conformance) | MCP servers and clients, against the specification | No | Protocol scenarios; no lost-response scenario found | Yes: a GitHub Action | No | Moving from MIT to Apache-2.0 (npm says MIT) | 0.1.16 (npm latest; 0.2.0-alpha.12 on 2026-10-01), 2026-03-30 |
 
-Read on 2026-12-17, 2026-12-21; sources in [docs/SOURCES.md](docs/SOURCES.md).
+Read on 2026-12-17, 2026-12-21, 2026-12-31; sources in [docs/SOURCES.md](docs/SOURCES.md).
 <!-- neighbours:end -->
 
 What the others do that oncecall does not: SafeSink checks whether a server's declared
-annotations are true, IdempotencyBench measures how often models themselves repeat an
+annotations are true, MCP Rig runs any test case you write and compares tool lists with a
+stored snapshot, IdempotencyBench measures how often models themselves repeat an
 action, the conformance suite checks clients as well as servers against the whole
 specification, the Inspector lets a person call tools by hand, and mcp-retry-repro kills
 and restarts an MCP server mid-call, which `oncecall check` does not do.

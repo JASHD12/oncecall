@@ -4,6 +4,17 @@
 
 ## Done log
 
+- 2026-12-31 T217, part 2. The MCP specification changed on 2026-12-28 (commit 450c575): it now
+  warns that a repeated `tools/call` can repeat its effects, and it no longer says that clients
+  MUST re-issue a lost request. The guide page, the field guide, `docs/RELATED_WORK.md`, the ten
+  server notes and the launch drafts follow it; the draft issue for the conformance suite is
+  withdrawn. The launch FAQ answers four more questions (MCP Rig, one duplicate in 768
+  episodes, the memo rule, the defect in 0.1.0).
+- 2026-12-31 T208, part 2. Before release 0.1.1: the README and the example workflow no longer
+  say that the package is missing from PyPI; the first command explains why `repeats` still
+  ends in `pass`, and what `--strict` changes (both run: exit 0 and 1). MCP Rig has a row in
+  "What each tool checks". All action pins are current. The Action example moves to `v0.1.1`
+  after the release, because the tag does not exist yet.
 - 2026-12-22 T217, part 1. M22 and M23 are public (830ad93; ci, pages and deploy-space green).
   `space-e2e` failed on the Space: its host answered 429 to a burst from one address. The
   accessibility and layout tests now load each page once in one browser, and the workflow

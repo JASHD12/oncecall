@@ -23,8 +23,9 @@ export default function Guide() {
       <aside data-testid="spec-box" className="rounded-2xl border border-accent-line bg-accent-soft p-5 text-sm leading-relaxed text-body">
         <p className="font-semibold text-link">What the MCP specification says (version 2026-07-28)</p>
         <p className="mt-1">
-          A broken response stream loses the in-flight request, and the client must re-issue it as a new request. The
-          specification defines no idempotency key, so whether that repeats the effect is up to the tool. Tool annotations
+          “If the response to a <code className="code-inline">tools/call</code> request is lost, the tool may already have
+          run, and calling it again can repeat its effects” (tools page, added on 28 December 2026). The specification
+          defines no idempotency key, so whether a retry repeats the effect is up to the tool. Tool annotations
           such as <code className="code-inline">idempotentHint</code> are hints, untrusted unless they come from a trusted
           server.
         </p>

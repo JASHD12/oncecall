@@ -172,11 +172,13 @@ their READMEs describes counting repeated side effects.
 
 ## The protocol
 
-MCP revision 2026-07-28 is stateless, and its changelog says: "A broken response
-stream loses the in-flight request; clients MUST re-issue it as a new request with a
-new request ID." (The Streamable HTTP page of that revision does not repeat this
-sentence; its stdio page says lost in-flight requests "can" be retried. Read
-2026-12-17 at commit d1660be.)
+MCP revision 2026-07-28 is stateless. Since 28 Dec 2026 (commit 450c575, pull request
+3697) its tools page warns: "If the response to a `tools/call` request is lost, the tool
+may already have run, and calling it again can repeat its effects." The same commit
+changed the changelog: a broken response stream still loses the in-flight request, but
+clients that want to retry "send a new request with a new request ID", where it used to
+say that they MUST re-issue it. (Read 2026-12-31. The stdio page says lost in-flight
+requests "can" be retried; read 2026-12-17 at commit d1660be.)
 Tool annotations are hints, and clients "MUST consider tool annotations to be
 untrusted unless they come from trusted servers"; by default a tool is treated as
 destructive and not idempotent. There is no idempotency key: SEP-3182 (an optional

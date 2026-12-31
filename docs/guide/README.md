@@ -13,10 +13,13 @@ Each pattern below has a failing and a fixed MCP server of at most 40 lines in
 declared in [`examples/guide/guide.toml`](../../examples/guide/guide.toml) for each of
 them (CI job `guide-examples`).
 
-> **What the MCP specification says (version 2026-07-28, the latest; read 2026-12-17).**
-> - A broken response stream loses the in-flight request; "clients **MUST** re-issue it
->   as a new request with a new request ID". Resumable streams (`Last-Event-ID`) and
->   message redelivery were removed in this version.
+> **What the MCP specification says (version 2026-07-28, the latest; read 2026-12-17, the first two points 2026-12-31).**
+> - "If the response to a `tools/call` request is lost, the tool may already have run, and
+>   calling it again can repeat its effects." (Tools page, added on 2026-12-28.)
+> - A broken response stream loses the in-flight request; "to retry, clients send a new
+>   request with a new request ID". (Until 2026-12-28 the changelog said that clients
+>   **MUST** re-issue it.) Resumable streams (`Last-Event-ID`) and message redelivery were
+>   removed in this version.
 > - Over stdio, if the server process exits, "in-flight requests are simply lost and the
 >   client can retry them against the fresh process".
 > - `idempotentHint`: "If true, calling the tool repeatedly with the same arguments will

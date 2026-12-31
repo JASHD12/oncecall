@@ -45,6 +45,20 @@ release = "0.4.3 (PyPI)"
 release_date = "2026-11-21"
 
 [[tool]]
+name = "MCP Rig"
+link = "https://github.com/gorkemgul/mcp-rig"
+source = "MCP Rig, T208 row"
+read = "2026-12-31"
+tests = "The tools of MCP servers, from test cases you write"
+state = "If the case asks: `verify` steps call the server's own read tools and compare with the count you expect"
+faults = "Response dropped, or connection closed, after the server ran the call; first attempt only"
+ci = "Yes: a GitHub Action, JUnit output, exit codes 0 to 2"
+safe = "No: assertions pass or fail; a lint warning names tools that look unsafe to retry"
+licence = "MIT"
+release = "0.4.1"
+release_date = "2026-10-06"
+
+[[tool]]
 name = "IdempotencyBench"
 link = "https://github.com/gssanjana4/idempotencybench"
 source = "IdempotencyBench, T189 row"
