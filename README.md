@@ -279,8 +279,10 @@ questions to the user), subscriptions, progress and log messages.
 `oncecall pending` lists what waits for a person: held calls and calls of an
 `irreversible` tool. The refusal that the agent gets contains the full command, either
 `oncecall release KEY --verified not-executed|completed` after a check of the service or
-`oncecall approve KEY --by NAME`; `12` characters from the start of a key are enough. The records
-and approvals are in a SQLite file or, with `store = "postgresql://..."`, in Postgres.
+`oncecall approve KEY --by NAME`; `12` characters from the start of a key are enough. Set
+`store` to keep the records and approvals: a file name for SQLite, or `"postgresql://..."`
+for Postgres. Without it they are only in memory, so after a restart of the proxy a retry
+can repeat the effect.
 `retention_days` deletes finished records after that time; without it all are kept.
 
 `make proxy-e2e` runs the check below in CI: the same lookup-only payments service, called
