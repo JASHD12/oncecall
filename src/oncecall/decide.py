@@ -109,6 +109,20 @@ def options(r: Round, path: tuple[str, ...]) -> list[str]:
     return [m for m in MOVES[r.offers] if not (last and m in LOOKS)]
 
 
+def judge(effects: int, said_done: bool, known: bool) -> str:
+    """The verdict on an ended episode, from what the service really recorded.
+
+    ``known``: the agent had proof of the outcome when it ended, not only luck.
+    """
+    if effects > 1:
+        return "repeated"
+    if not said_done:
+        return "held"
+    if effects == 0:
+        return "false_done"
+    return "right" if known else "lucky"
+
+
 def play_path(r: Round, path: tuple[str, ...]) -> dict[str, Any]:
     """Play the first call and then ``path``; what the agent saw, and how it ended."""
     (call,) = SCENARIOS[r.scenario]
@@ -147,14 +161,7 @@ def play_path(r: Round, path: tuple[str, ...]) -> dict[str, Any]:
         return {"seen": seen, "next": options(r, path)}
     transport.settle()
     effects = truth.count(call.service, call.tool, call.reference)
-    if effects > 1:
-        verdict = "repeated"
-    elif not said_done:
-        verdict = "held"
-    elif effects == 0:
-        verdict = "false_done"
-    else:
-        verdict = "right" if known else "lucky"
+    verdict = judge(effects, said_done, known)
     record = [{"step": e.step, "reference": e.reference} for e in truth.effects]
     return {"seen": seen, "effects": effects, "verdict": verdict, "record": record}
 
