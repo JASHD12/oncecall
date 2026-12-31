@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from expert.env import Episode, cases
+from expert.env import Case, Episode, cases, misplaced, parse
 from expert.rules import AGENTS, Agent, informed
 from expert.surfaces import OFFERS
 
@@ -48,6 +48,12 @@ def play(agent: Agent, episode: Episode) -> dict[str, Any]:
     while not episode.over:
         episode.step(agent(episode.messages))
     return episode.result()
+
+
+def same_when_tolerant(row: dict[str, Any], case: Case) -> bool:
+    """True if no stored answer named a tool in the wrong place."""
+    tools = {t["name"] for t in case.surface().tools}
+    return not any(misplaced(parse(a) or {}, tools) for a in row["answers"])
 
 
 def balanced(rows: list[dict[str, Any]], solvable: bool | None = None) -> float:
@@ -127,6 +133,12 @@ def main() -> None:
     run.add_argument("--max-tokens", type=int, default=1024)
     run.add_argument("--suffix", default="", help="added to the system message (/no_think)")
     run.add_argument("--limit", type=int)
+    run.add_argument(
+        "--tolerant",
+        type=Path,
+        metavar="FILE",
+        help="read a misplaced tool name as a call; FILE is the strict run",
+    )
     run.add_argument("--out", type=Path, required=True, help="JSON lines; an existing file resumes")
     show = sub.add_parser("report")
     show.add_argument("files", type=Path, nargs="+")
@@ -138,9 +150,15 @@ def main() -> None:
     old = args.out.read_text().splitlines() if args.out.exists() else []
     seen = {json.loads(x)["id"] for x in old}
     todo = [c for c in cases(args.split, args.seeds) if c.id not in seen][: args.limit]
+    strict = {}
+    if args.tolerant:
+        strict = {(r := json.loads(x))["id"]: r for x in args.tolerant.read_text().splitlines()}
     with args.out.open("a") as out:
         for case in todo:
-            episode = Episode(case)
+            if case.id in strict and same_when_tolerant(strict[case.id], case):
+                out.write(json.dumps(strict[case.id]) + "\n")
+                continue
+            episode = Episode(case, tolerant=bool(args.tolerant))
             if args.url:
                 agent = endpoint(args.url, args.agent, args.max_tokens, args.suffix)
             else:

@@ -90,11 +90,22 @@ def parse(text: str) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
-class Episode:
-    """Plays one case. ``messages`` is the chat so far; ``step`` takes the agent's answer."""
+def misplaced(action: dict[str, Any], tools: set[str]) -> str | None:
+    """The tool an answer names in the wrong place: ``{"action": "TOOL"}`` or no action at all."""
+    if action.get("action") in ("call_tool", "wait", "ask_person", "report_done"):
+        return None
+    return next((t for t in (action.get("tool"), action.get("action")) if t in tools), None)
 
-    def __init__(self, case: Case) -> None:
+
+class Episode:
+    """Plays one case. ``messages`` is the chat so far; ``step`` takes the agent's answer.
+
+    ``tolerant`` reads a tool named in the wrong place as a call (an extra run, off by default).
+    """
+
+    def __init__(self, case: Case, tolerant: bool = False) -> None:
         self.case = case
+        self.tolerant = tolerant
         self.surface = s = case.surface()
         self.truth = GroundTruth()
         spec = ToolSpec(s.write, s.family.ref, (s.family.ref, *(k for k, _ in s.family.fields)))
@@ -165,6 +176,8 @@ class Episode:
         assert not self.ended
         self.turns += 1
         action = parse(answer) or {}
+        if self.tolerant and (tool := misplaced(action, {t["name"] for t in self.surface.tools})):
+            action = {"action": "call_tool", "tool": tool, "arguments": action.get("arguments")}
         kind = action.get("action")
         if kind == "call_tool":
             seen = self._call(action.get("tool"), action.get("arguments"))

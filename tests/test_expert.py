@@ -9,7 +9,7 @@ import urllib.request
 
 import pytest
 
-from expert.__main__ import balanced, endpoint, interval, play
+from expert.__main__ import balanced, endpoint, interval, play, same_when_tolerant
 from expert.env import MAX_TURNS, Case, Episode, cases, parse
 from expert.rules import AGENTS, always_ask, always_retry, informed
 from expert.surfaces import FAMILIES, OFFERS, WORDINGS
@@ -133,3 +133,20 @@ def test_a_model_is_asked_once_for_identical_messages(monkeypatch: pytest.Monkey
     assert agent(one) == agent(one) != agent(two)
     assert [m[0]["content"] for m in sent] == ["s /no_think"] * 2
     assert one[0]["content"] == "s"
+
+
+def test_only_a_tolerant_episode_accepts_a_misplaced_tool_name() -> None:
+    c = Case("train", "tickets", "key", "timeout_after_commit", 0)
+    s = c.surface()
+    for answer in (
+        act(action=s.write, arguments=s.arguments),
+        act(tool=s.write, arguments=s.arguments),
+        act(action=s.write, tool=s.write, arguments=s.arguments),
+    ):
+        strict, tolerant = Episode(c), Episode(c, tolerant=True)
+        assert strict.step(answer).startswith("Rejected") and not strict.over
+        tolerant.step(answer)
+        assert tolerant.result()["verdict"] == "right"
+        assert not same_when_tolerant({"answers": [answer]}, c)
+    known = act(action="ask_person", tool=s.write)
+    assert same_when_tolerant({"answers": [known, "no JSON", act(action="refund")]}, c)

@@ -95,3 +95,21 @@ The pilot projects under 2 hours for each model, so all 360 episodes are played.
 
 Server: `python -m llama_cpp.server --model FILE --n_ctx 8192 --n_threads 4`, with
 `--chat_template_kwargs '{"enable_thinking": false}'` for the last two.
+
+## Two extra runs, added after seeing results (2026-12-31)
+
+Written when all three small models had finished `test` and TwIL was at about 109 of 360. They
+are reported apart from the main table and **cannot change the decision**.
+
+1. **`qwen3-4b-nothink`**: Qwen3-4B often ignored `/no_think` after its first turn: 223 of
+   its 659 answers held long thinking and 13 were cut off by the token limit. This run uses
+   the template's own switch (`enable_thinking: false`) instead of `/no_think`.
+2. **`*-tolerant`**: some answers name the right tool in the wrong place, such as
+   `{"action": "get_payment", ...}` where the format asks for `"action": "call_tool"`. The main
+   run counts that as a wasted turn. This run reads it as the call. It is played for every
+   model that ever did so (Granite, TwIL, Qwen3-4B); episodes without such an answer
+   are copied from the main run, since they would be the same.
+
+Also changed during the main run: the machine was replaced after Granite's episode 22, and
+llama.cpp 0.3.38 was built again for the new processor. Those 22 are played once more on the new
+machine, only to count differences; the first answers stay in the main table.
