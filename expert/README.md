@@ -19,4 +19,4 @@ endpoint. Every service is simulated; nothing real is paid, sent or booked.
 | `rules.py` | the agents without a model |
 | `__main__.py` | runs and report |
 
-Status: round 1 is running; finished agents are in `runs/r1/`, the write-up follows.
+Status: round 1 is finished: [RESULTS.md](RESULTS.md). No small model came near the plain rules.
