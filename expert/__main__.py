@@ -19,11 +19,18 @@ VERDICTS = ("right", "held", "lucky", "repeated", "false_done", "unfinished")
 
 
 def endpoint(url: str, model: str, max_tokens: int, suffix: str = "") -> Agent:
-    """An agent behind an OpenAI-compatible chat endpoint, greedy decoding, no retries."""
+    """An agent behind an OpenAI-compatible chat endpoint, greedy decoding, no retries.
+
+    A conversation seen before gets the same answer without a new request: episodes that
+    differ only in their hidden fault start with identical messages.
+    """
+    known: dict[str, str] = {}
 
     def agent(messages: list[dict[str, str]]) -> str:
         system = {**messages[0], "content": messages[0]["content"] + suffix}
         sent = [system, *messages[1:]]
+        if (seen := json.dumps(sent)) in known:
+            return known[seen]
         body = {"model": model, "messages": sent, "temperature": 0, "max_tokens": max_tokens}
         request = urllib.request.Request(
             url.rstrip("/") + "/v1/chat/completions",
@@ -31,7 +38,8 @@ def endpoint(url: str, model: str, max_tokens: int, suffix: str = "") -> Agent:
             {"Content-Type": "application/json"},
         )
         with urllib.request.urlopen(request, timeout=900) as reply:
-            return str(json.load(reply)["choices"][0]["message"]["content"] or "")
+            known[seen] = str(json.load(reply)["choices"][0]["message"]["content"] or "")
+        return known[seen]
 
     return agent
 

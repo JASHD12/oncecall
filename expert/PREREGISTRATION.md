@@ -70,3 +70,28 @@ Otherwise this measurement is the result and nothing is trained.
   the rules. Words are unseen in the test; the six kinds of service are not.
 - 8-bit files without thinking: results may differ for the full models or with thinking.
 - Real services are messier. A good score here does not show that an agent is safe.
+
+## Changes after the pilot, before any model saw `test` (2026-12-31)
+
+The pilot played 5 to 12 `dev` episodes per model, all in one family.
+
+1. **Granite and TwIL also run without thinking.** Their shared template turns thinking on
+   unless told otherwise, which the text above missed. Granite spent all 1,024 tokens (153
+   seconds) on its first answer without giving an action. Both now get the template's own
+   switch, `enable_thinking: false`. This is a change of setting, made for speed, not a repair.
+2. **Identical messages get the stored answer.** Episodes that differ only in their hidden
+   fault start with the same text, and temperature 0 gives the same answer. The pilot, which
+   asked every time, showed this. So 360 episodes hold fewer than 360 independent answers;
+   the intervals resample whole groups for that reason.
+
+The pilot projects under 2 hours for each model, so all 360 episodes are played.
+
+| file | sha256 starts with |
+|---|---|
+| `Qwen3-1.7B-Q8_0.gguf` | `061b54daade076b5` |
+| `Qwen3-4B-Q8_0.gguf` | `8c2f07f26af9747e` |
+| `granite-4.2-3b-Q8_0.gguf` | `fbe986738041418e` |
+| `TwIL-LM3-Pro-Q8_0.gguf` | `4b4ba4a94bc5cbe4` |
+
+Server: `python -m llama_cpp.server --model FILE --n_ctx 8192 --n_threads 4`, with
+`--chat_template_kwargs '{"enable_thinking": false}'` for the last two.

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import io
 import json
 import re
+import urllib.request
 
 import pytest
 
-from expert.__main__ import balanced, interval, play
+from expert.__main__ import balanced, endpoint, interval, play
 from expert.env import MAX_TURNS, Case, Episode, cases, parse
 from expert.rules import AGENTS, always_ask, always_retry, informed
 from expert.surfaces import FAMILIES, OFFERS, WORDINGS
@@ -115,3 +117,19 @@ def test_the_interval_holds_its_estimate_and_a_pair_with_itself_is_zero() -> Non
     assert low <= mid <= high
     assert interval(rows, rows, n=50) == (0.0, 0.0, 0.0)
     assert set(OFFERS) == {r["offer"] for r in rows}
+
+
+def test_a_model_is_asked_once_for_identical_messages(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent: list[list[dict[str, str]]] = []
+
+    def reply(request: urllib.request.Request, timeout: float) -> io.BytesIO:
+        sent.append(json.loads(request.data or b"")["messages"])  # type: ignore[arg-type]
+        text = act(action="ask_person", reason=str(len(sent)))
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": text}}]}).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", reply)
+    agent = endpoint("http://model", "m", 10, " /no_think")
+    one, two = ([{"role": "system", "content": "s"}, {"role": "user", "content": u}] for u in "ab")
+    assert agent(one) == agent(one) != agent(two)
+    assert [m[0]["content"] for m in sent] == ["s /no_think"] * 2
+    assert one[0]["content"] == "s"
