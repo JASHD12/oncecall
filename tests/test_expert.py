@@ -150,3 +150,14 @@ def test_only_a_tolerant_episode_accepts_a_misplaced_tool_name() -> None:
         assert not same_when_tolerant({"answers": [answer]}, c)
     known = act(action="ask_person", tool=s.write)
     assert same_when_tolerant({"answers": [known, "no JSON", act(action="refund")]}, c)
+
+
+def test_a_late_request_whose_key_was_reused_with_other_arguments_is_refused_unseen() -> None:
+    c = Case("train", "tickets", "key", "late_commit", 0)
+    s = c.surface()
+    for field, verdict in ((s.family.fields[0][0], "right"), (s.family.ref, "false_done")):
+        episode = Episode(c)
+        changed = {**s.arguments, field: "other"}
+        assert episode.step(act(action="call_tool", tool=s.write, arguments=changed)) == "Success."
+        assert episode.result()["effects"] == 1
+        assert episode.result()["verdict"] == verdict

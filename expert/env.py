@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Iterator
+from contextlib import suppress
 from dataclasses import dataclass
 from typing import Any
 
@@ -97,6 +98,17 @@ def misplaced(action: dict[str, Any], tools: set[str]) -> str | None:
     return next((t for t in (action.get("tool"), action.get("action")) if t in tools), None)
 
 
+class Net(Transport):
+    """The transport; a late first request that the service refuses goes unseen, as in reality.
+
+    That happens if the agent reused its key with other arguments before the request landed.
+    """
+
+    def _deliver_due(self) -> None:
+        with suppress(KeyConflictError):
+            super()._deliver_due()
+
+
 class Episode:
     """Plays one case. ``messages`` is the chat so far; ``step`` takes the agent's answer.
 
@@ -115,7 +127,7 @@ class Episode:
             "key_not_sent": ServiceMode.KEYS,
             "look": ServiceMode.LOOKUP_ONLY,
         }.get(s.offer, ServiceMode.NO_KEYS)
-        self.net = Transport(kind(self.truth, mode), Fault(case.fault), case.seed, LATE_STEPS)
+        self.net = Net(kind(self.truth, mode), Fault(case.fault), case.seed, LATE_STEPS)
         self.turns = 0
         self.writes = 0
         self.ended = self.said_done = self.known = self.absent = False

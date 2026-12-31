@@ -113,3 +113,12 @@ are reported apart from the main table and **cannot change the decision**.
 Also changed during the main run: the machine was replaced after Granite's episode 22, and
 llama.cpp 0.3.38 was built again for the new processor. Those 22 are played once more on the new
 machine, only to count differences; the first answers stay in the main table.
+
+**A crash fixed during the extra runs.** TwIL's tolerant run stopped at episode 63: the agent had
+reused its key with other arguments while its first request was still on its way, and the harness
+did not catch the refusal of that late request. Now the service refuses it unseen. Playing all
+stored answers again gave the same verdicts in every file, so no finished episode changed.
+
+**A gap in the verdict, found then.** An action carried out once, on the right item but with
+another changed argument (such as the amount), can count as `right`. No episode counted as safe
+in any finished run did this. It must be closed before anything is trained on these verdicts.
