@@ -34,5 +34,6 @@ Rows are added only after `pypi-install` passed for that version.
 
 | Version | Date | Release run |
 |---|---|---|
+| 0.1.2 | 2027-01-01 | [53061623515](https://github.com/JASHD12/oncecall/actions/runs/53061623515) |
 | 0.1.1 | 2026-12-31 | [52875900065](https://github.com/JASHD12/oncecall/actions/runs/52875900065) |
 | 0.1.0 | 2026-12-20 | [50678805154](https://github.com/JASHD12/oncecall/actions/runs/50678805154) |
