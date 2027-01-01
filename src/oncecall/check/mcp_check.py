@@ -63,11 +63,13 @@ import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import anyio
-from mcp import Client
+from mcp import Client, types
+from mcp.shared.exceptions import MCPError
 
 from oncecall.target import all_tools
 
@@ -452,9 +454,15 @@ async def checked_round(
     notes: list[str],
     pause: Pause,
     through: Caller | None = None,
+    alive: Callable[[], Awaitable[Any]] | None = None,
 ) -> Verdict:
     """One round: a call, its retry and the reads around them. ``through`` takes the two
-    calls under test; setup and probes always go to the server directly."""
+    calls under test; setup and probes always go to the server directly.
+
+    A retry refused with a JSON-RPC error is an answer like any other, so the probe decides,
+    if ``alive`` (any request) shows that the server still answers. The error's code cannot
+    show it: servers use -32000 for errors of their own, the client for a closed connection.
+    A time-out is no answer, and ends the run."""
     call = through or direct
     try:
         args, probe = await _prepare(direct, case, key)
@@ -464,7 +472,14 @@ async def checked_round(
         await reads.take()
         first = await call(case.name, args)  # its response is treated as lost
         await reads.take()
-        retry = await call(case.name, args)  # what a retrying client sends
+        try:
+            retry = await call(case.name, args)  # what a retrying client sends
+            refused = _text(retry) if retry.is_error else None
+        except MCPError as exc:
+            if alive is None or exc.code == types.REQUEST_TIMEOUT:
+                raise
+            await alive()
+            refused = str(exc)[:160]
         await reads.take()
         verdict = await reads.verdict()
     except ProbeError as exc:
@@ -472,8 +487,8 @@ async def checked_round(
         return Verdict.ERROR
     if first.is_error:
         notes.append(f"first call returned an error: {_text(first)}")
-    if retry.is_error and not first.is_error:
-        notes.append(f"retry returned an error: {_text(retry)}")
+    if refused is not None and not first.is_error:
+        notes.append(f"retry returned an error: {refused}")
     return verdict
 
 
@@ -528,9 +543,12 @@ async def check_tools(
                     "destructiveHint": ann.destructive_hint,
                 }
             )
-            keyless = await checked_round(client.call_tool, case, None, notes, pause)
+            alive = partial(all_tools, client)
+            keyless = await checked_round(client.call_tool, case, None, notes, pause, None, alive)
             if case.key_argument:
-                keyed = await checked_round(client.call_tool, case, uuid.uuid4().hex, notes, pause)
+                keyed = await checked_round(
+                    client.call_tool, case, uuid.uuid4().hex, notes, pause, None, alive
+                )
             else:
                 keyed = Verdict.NOT_APPLICABLE
             rounds: dict[str, Verdict] = {}
