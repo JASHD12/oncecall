@@ -5,8 +5,16 @@ on:
   pull_request:
 permissions:
   contents: read
+# Minutes of the private repository are limited (docs/COSTS.md). A newer push to a pull
+# request cancels its older run; runs on main are never cancelled (each has its own group).
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+# On a push to main, the jobs run only in the public repository (free): in the private one
+# the pull request has already tested the tree.
 jobs:
   check:
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -40,6 +48,7 @@ jobs:
             overhead.md
             overhead.json
   web:
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -61,6 +70,7 @@ jobs:
         run: NEXT_PUBLIC_BASE_PATH=/oncecall node scripts/check-out.mjs
         working-directory: web
   guide-examples:  # every example server of the field guide gives its declared result (T175)
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -72,6 +82,7 @@ jobs:
       - run: uv sync --locked
       - run: make guide-examples
   readme-trial:  # the README's first commands, as printed, in a clean container (T174)
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -82,6 +93,7 @@ jobs:
       - run: python -m pip install uv
       - run: make readme-trial
   compose-e2e:
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -98,6 +110,7 @@ jobs:
       - if: failure()
         run: docker compose logs
   space-image:  # the Hugging Face Space image (docker/space.Dockerfile): site and API in one process
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -132,6 +145,7 @@ jobs:
       - if: failure()
         run: docker logs space || docker logs space-live
   action:  # the GitHub Action in action.yml, used as an outside repository would use it
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -172,6 +186,7 @@ jobs:
           test "${{ steps.wrong.outputs.result }}" = inconclusive
           grep -q "Result: \*\*inconclusive\*\*" wrong.md
   package:  # the wheel installed outside the checkout, with the lowest and the newest allowed mcp
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -195,6 +210,7 @@ jobs:
           name: dist
           path: dist/
   reproduce:  # T173: two light audit targets from the installed wheel equal docs/AUDIT.md
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -208,6 +224,7 @@ jobs:
       - run: python -m pip install uv
       - run: bash scripts/reproduce_wheel.sh filesystem sqlite
   publication:  # reports what still blocks going public (H11); never fails the build
+    if: github.event_name != 'push' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -217,7 +234,7 @@ jobs:
       - run: python3 scripts/publish_check.py --report
   public-export:  # the public copy (docs/HANDOVER.md M11) must be clean and pass on its own
     # Only in the private repository: the public copy has no audit/export.toml to export with.
-    if: github.event.repository.private == true
+    if: github.event_name != 'push' && github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

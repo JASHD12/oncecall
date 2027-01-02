@@ -124,6 +124,19 @@ def test_same_operation_with_other_arguments_is_refused() -> None:
     assert effects(service) == 1
 
 
+def test_a_wanted_second_order_needs_an_argument_that_differs() -> None:
+    """Reported in the public issue 3: the same arguments again count as a retry."""
+    for extra in ({}, {"business_key": []}):
+        proxy, service = proxy_for(ServiceMode.NO_KEYS, extra=extra)
+        same = anyio.run(calls, proxy, ARGS, ARGS)
+        assert [status(r) for r in same] == ["executed", "replayed"]
+        assert effects(service) == 1
+        proxy, service = proxy_for(ServiceMode.NO_KEYS, extra=extra)
+        other = anyio.run(calls, proxy, ARGS, {**ARGS, "invoice_id": "inv-2"})
+        assert [status(r) for r in other] == ["executed", "executed"]
+        assert effects(service) == 2
+
+
 def test_observe_mode_forwards_and_records_what_it_would_do() -> None:
     proxy, service = proxy_for(ServiceMode.NO_KEYS, top={"mode": "observe"})
     first, again = anyio.run(calls, proxy, ARGS, ARGS)

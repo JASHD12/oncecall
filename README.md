@@ -263,6 +263,11 @@ key, or held. If a look-up answers in words, `found_text` and `not_found_text` s
 they mean. All settings are in
 [`proxy/config.py`](src/oncecall/proxy/config.py).
 
+The proxy cannot tell a retry from a second order that is wanted and looks the same. A call
+with the same arguments (or the same `business_key` fields) gets the first answer again,
+marked `replayed` in `_meta`, and does nothing. So give each order an argument that differs,
+such as an order or instalment number, and name it in `business_key`.
+
 If the server needs a key, name the environment variable that holds it, never the key
 itself. `check` and `init` take the same options:
 

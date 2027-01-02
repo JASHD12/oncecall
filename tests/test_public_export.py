@@ -232,4 +232,15 @@ def test_the_export_job_runs_only_in_the_private_repository() -> None:
     `public-export` job must not run there (it failed on the first public push)."""
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     job = ci.split("\n  public-export:", 1)[1].split("\n    steps:", 1)[0]
-    assert "if: github.event.repository.private == true" in job
+    (cond,) = [x.strip() for x in job.splitlines() if x.startswith("    if: ")]
+    assert "github.event.repository.private == true" in cond.removeprefix("if: ").split(" && ")
+    assert "||" not in cond
+
+
+def test_ci_does_not_spend_private_minutes_twice() -> None:
+    """On `main` every other job runs only in the public repository, and a pull request
+    always runs them all (docs/COSTS.md, 2026-12-31)."""
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    jobs = ci.split("\njobs:\n", 1)[1]
+    rule = "if: github.event_name != 'push' || github.event.repository.private == false"
+    assert jobs.count("\n    runs-on: ") == jobs.count(f"\n    {rule}\n") + 1

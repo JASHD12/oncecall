@@ -117,3 +117,17 @@ The cap in `bench/bench-open.toml` is 1.00 USD, so the "long" case would stop at
 Pilot: the first 20 episodes of each model run alone; if either averages more than
 0.0015 USD an episode (512 episodes would then pass about 0.77 USD), the run stops and
 the owner decides again.
+
+## GitHub Actions minutes of the private repository (2026-12-31)
+
+GitHub bills every job rounded up to a whole minute. Counted from the job times of
+1 to 31 December: 2,085 minutes in this repository, of which `ci` on pull requests 1,292 (77 runs),
+`ci` on `main` 647 (74 runs), `bench` 92, `audit` 38, `nightly-sim` 14 and `traffic` 2. One
+full `ci` run is about 21 minutes. The allowance is shared with the owner's other private
+repositories.
+
+Change: `ci` no longer runs on `main` here, because the pull request tested that tree and the public
+repository tests the export for free; a newer push to a pull request cancels its older
+run. Open a pull request only when the branch is finished, and merge it only when it is up to
+date with `main`. If something is pushed to `main` without a pull request, run `make check`
+first: nothing else tests it here before the public copy does.
