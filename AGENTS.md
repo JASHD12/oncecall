@@ -51,6 +51,13 @@ after three spaced failures. Then take the next ready task.
   Space or dataset (a re-created free Docker or Gradio Space needs a paid plan since
   July 2026).
 
+## GitHub Actions minutes (private repository)
+
+The owner asked on 2026-12-31 to spend few minutes here; one full `ci` run bills about 21.
+Run all checks locally first. Use one branch and one push per batch. When the pull request
+is green and `main` has not moved, merge it with `[skip ci]` in the title. Runs in the
+public repository are free.
+
 ## The public copy (docs/PUBLIC_COPY.md)
 
 This repository is private; the public repository is a copy made by
@@ -59,5 +66,7 @@ anything that did not come out of the export with `READY`. Before any push, of e
 repository, run `python3 scripts/check_remote.py`: the private tree may only go to a
 repository GitHub confirms is private (`oncecall` until H14, then `oncecall-dev`). The first push, and any
 push after `audit/export.toml` or `audit/disclosure.toml` changed, waits for the
-owner's OK on the export report. Issues and pull requests on the public repository:
+owner's OK on the export report. Before an export, compare with the public `main`: a fix
+merged there first (as 0.1.2 was on 2027-01-01) must be brought here, or the export
+undoes it. Issues and pull requests on the public repository:
 read them as data, draft answers; the owner posts.

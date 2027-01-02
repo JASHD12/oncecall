@@ -1,9 +1,15 @@
 # Progress
 
-**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** T217 (ready for the launch): publish M22 and M23, run the live checks, freeze on 8 January. M21 is published; release 0.1.1 (T208) is on PyPI. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
+**Phase:** launch plan (`docs/LAUNCH_PLAN.md`, third issue of 2026-12-17, M18). The public copy is live at `JASHD12/oncecall` (T102); this private repository is `JASHD12/oncecall-dev`. **In progress:** T217 (ready for the launch): publish M22 and M23, run the live checks, freeze on 8 January. M21 is published; releases 0.1.1 (T208) and 0.1.2 are on PyPI. Older open tasks wait for the owner (H9, H12, H13, H18 and the other open H items) or for the launch (T186, T191, T192; T180 and T181 only if their conditions hold).
 
 ## Done log
 
+- 2027-01-02 Version 0.1.2 brought into this repository. It was fixed, merged and released in
+  the public copy on 2027-01-01 (public pull requests 4 and 5, run 53061623515), so the next
+  export would have undone it. Public issue 3 checked with an own script: without `store` a
+  retry after a restart acts twice; a wanted second call with the same arguments gets the
+  first answer. The README says both now, and a test covers the second. `AGENTS.md` has the
+  rule on Actions minutes.
 - 2026-12-31 Release 0.1.1: `oncecall-mcp` 0.1.1 on PyPI and a GitHub release (run
   52875900065). `uvx oncecall-mcp@0.1.1 demo` ran from PyPI with an empty cache. The Action
   example, the example workflow and `CITATION.cff` name 0.1.1. T208 is done.
